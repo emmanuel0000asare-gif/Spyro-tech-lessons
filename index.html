@@ -127,7 +127,67 @@ button:disabled{opacity:.4}
 .cert.pro .stamp text{fill:#0b6e69;font-weight:800;font-family:system-ui,sans-serif}
 .video iframe{display:block;width:100%;aspect-ratio:16/9;border:0;border-radius:10px}
 .video .ytlink{display:block;margin-top:8px;color:#073b3a;font-weight:700}
-</style></head><body>
+/* luxury theme */
+:root,:root[data-theme=dark],:root:not([data-theme=light]){--bg:#0d0f12;--card:#15181d;--text:#f3eee3;--accent:#c3a46b;--code:#07080a;color-scheme:dark}
+body{font-family:'Helvetica Neue',Arial,sans-serif;letter-spacing:.01em}
+body::before{opacity:.16;filter:grayscale(1)}
+.float{display:none}
+h1,h2,h3,header h1,#join h1{font-family:Didot,'Bodoni 72',Georgia,serif;font-weight:400;letter-spacing:.03em}
+header{background:#0d0f12;border-bottom:1px solid #c3a46b55;border-radius:0;box-shadow:none;animation:rise .8s ease both}
+.waves,.waves::after{animation:none;background:none}
+.waves{height:90px;margin:0}
+.card,#lesson .card:not(.future),.lang,.future{background:#15181df2;color:var(--text);border:1px solid #c3a46b44;border-radius:2px;box-shadow:none}
+.card:not(.future){background:#15181de8}
+button,.btn,#go{background:transparent;color:#e2c98f;border:1px solid #c3a46b;border-radius:0;text-transform:uppercase;letter-spacing:.14em;font-size:13px;font-weight:500;animation:none;transition:background .35s,color .35s,transform .35s}
+button:hover,.btn:hover{background:#c3a46b;color:#0d0f12}
+#go,.hero .btn{background:#c3a46b;color:#0d0f12}
+.option{text-transform:none;letter-spacing:.03em;font-size:15px}
+.option[aria-pressed=true]{background:#c3a46b;color:#0d0f12}
+input,textarea{border-radius:0;border-color:#c3a46b66}
+pre{border-left:2px solid #c3a46b;border-radius:0}
+nav{border-radius:0;background:#0d0f12f2;border-bottom:1px solid #c3a46b55;box-shadow:none}
+nav>b{font-family:Didot,Georgia,serif;letter-spacing:.3em;text-transform:uppercase;font-weight:400}
+nav button{border:0;padding:6px 8px}
+.animal{font-size:40px}
+.lang{transition:transform .4s,border-color .4s}
+.lang:hover{transform:translateY(-6px);border-color:#c3a46b;box-shadow:none;background:#1b1f26}
+.video .ytlink{color:#e2c98f}
+#log p{background:#232830;color:var(--text)}
+#bar{background:#c3a46b;color:#0d0f12;animation:none;letter-spacing:.08em}
+#chatOpen{background:#15181d;animation:none}
+.hero{min-height:70vh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;animation:rise 1.2s ease both}
+.hero small{letter-spacing:.45em;color:#c3a46b}
+.hero h2{font-size:clamp(38px,10vw,72px);line-height:1.1;margin:18px 0}
+.hero i{display:block;width:60px;height:1px;background:#c3a46b;margin:8px 0 28px}
+.reveal{opacity:0;transform:translateY(40px);transition:opacity 1s,transform 1s}
+.reveal.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none}}
+#xmas{text-align:center;background:linear-gradient(135deg,#5c0f17,#0f3b2a);border-color:#c3a46b;margin-top:12px}
+#xmas div{font-size:26px;animation:hop 2s ease-in-out infinite}
+#xmas[hidden]{display:none}
+.snow{position:fixed;top:-30px;color:#fff;opacity:.7;pointer-events:none;z-index:3;animation:snow linear infinite}
+@keyframes snow{to{transform:translate(50px,110vh) rotate(360deg)}}
+#xmas h2{font-size:34px;animation:glow 2s ease-in-out infinite}
+@keyframes glow{50%{text-shadow:0 0 18px #ffd97a;transform:scale(1.07)}}
+#xmas{animation:rise .8s ease both,border 1.5s linear infinite;border-width:3px}
+@keyframes border{0%,100%{border-color:#c3a46b}33%{border-color:#e0353f}66%{border-color:#2fae6b}}
+.deals{display:flex;gap:10px;justify-content:center}
+.deals p{flex:1;background:#0006;padding:10px;margin:8px 0 16px;animation:pop 1.8s ease-in-out infinite}
+.deals p+p{animation-delay:.9s}
+.deals b{display:block;font-size:26px;color:#ffd97a}
+@keyframes pop{50%{transform:scale(1.06)}}
+#xmas .btn{background:#c3a46b;color:#0d0f12;animation:hop 1.6s ease-in-out infinite}
+@media(prefers-reduced-motion:reduce){.snow{display:none}}
+.hackbox,#hack .card{background:#03140b!important;color:#b8ffcf!important;border-color:#2fae6b!important;font-family:ui-monospace,Menlo,monospace}
+.hackbox h2{font-family:ui-monospace,Menlo,monospace}
+#hack a{color:#7dffb0}
+#hackpage{position:fixed;inset:0;overflow:auto;z-index:50;background:#020b06;color:#b8ffcf;font-family:ui-monospace,Menlo,monospace;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
+#hackpage[hidden]{display:none}
+#hackpage .card{background:#03140b;color:#b8ffcf;border:1px solid #2fae6b}
+#hackpage h1,#hackpage h2,#hackpage h3{font-family:inherit;color:#3dff8f}
+#hackpage a{color:#7dffb0}
+</style>
+<link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon-192.png"><meta name="theme-color" content="#0d0f12"></head><body>
 <section id="start">
  <div class="waves"></div>
  <form class="card" id="join"><h1 id="title">Sign in</h1>
@@ -146,8 +206,10 @@ button:disabled{opacity:.4}
 <header><h1>Spyro Tech Coding Lessons</h1><div id="hello"></div><button id="setup">Set up face / fingerprint</button> <button id="out">Log out</button><p id="bioMsg" role="status"></p></header>
 <main>
 <div id="home">
- <nav><b>Spyro Tech</b><span><button data-go="list">Lessons</button><button data-go="faq">FAQ</button><button data-go="foot">Contact</button></span></nav>
- <div class="stats card"><div><b>10</b>languages</div><div><b>60</b>lessons</div><div><b id="score">0</b>completed</div></div>
+ <aside id="xmas" class="card"><div aria-hidden="true">🎄 ❄ 🎁 ❄ 🎄</div><h2>Christmas Promo</h2><p>Festive prices for a limited time, until 6 January 2027.</p><div class="deals"><p>Private lessons<br><s>GHS 789</s> <b>GHS 450</b></p><p>Certificate<br><s>GHS 200</s> <b>GHS 150</b></p></div><a class="btn" target="_blank" rel="noopener" href="https://wa.me/233596346537?text=Hello%2C%20I%20am%20interested%20in%20the%20Christmas%20promo">Claim on WhatsApp</a></aside>
+ <section class="hero"><small>SPYRO TECH</small><h2>The craft<br>of code</h2><i></i><p>Ten languages. Eighty lessons. Learn with patience and precision.</p><button class="btn" data-go="list">Discover the lessons</button></section>
+ <nav><b>Spyro Tech</b><span><button data-go="list">Lessons</button><button data-go="faq">FAQ</button><button data-go="foot">Contact</button><a class="btn" href="#hacking">Hacking</a><button class="install">Get app</button></span></nav>
+ <div class="stats card"><div><b>10</b>languages</div><div><b>80</b>lessons</div><div><b id="score">0</b>completed</div></div>
  <div class="card future"><span class="animal">🚀</span><h2>The future of programming</h2>
  <p>Software runs phones, shops, banks, farms and hospitals. AI tools can now help write code, but people still need to understand it, check it and decide what to build.</p>
  <ul><li><b>AI and data:</b> start with Python and SQL.</li><li><b>Websites:</b> learn HTML, CSS and JavaScript.</li><li><b>Apps and business systems:</b> try Java or C#.</li><li><b>Games and devices:</b> explore C and C++.</li></ul>
@@ -156,22 +218,12 @@ button:disabled{opacity:.4}
  <a class="btn" target="_blank" rel="noopener" href="https://wa.me/233596346537?text=Hello%2C%20I%20am%20interested%20in%20private%20lessons">Chat on WhatsApp</a></div>
  <h2>Lessons</h2><input id="find" type="search" placeholder="Search a language…" aria-label="Search a language">
 <div id="list"></div>
+<div class="card hackbox" id="hackcard"><h2>&gt;_ Ethical Hacking Lab</h2><p>Learn how systems are protected by solving beginner challenge rooms.</p><a class="btn" href="#hacking">Enter the lab</a></div>
 <h2 id="faq">Questions</h2>
- <div id="promo" style="background:#b3261e;color:#fff;padding:16px;border-radius:12px;text-align:center;margin:16px 0">
-  <h2 style="margin:0;color:#fff">🎄 X’mas Promo!</h2>
-  <p>Private lessons: <b>GHS 450</b> <s>GHS 789</s><br>
-  Certificate: <b>GHS 150</b></p>
-  <p>Ends 26th January 2027</p>
-  <a href="https://wa.me/233596346537?text=Hello%2C%20I%20want%20the%20X%27mas%20promo" style="color:#fff;font-weight:bold">Claim it on WhatsApp</a>
-</div>
-<script>
-if (new Date() >= new Date('2027-01-27T00:00:00Z'))
-  document.getElementById('promo').remove();
-</script>
 <details class="card"><summary>Are the lessons free?</summary><p>Yes. Private lessons are GHS 789.00.</p></details>
 <details class="card"><summary>Which language should I start with?</summary><p>Python is a friendly first choice. For websites, begin with HTML.</p></details>
 <details class="card"><summary>Is my progress saved?</summary><p>Yes, on this device and browser only.</p></details>
-<footer class="card" id="foot"><b>Spyro Tech Coding Lessons</b><p>Learn, practise and build.</p><a class="btn" target="_blank" rel="noopener" href="https://wa.me/233596346537">Chat on WhatsApp</a><p><small>© 2026 Spyro Tech</small></p><button id="top">↑ Back to top</button></footer>
+<footer class="card" id="foot"><b>Spyro Tech Coding Lessons</b><p>Learn, practise and build.</p><a class="btn" target="_blank" rel="noopener" href="https://wa.me/233596346537">Chat on WhatsApp</a><p><small>© 2026 Spyro Tech</small></p><button class="install">Download the app</button> <button id="top">↑ Back to top</button></footer>
 </div>
 <div id="lesson" hidden></div>
 </main></div>
@@ -181,8 +233,20 @@ if (new Date() >= new Date('2027-01-27T00:00:00Z'))
  <div><button data-q="0">Price</button> <button data-q="1">Where to start</button> <button data-q="2">Practice</button></div>
  <form id="send"><input id="text" placeholder="Type a message" aria-label="Message" required><button>Send on WhatsApp</button></form>
 </section>
+<div id="hackpage" hidden><main>
+<p><a href="#" id="hackBack">← Spyro Tech lessons</a></p>
+<h1>&gt;_ Ethical Hacking Lab</h1>
+<p id="hscore"></p><div id="hrooms"></div>
+<div class="card"><h2>Keep practising on legal training sites</h2>
+<p><a href="https://tryhackme.com" target="_blank" rel="noopener">TryHackMe</a></p>
+<p><a href="https://overthewire.org/wargames/bandit/" target="_blank" rel="noopener">OverTheWire Bandit</a></p>
+<p><a href="https://portswigger.net/web-security" target="_blank" rel="noopener">PortSwigger Web Security Academy</a></p></div>
+</main></div>
 <a id="bar" hidden target="_blank" rel="noopener" href="https://wa.me/233596346537?text=Hello%2C%20I%20am%20interested%20in%20private%20lessons">Private lessons: GHS 789.00 · Chat on WhatsApp</a>
 <script>
+// Christmas prices apply until the end of 6 January 2027.
+const PROMO = new Date() < new Date(2027, 0, 7);
+const LESSON = PROMO ? '450' : '789', CERT = PROMO ? '150' : '200';
 const lessons = {
   'Python': [
     'print("Hello, world!")',
@@ -314,6 +378,8 @@ ORDER BY age DESC;`, `UPDATE students SET age = 21
 WHERE name = 'Ama';`]
 };
 for (const k in extra) lessons[k].push(...extra[k]);
+const added = {"Python": ["total = 10 + 5 * 2\nprint(total)", "# This line is ignored\nprint(\"Hi\")", "print(17 % 5)", "print(\"Run\")  # explain it here"], "Java": ["int total = 10 + 5 * 2;", "// This line is ignored\nint age = 20;", "int left = 17 % 5;", "/* A comment\n   on two lines */"], "JavaScript": ["const total = 10 + 5 * 2;", "// This line is ignored\nlet age = 20;", "console.log(17 % 5);", "/* A comment\n   on two lines */"], "C++": ["int total = 10 + 5 * 2;", "// This line is ignored\nint age = 20;", "int left = 17 % 5;", "/* A comment\n   on two lines */"], "C": ["int total = 10 + 5 * 2;", "// This line is ignored\nint age = 20;", "int left = 17 % 5;", "/* A comment\n   on two lines */"], "C#": ["int total = 10 + 5 * 2;", "// This line is ignored\nint age = 20;", "int left = 17 % 5;", "/* A comment\n   on two lines */"], "PHP": ["<?php\n$total = 10 + 5 * 2;", "<?php\n// This line is ignored\n$age = 20;", "<?php\necho 17 % 5;", "<?php\n/* A comment\n   on two lines */"], "HTML": ["<button>Buy now</button>", "<div class=\"box\">\n  <p>Hi</p>\n</div>", "<button type=\"submit\">Send</button>", "<span>new</span>"], "CSS": [".box {\n  border: 2px solid teal;\n}", "button:hover {\n  background: gold;\n}", ".box {\n  border-radius: 8px;\n}", "a:hover {\n  color: red;\n}"], "SQL": ["SELECT COUNT(*) FROM students;", "DELETE FROM students\nWHERE name = 'Ama';", "SELECT AVG(age) FROM students;", "DELETE FROM students\nWHERE age < 5;"]};
+for (const k in added) lessons[k].push(...added[k].slice(0, 2));
 const more = [['Conditions','An if statement runs code only when its test is true. Try changing the age in your head and predict the result.'],['Functions','A function is a named, reusable block. It takes inputs and can return a result.'],['Lists and arrays','These hold several values together. Counting starts at position 0.']];
 const moreSpecial = {HTML:[['Images','img shows a picture. The alt text describes it for people who cannot see it.'],['Forms','Forms collect what visitors type.'],['Tables','tr is a row, th a heading cell and td a data cell.']],
 CSS:[['Text','These properties control how words look.'],['Spacing','Margin is space outside a box, padding is space inside.'],['Animation','Keyframes describe how an element changes over time.']],
@@ -358,6 +424,10 @@ function open_(name) {
     el('h3', (i + 1) + '. ' + title, c); el('p', info, c); el('pre', lessons[name][i], c);
     video(c, name, i, title);
     el('h4', 'Explanation', c); el('p', details[name === 'SQL' && title === 'Tables' ? 'Tables SQL' : title], c);
+    const [how, mistake, challenge] = deeper[name === 'SQL' && title === 'Tables' ? 'Tables SQL' : title];
+    el('h4', 'How it works', c); el('p', how, c);
+    el('h4', 'Common mistake', c); el('p', mistake, c);
+    el('h4', 'Try this', c); el('p', challenge, c);
     el('h4', 'Another example', c); el('pre', second[name][i], c);
     el('h4', 'Your turn', c);
     const t = el('textarea', '', c);
@@ -365,7 +435,7 @@ function open_(name) {
     t.autocapitalize = 'off'; t.spellcheck = false;
     const check = el('button', 'Check', c), out = el('p', '', c);
     watch.observe(c);
-    quiz(c, title);
+    quiz(c, own[name][i]);
     const passes = () => [lessons[name][i], second[name][i]].some(x => clean(t.value) === clean(x));
     check.onclick = () => out.textContent = passes() ? 'Correct, well done!' : 'Not quite. Compare and try again.';
     check.addEventListener('click', () => { if (passes()) { done.add(name + i); try { localStorage.setItem('done', JSON.stringify([...done])); } catch {} progress(); } });
@@ -441,7 +511,7 @@ $('find').oninput = () => {
 };
 document.querySelectorAll('[data-go]').forEach(b => b.onclick = () => $(b.dataset.go).scrollIntoView({behavior: still.matches ? 'auto' : 'smooth', block: 'center'}));
 $('top').onclick = () => scrollTo({top: 0, behavior: still.matches ? 'auto' : 'smooth'});
-const answers = [['How much are private lessons?','Private lessons are GHS 789.00.'],['Where do I start?','Try Python first, or HTML if you want to build websites.'],['How do I practise?','Open a language, type the code in the box and tap Check.']];
+const answers = [['How much are private lessons?','Private lessons are GHS ' + LESSON + '.00.'],['Where do I start?','Try Python first, or HTML if you want to build websites.'],['How do I practise?','Open a language, type the code in the box and tap Check.']];
 $('chatOpen').onclick = () => { $('chat').hidden = !$('chat').hidden; $('chatOpen').setAttribute('aria-expanded', !$('chat').hidden); };
 document.querySelectorAll('[data-q]').forEach(b => b.onclick = () => {
   const [q, a] = answers[b.dataset.q];
@@ -509,10 +579,8 @@ const quizzes = {
 'Adding rows':['Which command adds data?','INSERT','SELECT','ORDER'],
 'Sorting':['What does DESC do?','Puts the largest first','Puts the smallest first','Deletes rows'],
 'Updating':['Which part limits the rows that change?','WHERE','VALUES','FROM']};
-function quiz(card, title) {
-  const key = title === 'Tables' && $('lesson').querySelector('h2').textContent.startsWith('SQL') ? 'Tables SQL' : title;
-  if (!quizzes[key]) return;
-  const [question, right, ...wrong] = quizzes[key];
+function quiz(card, item) {
+  const [question, right, ...wrong] = item;
   el('h4', 'Quiz: ' + question, card);
   const options = [right, ...wrong].sort(() => Math.random() - .5);
   let out;
@@ -585,21 +653,20 @@ function pager(page, name) {
 }
 // Four extra questions per language: question, right answer, two wrong.
 const finals = {
-Python:[['Which starts a comment?','#','//','<!--'],['Which keyword defines a function?','def','func','function'],['What is the file extension?','.py','.pt','.python'],['Which shows output?','print()','echo()','show()']],
+Python:[['Which starts a comment?','#','//','<!--'],['Which keyword defines a function?','def','func','function'],['What is the file extension?','.py','.pt','.python'],['Which value is true or false?','bool','str','int']],
 Java:[['What is the file extension?','.java','.js','.jv'],['Which type holds a whole number?','int','String','boolean'],['Where does a program start?','main','start','run'],['Which starts a comment?','//','#','<!--']],
-JavaScript:[['What is the file extension?','.js','.java','.jsc'],['Which declares a constant?','const','fixed','final'],['Which prints to the console?','console.log','print.out','echo'],['Which starts a comment?','//','#','<!--']],
+JavaScript:[['What is the file extension?','.js','.java','.jsc'],['Which compares value and type?','===','=','=>'],['Which type is true or false?','boolean','string','number'],['Which starts a comment?','//','#','<!--']],
 HTML:[['What does the M in HTML mean?','Markup','Machine','Manual'],['Which tag makes a paragraph?','p','pg','para'],['What is the file extension?','.html','.css','.hm'],['How does a comment start?','<!--','//','#']],
 CSS:[['What does CSS stand for?','Cascading Style Sheets','Computer Style System','Creative Screen Sheets'],['What is the file extension?','.css','.html','.style'],['Which property sets the background?','background','backdrop','fill-page'],['How does a comment start?','/*','<!--','#']],
-'C++':[['What is a usual file extension?','.cpp','.cs','.py'],['Which prints output?','std::cout','echo','console.log'],['Which type holds a whole number?','int','double','bool'],['Which starts a comment?','//','#','<!--']],
-C:[['What is the file extension?','.c','.cs','.py'],['Which prints formatted output?','printf','echo','print.out'],['Which type holds one character?','char','int','float'],['What usually ends a statement?',';',':','.']],
-'C#':[['What is the file extension?','.cs','.c','.cpp'],['Which prints a line?','Console.WriteLine','console.log','printf'],['Which type holds text?','string','int','bool'],['Which starts a comment?','//','#','<!--']],
-PHP:[['What do variable names start with?','$','@','&'],['Which outputs text?','echo','say','console.log'],['What is the file extension?','.php','.ph','.html'],['What is the opening tag?','<?php','<php>','<!php']],
+'C++':[['What is a usual file extension?','.cpp','.cs','.py'],['Which ends a statement?',';',':','.'],['Which type holds a whole number?','int','double','bool'],['Which starts a comment?','//','#','<!--']],
+C:[['What is the file extension?','.c','.cs','.py'],['Where does a C program start?','main','begin','run'],['Which type holds one character?','char','int','float'],['Which starts a one-line comment?','//','#','<!--']],
+'C#':[['What is the file extension?','.cs','.c','.cpp'],['Where does a C# program start?','Main','Begin','Run'],['Which type is true or false?','bool','int','string'],['Which starts a comment?','//','#','<!--']],
+PHP:[['Which ends a PHP statement?',';',':','.'],['Which joins two strings?','.','+','&'],['What is the file extension?','.php','.ph','.html'],['What is the opening tag?','<?php','<php>','<!php']],
 SQL:[['What does the Q in SQL mean?','Query','Quick','Queue'],['Which removes rows?','DELETE','REMOVE','ERASE'],['What does * select?','All columns','All tables','One row'],['Which function counts rows?','COUNT','TOTAL','NUMBER']]};
 function finalTest(page, name) {
   const card = el('div', '', page); card.className = 'card seen';
   el('h3', name + ' final test', card);
-  const titles = (special[name] || common).concat(moreSpecial[name] || more).map(t => t[0]);
-  const all = titles.map(t => quizzes[name === 'SQL' && t === 'Tables' ? 'Tables SQL' : t]).concat(finals[name]);
+  const all = own[name].slice(0, 6).concat(finals[name]);
   const stage = el('div', '', card);
   let at = 0, score = 0;
   function ask() {
@@ -673,10 +740,10 @@ function certificate(card, language) {
   el('div', Array(60).fill('SAMPLE').join('   '), cert).className = 'tile';
   cert.oncontextmenu = e => e.preventDefault();
   el('div', 'PREVIEW · NOT YET ISSUED', cert).className = 'mark';
-  el('b', 'Certificate fee: GHS 200.00', card).className = 'cert fee';
+  el('b', 'Certificate fee: GHS ' + CERT + '.00', card).className = 'cert fee';
   const floats = el('div', '', card); floats.className = 'floats';
-  [['🎓 Request certificate (GHS 200)', 'Hello, I am ' + learner + '. I passed the ' + language + ' final test and want my certificate (GHS 200).'],
-   ['👩‍🏫 Request private lessons (GHS 789)', 'Hello, I am interested in private ' + language + ' lessons.'],
+  [['🎓 Request certificate (GHS ' + CERT + ')', 'Hello, I am ' + learner + '. I passed the ' + language + ' final test and want my certificate (GHS ' + CERT + ').'],
+   ['👩‍🏫 Request private lessons (GHS ' + LESSON + ')', 'Hello, I am interested in private ' + language + ' lessons.'],
    ['💬 Ask a question', 'Hello, I have a question about ' + language + '.']].forEach(([label, message], i) => {
     const a = el('a', label, floats);
     a.className = 'btn'; a.target = '_blank'; a.rel = 'noopener';
@@ -736,4 +803,114 @@ function video(card, name, i, title) {
   more.rel = 'noopener';
   more.className = id ? 'ytlink' : 'btn';
 }
+// App install and scroll reveal
+let installEvent;
+addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvent = e; });
+document.querySelectorAll('.install').forEach(b => b.onclick = async () => {
+  if (installEvent) { installEvent.prompt(); await installEvent.userChoice; installEvent = null; return; }
+  let tip = document.getElementById('tip');
+  if (!tip) { tip = el('p', '', b.closest('nav,footer')); tip.id = 'tip'; }
+  b.closest('nav,footer').append(tip);
+  tip.textContent = 'iPhone: open in Safari, tap Share, then Add to Home Screen. Android: open the browser menu, then Install app or Add to Home screen.';
+});
+if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
+const seeing = new IntersectionObserver(list => list.forEach(x => { if (x.isIntersecting) { x.target.classList.add('in'); seeing.unobserve(x.target); } }), {threshold: .08});
+document.querySelectorAll('#home > .card, #list').forEach(x => { x.classList.add('reveal'); seeing.observe(x); });
+// Each topic: how it works, a common mistake, a challenge.
+const deeper = {
+'Hello, world':['The computer reads your instruction, finds the text between the quotes and sends it to the screen. Nothing inside the quotes is treated as a command.','Leaving out a closing quote or bracket. The error may point to the next line, so check the line above too.','Change the message to greet yourself by name, then add a second line.'],
+'Variables':['First you choose a clear name, then you give it a value. Later the program swaps the name for that value. You can give it a new value at any time, unless the language marks it as constant.','Putting quotes around a number you want to calculate with, which turns it into text. Capital letters matter too: Age and age differ.','Make variables for an item, its price and quantity, then work out the total.'],
+'Loops':['A loop has a start, a test and a change. The body runs, the counter changes, and the test is checked again until there is nothing left to do.','Forgetting to change the counter, so the loop never ends. Also being one step off at the start or finish.','Print the numbers 1 to 10, then only the even ones.'],
+'Conditions':['The test gives true or false. True runs the first block; false skips to else if there is one. You can chain several tests, and the first true one wins.','Using a single = (store a value) where a comparison such as == is needed. In JavaScript and PHP, prefer ===.','Write a grade checker: 80 and above is excellent, 50 and above passes, anything else fails.'],
+'Functions':['Calling a function jumps to its code, passes in your values, runs it, then comes back to where you were. Returning a value is different from printing it.','Defining a function but never calling it, or forgetting return and getting no answer.','Write a function that takes a price and quantity and returns the total.'],
+'Lists and arrays':['Each item has a position number called an index. The last item is at length minus one. Loops and lists work well together.','Asking for a position that does not exist, such as item 3 in a list of 3.','Store five marks, then loop through them to find the total.'],
+'Headings':['Browsers and screen readers use headings as an outline of the page. Go down the levels in order.','Choosing a heading level for its size. Use CSS to change size.','Make a page title with two smaller section headings.'],
+'Links':['When tapped, the browser opens the address in href. It can be another site, a file in your folder, an email or a phone number.','Leaving out https:// for another website, so the browser looks for a local file.','Link to your favourite website and to an email address.'],
+'Lists':['The outer tag says what kind of list it is; each li is one entry. Lists can sit inside list items.','Writing text directly inside ul without li.','Make a numbered list of steps for cooking rice.'],
+'Images':['The browser fetches the file named in src. Width and height reserve space so the page does not jump.','A wrong file name or capital letter, which shows a broken picture.','Add a picture with a clear description.'],
+'Forms':['Inputs collect values, labels name them and the button submits. A server is needed to receive and keep the data.','Leaving out labels, so people cannot tell what to type.','Build a contact form with name, email and message.'],
+'Tables':['tr starts a row, then cells fill it from left to right. Use tables for data, not page layout.','Rows with different numbers of cells.','Make a price table with three products.'],
+'Colours':['You can write colours as names, hex codes such as #0d0f12, or rgb values. Later rules of equal strength override earlier ones.','Pale text on a pale background that is hard to read.','Give a page a dark background and light text.'],
+'Boxes':['Every element is a box with content, padding, border and margin. A class lets you reuse one style.','Forgetting the dot before a class name in CSS.','Make a card with a border and rounded corners.'],
+'Layout':['The flex parent arranges its children along a line. justify-content moves them along it and align-items across it.','Putting display: flex on the child instead of the parent.','Centre three boxes in a row.'],
+'Text':['Size, weight, line height and alignment control how readable text is.','Text that is too small for a phone.','Style a heading and a paragraph differently.'],
+'Spacing':['Margin separates boxes; padding gives content room inside. Each side can be set on its own.','Using margin when the background should grow, which needs padding.','Give a button comfortable padding and space below it.'],
+'Animation':['Keyframes list the stages; the animation property sets the name, duration and repeats.','Forgetting the duration, so nothing appears to move.','Make a box slide in from the left.'],
+'First query':['The database reads your statement, does the work and returns a result as a table.','Using double quotes for text. Standard SQL uses single quotes.','Select the result of 10 times 5.'],
+'Tables SQL':['CREATE TABLE sets the structure once. Rows are added later.','A missing comma between columns, or an extra one after the last.','Design a table for books with title and price.'],
+'Filtering':['Each row is tested; matching rows are kept. Combine tests with AND or OR.','Writing = NULL. Use IS NULL.','Find students older than 18 and younger than 25.'],
+'Adding rows':['Each INSERT adds data to the named columns. Columns you leave out get a default or stay empty.','Values in a different order from the columns.','Add two new students.'],
+'Sorting':['Sorting happens after filtering and changes only the result, not the stored table.','Placing ORDER BY before WHERE.','List names from Z to A.'],
+'Updating':['The database finds rows matching WHERE and changes only the columns named in SET.','Leaving out WHERE and changing every row. Run a SELECT first to check.','Change one student’s age.']};
+// Six questions per language, in lesson order: question, right answer, two wrong.
+const own = {
+Python:[['Which function shows text in Python?','print()','echo()','write()'],['After age = 20, what is age?','The number 20','The text "age"','Nothing'],['What does range(3) give?','0, 1, 2','1, 2, 3','3 only'],['If age = 15, what does the age check print?','Child','Adult','Nothing'],['What does add(2, 3) return?','5','23','6'],['Which adds an item to a list?','append()','push()','add_end()']],
+Java:[['Which line prints in Java?','System.out.println()','console.log()','print.line()'],['Which type stores "Ama"?','String','int','double'],['In for (int i = 0; i < 3; i++), what is the last i?','2','3','4'],['What does >= mean?','Greater than or equal to','Less than','Not equal to'],['What does return send back?','A result to the caller','The program to the start','An error'],['What is marks[0] in {70, 85}?','70','85','0']],
+JavaScript:[['Which prints to the console?','console.log()','System.print()','echo()'],['Which keyword stops a variable being reassigned?','const','let','var'],['What does i++ do?','Adds 1 to i','Doubles i','Resets i'],['When does if (age >= 18) run its block?','When age is 18 or more','Only when age is 18','When age is under 18'],['How do you call a function named add?','add(2, 3)','call add','add[2, 3]'],['Which adds to the end of an array?','push()','append()','insertEnd()']],
+HTML:[['Which closes an h1 heading?','</h1>','<h1/end>','<close h1>'],['Which tag creates a link?','a','link-to','href'],['Which tag makes a bulleted list?','ul','ol','bl'],['Which attribute names the picture file?','src','href','file'],['Which input type checks an email address?','email','mailbox','address'],['Which tag makes a heading cell?','th','tr','thead-row']],
+CSS:[['In h1 { color: teal; }, what is h1?','The selector','The value','The property'],['What does padding: 16px add?','Space inside the box','Space outside the box','A border'],['What does gap do in a flex row?','Spaces the items apart','Hides an item','Makes text bold'],['Which value centres text?','text-align: center','text-size: middle','align: text'],['What does margin control?','Space outside an element','Text colour','Image size'],['In animation: fade 2s, what is 2s?','How long it lasts','How big it is','How many boxes']],
+'C++':[['Which library gives std::cout?','iostream','stdio.h','string.web'],['Which type holds 9.5?','double','int','char'],['Which operator sends text to std::cout?','<<','>>','=>'],['What goes around an if test?','Brackets ( )','Quotes " "','Angle brackets < >'],['In int add(int a, int b), what is the first int?','The return type','A variable name','A loop'],['How many items fit in int marks[2]?','2','3','1']],
+C:[['Which header declares printf?','stdio.h','iostream','text.h'],['How is a single character written?','\'A\'','"A" only','A()'],['What does %d print?','A whole number','A date','A picture'],['What ends each statement in C?','A semicolon','A full stop','A comma'],['What does void mean in (void)?','It takes no inputs','It never ends','It is hidden'],['Which is the second item of marks?','marks[1]','marks[2]','marks(2)']],
+'C#':[['Which prints a line in C#?','System.Console.WriteLine()','printf()','console.log()'],['Which type holds "Ama"?','string','int','bool'],['In a loop with i < 3, how many times does it run?','3','2','4'],['What happens if an if test is false?','The block is skipped','The program closes','It runs twice'],['What type does int Add(...) return?','A whole number','Text','Nothing'],['What does fruits.Length give?','The number of items','The first item','The longest word']],
+PHP:[['Which statement outputs text in PHP?','echo','say','log'],['Which is a valid PHP variable?','$age','@age','age$'],['In $i < 3, when does the loop stop?','When $i reaches 3','When $i is 1','It never stops'],['Which symbol starts a block of code?','{','<','#'],['Which keyword creates a function?','function','def','fun'],['What is $fruits[0]?','The first item','The last item','The number of items']],
+SQL:[['Which ends a SQL statement?','A semicolon','A colon','A slash'],['Which type holds a whole number?','INTEGER','TEXT','WORD'],['What does WHERE age > 18 keep?','Rows with age above 18','Every row','Rows aged exactly 18'],['Which word comes before the new data?','VALUES','DATA','ITEMS'],['Which sorts from smallest to largest?','ASC','DESC','TOP'],['Which word sets the new value in UPDATE?','SET','PUT','CHANGE']]};
+// The promo disappears after 6 January 2027.
+if (new Date() >= new Date(2027, 0, 7)) document.getElementById('xmas').hidden = true;
+// Show the current price in the page text.
+if (PROMO) {
+  const walk = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+  for (let n; (n = walk.nextNode());) {
+    if (!n.parentElement.closest('#xmas, script')) n.nodeValue = n.nodeValue.replace('GHS 789.00', 'GHS 450.00 (Christmas promo)');
+  }
+  for (let i = 0; i < 24; i++) {
+    const s = el('span', '❄', document.body);
+    s.className = 'snow'; s.setAttribute('aria-hidden', 'true');
+    s.style.cssText = `left:${(i * 41) % 100}%;font-size:${10 + i % 4 * 5}px;animation-delay:-${i * .9}s;animation-duration:${8 + i % 6}s`;
+  }
+}
+const added2 = {"": [["Operators", "Operators do calculations. Multiplication happens before addition.", "Operators such as +, -, *, / and % work on values. Use brackets to choose what is calculated first. Everyday example: working out a bill.", "The computer solves brackets first, then multiplication, division and remainder, then adding and subtracting.", "Expecting whole-number division to keep decimals in every language.", "Work out the total cost of 3 items at 25 each, plus 10 for delivery."], ["Comments", "Comments are notes for people. The program skips them.", "A comment explains why code is there. It helps you and others later. Everyday example: a note written in a recipe margin.", "When the program runs, commented text is ignored, so you can also switch off a line while testing.", "Writing comments that only repeat the code, or forgetting to close a block comment.", "Add a comment above a loop saying what it is for."]], "HTML": [["Buttons", "button makes something people can tap.", "The words between the tags are the label. Buttons send forms or start actions.", "A tap triggers the form or a script attached to the button.", "Using a div as a button, which keyboards cannot reach.", "Make a button that says Subscribe."], ["Containers", "div groups related content so it can be styled together.", "div is a block box and span wraps a few words inside a line.", "The browser stacks divs one under another unless CSS says otherwise.", "Forgetting to close a div, which breaks the layout.", "Group a heading and paragraph inside one div."]], "CSS": [["Borders", "border draws a line around a box.", "Give the width, style and colour, in one line.", "The border sits between padding and margin.", "Leaving out the style, so no line appears.", "Make a gold dashed border."], ["Hover effects", "hover changes a style when the pointer is over an element.", "Add :hover after the selector. Touch screens show it on tap.", "The browser applies the rule only while the pointer is there.", "Putting a space before :hover.", "Change a button colour on hover."]], "SQL": [["Counting", "COUNT and AVG summarise many rows.", "These are aggregate functions: they return one answer for a group of rows.", "The database reads the matching rows and calculates one result.", "Mixing a name column with COUNT without GROUP BY.", "Count students older than 18."], ["Deleting", "DELETE removes rows from a table.", "Always say which rows with WHERE.", "Matching rows are removed; the table itself stays.", "Running DELETE without WHERE.", "Delete one student by name, after checking with SELECT."]]};
+const ownAdded = {"Python": [["What is 10 + 5 * 2?", "20", "30", "17"], ["What starts a Python comment?", "#", "//", "--"]], "Java": [["Which runs first in 10 + 5 * 2?", "Multiplication", "Addition", "Left to right only"], ["What does Java do with a comment?", "Ignores it", "Prints it", "Runs it twice"]], "JavaScript": [["What does % give?", "The remainder", "A percentage", "The average"], ["Which makes a one-line comment?", "// note", "# note", "<!-- note"]], "C++": [["What is 17 % 5 in C++?", "2", "3", "12"], ["Which makes a block comment?", "/* */", "{ }", "( )"]], "C": [["What is 10 + 5 * 2 in C?", "20", "30", "25"], ["Why write comments?", "To explain code to people", "To speed up the program", "To store data"]], "C#": [["Which operator multiplies in C#?", "*", "x", "&"], ["Is a comment run by the program?", "No", "Yes", "Only once"]], "PHP": [["What is 17 % 5 in PHP?", "2", "3.4", "22"], ["Which is a PHP comment?", "// note", "<note>", "$note"]], "HTML": [["Which tag makes a clickable button?", "button", "click", "btn-tag"], ["What is a div used for?", "Grouping content", "Dividing numbers", "Playing video"]], "CSS": [["What does solid describe in a border?", "Its line style", "Its colour", "Its width"], ["When does :hover apply?", "When the pointer is over it", "When the page closes", "Always"]], "SQL": [["What does COUNT(*) return?", "The number of rows", "The sum of ages", "The first row"], ["What if DELETE has no WHERE?", "All rows are removed", "Nothing happens", "One row is removed"]]};
+for (const k in added2) {
+  const list = k ? moreSpecial[k] : more;
+  added2[k].forEach(([title, info, detail, ...rest]) => { list.push([title, info]); details[title] = detail; deeper[title] = rest; });
+}
+for (const k in ownAdded) { own[k].push(...ownAdded[k]); second[k].push(...added[k].slice(2)); }
+// Ethical hacking page, at the address ending #hacking
+{
+
+const rooms = [
+ ['The golden rule', 'Ethical hackers test only systems they own or have written permission to test. Accessing anything else is a crime, even if you change nothing. Report weaknesses privately to the owner.', 'What must you have before testing someone else’s system? (one word)', 'permission'],
+ ['Encoding is not secrecy', 'Base64 only rewrites data in other characters. Anyone can reverse it, so it never protects passwords. Search for a Base64 decoder to read the message.', 'Decode: a25vd2xlZGdl', 'knowledge'],
+ ['Old ciphers', 'A Caesar cipher shifts each letter along the alphabet. It is easy to break, which is why modern encryption is used.', 'Each letter was moved 3 forward. Decode: VHFXUH', 'secure'],
+ ['Spot the phishing', 'Fake sites copy real names with small changes. Read the address carefully before typing a password.', 'Type the fake one: google.com or g00gle-login.com', 'g00gle-login.com'],
+ ['Never hide secrets in pages', 'Anyone can view a web page’s source, including comments. Secrets belong on the server.', 'Find the secret: <p>Welcome</p> <!-- key: viewsource -->', 'viewsource'],
+ ['Ports', 'A port is a numbered door for a service. Encrypted websites use their own standard one.', 'Which port number does HTTPS normally use?', '443']];
+
+let solved = [];
+try { solved = JSON.parse(localStorage.getItem('rooms') || '[]'); } catch {}
+const score = document.getElementById('hscore');
+const count = () => score.textContent = solved.length + ' of ' + rooms.length + ' rooms solved';
+rooms.forEach(([title, lesson, task, answer], i) => {
+  const c = el('div', '', document.getElementById('hrooms')); c.className = 'card';
+  el('h2', 'Room ' + (i + 1) + ': ' + title, c); el('p', lesson, c); el('p', task, c);
+  const input = el('input', '', c); input.placeholder = 'Your answer'; input.autocapitalize = 'off';
+  const go = el('button', 'Submit flag', c), out = el('p', solved.includes(i) ? '✅ Solved' : '', c);
+  go.onclick = () => {
+    const right = input.value.trim().toLowerCase() === answer;
+    if (right && !solved.includes(i)) { solved.push(i); try { localStorage.setItem('rooms', JSON.stringify(solved)); } catch {} }
+    out.textContent = right ? '✅ Room solved!' : '❌ Not yet. Read the lesson and try again.';
+    count();
+  };
+});
+count();
+}
+const route = () => {
+  const on = location.hash === '#hacking';
+  $('hackpage').hidden = !on;
+  document.body.style.overflow = on ? 'hidden' : '';
+  if (on) { stopVideos(); $('hackpage').scrollTop = 0; }
+};
+addEventListener('hashchange', route);
+$('hackBack').onclick = e => { e.preventDefault(); history.replaceState(null, '', location.pathname); route(); };
+route();
 </script></body></html>
