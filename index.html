@@ -913,4 +913,50 @@ const route = () => {
 addEventListener('hashchange', route);
 $('hackBack').onclick = e => { e.preventDefault(); history.replaceState(null, '', location.pathname); route(); };
 route();
-</script></body></html>
+</script></script>
+
+<a href="#builder" style="display:block;text-align:center;margin:20px">
+<button style="background:linear-gradient(90deg,#7c4dff,#ff0080);color:white;padding:15px 25px;border:none;border-radius:25px;font-weight:900">
+💻 Open HTML / CSS / JS Builder
+</button>
+</a>
+
+<div id="builderPage" hidden style="position:fixed;inset:0;background:#111;color:white;z-index:999;overflow:auto">
+<div style="background:linear-gradient(90deg,#7c4dff,#ff0080);padding:15px;text-align:center">
+<h2>🐉 Spyro Tech Builder</h2>
+<a href="#" style="color:#ffee00;font-weight:bold">⬅ Back to Lessons</a>
+</div>
+
+<div style="display:flex">
+<button onclick="bTab('bHtml')" style="flex:1;padding:12px;font-weight:900">HTML</button>
+<button onclick="bTab('bCss')" style="flex:1;padding:12px;font-weight:900">CSS</button>
+<button onclick="bTab('bJs')" style="flex:1;padding:12px;font-weight:900">JavaScript</button>
+</div>
+
+<textarea id="bHtml" style="width:100%;height:200px;background:#1e1e1e;color:#00e676"><h1>Hello Spyro Tech!</h1><button onclick="hello()">Click Me</button></textarea>
+<textarea id="bCss" style="width:100%;height:200px;background:#1e1e1e;color:#00e676;display:none">body{text-align:center;font-family:sans-serif}h1{color:#7c4dff}button{background:#ff0080;color:white;border:none;padding:12px 20px;border-radius:20px}</textarea>
+<textarea id="bJs" style="width:100%;height:200px;background:#1e1e1e;color:#00e676;display:none">function hello(){alert('Welcome to Spyro Tech!')}</textarea>
+
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:8px">
+<button onclick="bRun()" style="padding:13px;background:#00e676;border:none;border-radius:12px;font-weight:900">▶ RUN</button>
+<button onclick="bSave()" style="padding:13px;background:#ffee00;border:none;border-radius:12px;font-weight:900">💾 SAVE</button>
+<button onclick="bDownload()" style="padding:13px;background:#00b0ff;color:white;border:none;border-radius:12px;font-weight:900">⬇ DOWNLOAD</button>
+<button onclick="bClear()" style="padding:13px;background:#ff0080;color:white;border:none;border-radius:12px;font-weight:900">🗑 CLEAR</button>
+</div>
+
+<iframe id="bResult" style="width:100%;height:320px;background:white;border:none"></iframe>
+</div>
+
+<script>
+const bHtml=document.getElementById('bHtml'),bCss=document.getElementById('bCss'),bJs=document.getElementById('bJs');
+function bTab(id){[bHtml,bCss,bJs].forEach(t=>t.style.display=t.id==id?'block':'none')}
+function bBuild(){return `<!DOCTYPE html><html><head><meta name="viewport" content="width=device-width,initial-scale=1"><style>${bCss.value}</style></head><body>${bHtml.value}<script>${bJs.value}<\/script></body></html>`}
+function bRun(){document.getElementById('bResult').srcdoc=bBuild()}
+function bSave(){localStorage.setItem('spyro_builder',JSON.stringify([bHtml.value,bCss.value,bJs.value]));alert('Saved ✅')}
+function bDownload(){let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([bBuild()],{type:'text/html'}));a.download='spyro-tech-project.html';a.click()}
+function bClear(){if(confirm('Clear everything?')){bHtml.value=bCss.value=bJs.value='';bRun()}}
+try{let s=JSON.parse(localStorage.getItem('spyro_builder'));if(s){[bHtml.value,bCss.value,bJs.value]=s}}catch(e){}
+function bRoute(){document.getElementById('builderPage').hidden=location.hash!=='#builder';if(location.hash==='#builder')bRun()}
+addEventListener('hashchange',bRoute);bRoute();
+</script>
+</body></html>
