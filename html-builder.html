@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Spyro Tech - Code Builder</title>
+<style>
+*{box-sizing:border-box}
+body{font-family:sans-serif;margin:0;background:#111;color:white}
+header{background:linear-gradient(90deg,#7c4dff,#ff0080);padding:15px;text-align:center}
+header a{color:#ffee00;font-weight:bold;text-decoration:none}
+.tabs{display:flex}
+.tabs button{flex:1;padding:13px;border:none;font-weight:900;background:#222;color:white}
+.tabs button.active{background:#7c4dff}
+textarea{width:100%;height:230px;background:#1e1e1e;color:#00e676;border:none;padding:12px;font-size:14px;display:none}
+textarea.show{display:block}
+.actions{padding:8px;display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.actions button{padding:13px;border:none;border-radius:12px;font-weight:900}
+.run{background:#00e676}.save{background:#ffee00}
+.download{background:#00b0ff;color:white}.clear{background:#ff0080;color:white}
+iframe{width:100%;height:340px;background:white;border:none}
+</style>
+</head>
+<body>
+
+<header>
+<h2>🐉 SPYRO TECH CODING LESSONS</h2>
+<p>HTML • CSS • JavaScript Builder</p>
+<a href="index.html">⬅ Back to Lessons</a>
+</header>
+
+<div class="tabs">
+<button class="active" onclick="tab('html',this)">HTML</button>
+<button onclick="tab('css',this)">CSS</button>
+<button onclick="tab('js',this)">JavaScript</button>
+</div>
+
+<textarea id="html" class="show"><h1>Hello Spyro Tech!</h1>
+<p>I am learning coding 🔥</p>
+<button onclick="hello()">Click Me</button></textarea>
+
+<textarea id="css">body{font-family:sans-serif;text-align:center;background:#f3e8ff}
+h1{color:#7c4dff}
+button{background:#ff0080;color:white;border:none;padding:12px 20px;border-radius:20px;font-weight:bold}</textarea>
+
+<textarea id="js">function hello(){
+alert("Welcome to Spyro Tech Lessons! 🐉");
+}</textarea>
+
+<div class="actions">
+<button class="run" onclick="run()">▶ RUN</button>
+<button class="save" onclick="save()">💾 SAVE</button>
+<button class="download" onclick="download()">⬇ DOWNLOAD</button>
+<button class="clear" onclick="clearAll()">🗑 CLEAR</button>
+</div>
+
+<h3 style="padding:0 12px">👀 Your Result:</h3>
+<iframe id="result"></iframe>
+
+<script>
+function tab(id,btn){
+document.querySelectorAll('textarea').forEach(t=>t.classList.remove('show'));
+document.querySelectorAll('.tabs button').forEach(b=>b.classList.remove('active'));
+document.getElementById(id).classList.add('show');
+btn.classList.add('active');
+}
+function build(){
+return `<!DOCTYPE html><html><head><meta name="viewport" content="width=device-width,initial-scale=1"><style>${css.value}</style></head><body>${html.value}<script>${js.value}<\/script></body></html>`;
+}
+function run(){result.srcdoc=build();}
+function save(){
+localStorage.setItem('spyro_html',html.value);
+localStorage.setItem('spyro_css',css.value);
+localStorage.setItem('spyro_js',js.value);
+alert('Saved ✅ E go still dey when you come back!');
+}
+function download(){
+let a=document.createElement('a');
+a.href=URL.createObjectURL(new Blob([build()],{type:'text/html'}));
+a.download='spyro-tech-project.html';
+a.click();
+}
+function clearAll(){
+if(confirm('Clear everything?')){html.value='';css.value='';js.value='';run();}
+}
+// Load saved code
+if(localStorage.getItem('spyro_html')){
+html.value=localStorage.getItem('spyro_html');
+css.value=localStorage.getItem('spyro_css');
+js.value=localStorage.getItem('spyro_js');
+}
+run();
+</script>
+</body>
+</html>
