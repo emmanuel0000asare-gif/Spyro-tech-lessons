@@ -5233,5 +5233,245 @@ alert('✅ Application submitted. Spyro Tech will contact you by phone, WhatsApp
 },true);
 })();
 </script>
+ <script>
+(function(){
+/* Add MoMo account name to admission letter */
+function addNameToLetter(){
+  let box=document.getElementById('letterPayment');
+  if(box && !box.innerHTML.includes('Chowietey Gideon Sansah')){
+    box.innerHTML=box.innerHTML.replace(
+      '<b>0596346537</b>',
+      '<b>0596346537</b> (Account Name: <b>Chowietey Gideon Sansah</b>)'
+    );
+  }
+}
+addNameToLetter();
+setInterval(addNameToLetter,600);
+
+/* Add MoMo account name to application form popup */
+let previousOpen=window.open;
+window.open=function(){
+  let win=previousOpen.apply(window,arguments);
+  if(win){
+    let tries=0;
+    let timer=setInterval(function(){
+      tries++;
+      try{
+        let box=win.document.getElementById('paymentBox');
+        if(box && !box.innerHTML.includes('Chowietey Gideon Sansah')){
+          box.innerHTML=box.innerHTML.replace(
+            '0596346537</b><br>',
+            '0596346537</b><br>Account Name: <b>Chowietey Gideon Sansah</b><br>'
+          );
+          clearInterval(timer);
+        }
+      }catch(e){}
+      if(tries>50)clearInterval(timer);
+    },300);
+  }
+  return win;
+};
+})();
+</script>
+ <style>
+#timetableSection{margin:24px 0;background:#fff;border:1px solid #e2e8f0;
+border-radius:16px;padding:24px}
+#timetableSection h2{color:#0a1931!important;text-align:center;margin:0 0 8px}
+.startDate{background:#d71920;color:#fff;text-align:center;font-weight:bold;
+padding:14px;border-radius:12px;margin:14px 0;font-size:18px}
+.timeGrid{display:grid;gap:14px}
+@media(min-width:700px){.timeGrid{grid-template-columns:1fr 1fr 1fr}}
+.timeCard{background:#f8fafc;border:1px solid #e2e8f0;border-radius:12px;
+padding:18px;text-align:center;line-height:1.7}
+.timeCard h3{color:#000!important;margin:0 0 8px}
+.timeCard .time{color:#d71920;font-weight:bold;font-size:18px}
+</style>
+
+<script>
+(function(){
+function addTimetable(){
+  let app=document.getElementById('app');
+  if(!app || document.getElementById('timetableSection')) return;
+
+  let section=document.createElement('section');
+  section.id='timetableSection';
+  section.innerHTML=`
+    <h2>🗓️ Class Timetable</h2>
+    <div class="startDate">🚀 Next Batch Starts: 25 April 2027</div>
+    <div class="timeGrid">
+      <div class="timeCard">
+        <h3>☀️ Regular</h3>
+        Monday to Friday<br>
+        <span class="time">7:00 AM - 11:00 AM</span>
+      </div>
+      <div class="timeCard">
+        <h3>🌙 Evening</h3>
+        Monday to Friday<br>
+        <span class="time">5:00 PM - 9:00 PM</span>
+      </div>
+      <div class="timeCard">
+        <h3>🎉 Weekend</h3>
+        Saturday and Sunday<br>
+        <span class="time">11:00 AM - 7:00 PM</span>
+      </div>
+    </div>
+    <p style="text-align:center;line-height:1.7">
+      Choose the class time that works best for you when you apply.
+    </p>
+  `;
+
+  let details=document.getElementById('programmeDetails');
+  if(details) details.after(section);
+  else app.appendChild(section);
+
+  /* Replace the old vague start-date text */
+  document.querySelectorAll('#programmeDetails p').forEach(function(p){
+    if(p.textContent.includes('Next Batch Starts')){
+      p.innerHTML='<b>Next Batch Starts:</b> 25 April 2027<br>Regular, Evening and Weekend classes available.';
+    }
+  });
+}
+addTimetable();
+setInterval(addTimetable,600);
+})();
+</script>
+ <style>
+#spyroLogo{display:block;width:180px;max-width:70%;height:auto;
+margin:10px auto;border-radius:16px}
+#footerLogo{display:block;width:130px;height:auto;margin:0 auto 10px;
+border-radius:14px;background:#fff;padding:6px}
+#letterLogo{display:block;width:150px;height:auto;margin:0 auto 12px}
+</style>
+
+<script>
+(function(){
+function addLogos(){
+  /* Main website logo */
+  let app=document.getElementById('app');
+  if(app && !document.getElementById('spyroLogo')){
+    let img=document.createElement('img');
+    img.id='spyroLogo';
+    img.src='logo.png';
+    img.alt='Spyro Tech Logo';
+    app.prepend(img);
+  }
+
+  /* Footer logo: replace dragon emoji */
+  let footer=document.getElementById('spyroFooter');
+  if(footer && !document.getElementById('footerLogo')){
+    let img=document.createElement('img');
+    img.id='footerLogo';
+    img.src='logo.png';
+    img.alt='Spyro Tech Logo';
+    footer.prepend(img);
+    footer.querySelectorAll('div').forEach(function(d){
+      if(d.textContent.trim()==='🐉') d.remove();
+    });
+  }
+
+  /* Admission letter logo */
+  let letter=document.getElementById('admissionLetter');
+  if(letter && !document.getElementById('letterLogo')){
+    let img=document.createElement('img');
+    img.id='letterLogo';
+    img.src='logo.png';
+    img.alt='Spyro Tech Logo';
+    letter.prepend(img);
+  }
+}
+addLogos();
+setInterval(addLogos,600);
+})();
+</script>
+ <style>
+#policySection{margin:24px 0;background:#fff;border:1px solid #e2e8f0;
+border-radius:16px;padding:24px;line-height:1.7}
+#policySection h2{color:#0a1931!important;text-align:center;margin:0 0 16px}
+#policySection h3{color:#000!important;margin:18px 0 6px}
+#policySection p{color:#475569}
+</style>
+
+<script>
+(function(){
+function addPolicies(){
+  let app=document.getElementById('app');
+  if(!app || document.getElementById('policySection')) return;
+
+  let section=document.createElement('section');
+  section.id='policySection';
+  section.innerHTML=`
+    <h2>📜 Policies</h2>
+
+    <h3>💳 Payment Policy</h3>
+    <p>The programme fee is <b>GH₵1,200</b>. Students may pay in full,
+    or pay <b>70% (GH₵840)</b> first to secure admission and pay the
+    remaining <b>GH₵360</b> later as agreed with Spyro Tech.</p>
+
+    <h3>↩️ Refund Policy</h3>
+    <p>Students who pay and later decide not to join will receive a
+    <b>full refund if classes have not started</b>. Once classes have
+    started, refunds will be reviewed by Spyro Tech management.</p>
+
+    <h3>🔒 Privacy Policy</h3>
+    <p>Spyro Tech collects applicant information such as name, phone number,
+    email, passport picture and result slip only for admission and
+    communication purposes. Your information will not be sold to third parties.</p>
+
+    <h3>📌 Terms</h3>
+    <p>Students are expected to attend classes, complete assignments and
+    respect instructors and fellow students. Certificates are awarded to
+    students who complete the programme and required assessments.</p>
+  `;
+
+  let footer=document.getElementById('spyroFooter');
+  if(footer) footer.before(section);
+  else app.appendChild(section);
+}
+addPolicies();
+setInterval(addPolicies,600);
+
+/* Update FAQ installment answer */
+function updateFaq(){
+  document.querySelectorAll('#faq details p').forEach(function(p){
+    if(p.textContent.includes('discuss payment arrangements')){
+      p.innerHTML='Yes. You can pay <b>70% (GH₵840)</b> first to secure your admission, then pay the remaining <b>GH₵360</b> later as agreed with Spyro Tech.';
+    }
+  });
+}
+updateFaq();
+setInterval(updateFaq,600);
+
+/* Add 70% option to admission letter payment */
+function updateLetter(){
+  let box=document.getElementById('letterPayment');
+  if(box && !box.innerHTML.includes('GH₵840')){
+    box.innerHTML+='<br><b>Installment Option:</b> You may pay <b>70% (GH₵840)</b> first and the remaining <b>GH₵360</b> later.';
+  }
+}
+updateLetter();
+setInterval(updateLetter,600);
+
+/* Add 70% option to application form payment box */
+let previousOpen=window.open;
+window.open=function(){
+  let win=previousOpen.apply(window,arguments);
+  if(win){
+    let tries=0;
+    let timer=setInterval(function(){
+      tries++;
+      try{
+        let box=win.document.getElementById('paymentBox');
+        if(box && !box.innerHTML.includes('GH₵840')){
+          box.innerHTML+='<br><b>Installment Option:</b> Pay <b>70% (GH₵840)</b> first, remaining <b>GH₵360</b> later.';
+          clearInterval(timer);
+        }
+      }catch(e){}
+      if(tries>50)clearInterval(timer);
+    },300);
+  }
+  return win;
+};
+})();
+</script>
 </body></html>
 
