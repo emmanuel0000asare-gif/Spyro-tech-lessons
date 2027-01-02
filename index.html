@@ -3357,5 +3357,19 @@ fixInquire();
 setInterval(fixInquire,800);
 })();
 </script>
+ <div id="formTest" style="position:fixed;left:12px;right:12px;bottom:90px;z-index:99999;background:#d71920;color:#fff;padding:16px;border-radius:12px;text-align:center;font-weight:bold">
+FORM FIX V2 IS LOADED
+</div>
+<script>
+setTimeout(()=>{
+let box=document.getElementById('inquireBox');
+if(box){
+let title=box.querySelector('h3');
+if(title)title.textContent='Inquire Now V2';
+let msg=box.querySelector('#inquireMsg');
+if(msg)msg.textContent='';
+}
+},1000);
+</script>
 </body></html>
 
