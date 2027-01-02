@@ -975,3 +975,8 @@ try{let s=JSON.parse(localStorage.getItem('spyro_builder'));if(s){[bHtml.value,b
 function bRoute(){document.getElementById('builderPage').hidden=location.hash!=='#builder';if(location.hash==='#builder')bRun()}
 addEventListener('hashchange',bRoute);bRoute();
 </script>
+addEventListener('hashchange',bRoute);bRoute();
+</script>
+<style>.snow{display:none!important}</style>
+<script>document.querySelectorAll('.snow').forEach(e=>e.remove())</script>
+</body></html>
