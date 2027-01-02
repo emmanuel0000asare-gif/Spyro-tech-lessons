@@ -979,4 +979,40 @@ addEventListener('hashchange',bRoute);bRoute();
 </script>
 <style>.snow{display:none!important}</style>
 <script>document.querySelectorAll('.snow').forEach(e=>e.remove())</script>
+ <script>
+// 🐉 Spyro Tech Pro Features
+const pro=document.createElement('div');
+pro.style.cssText='display:flex;gap:6px;flex-wrap:wrap;padding:8px;background:#1a1a2e;position:sticky;top:0;z-index:10';
+pro.innerHTML=`
+<button onclick="proCopy()" style="flex:1;padding:10px;border:none;border-radius:10px;font-weight:900">📋 Copy</button>
+<button onclick="proFormat()" style="flex:1;padding:10px;border:none;border-radius:10px;font-weight:900">✨ Format</button>
+<button onclick="proFont(1)" style="flex:1;padding:10px;border:none;border-radius:10px;font-weight:900">A+</button>
+<button onclick="proFont(-1)" style="flex:1;padding:10px;border:none;border-radius:10px;font-weight:900">A-</button>
+<button onclick="proTheme()" style="flex:1;padding:10px;border:none;border-radius:10px;font-weight:900">🌙 Theme</button>
+<button onclick="proFull()" style="flex:1;padding:10px;border:none;border-radius:10px;font-weight:900">⛶ Fullscreen</button>
+<span id="proStatus" style="width:100%;text-align:center;color:#00e676;font-size:13px">✅ Auto-save ON</span>`;
+document.getElementById('builderPage').prepend(pro);
+
+let proSize=14,proDark=true;
+function proActive(){return [bHtml,bCss,bJs].find(t=>t.style.display!=='none')||bHtml}
+function proMsg(m){document.getElementById('proStatus').textContent=m}
+function proCopy(){navigator.clipboard.writeText(proActive().value);proMsg('📋 Code copied!')}
+function proFormat(){let t=proActive();t.value=t.value.replace(/></g,'>\n<').replace(/;/g,';\n').replace(/{/g,'{\n').replace(/}/g,'\n}\n');proMsg('✨ Code formatted!');bRun()}
+function proFont(n){proSize=Math.min(22,Math.max(11,proSize+n));[bHtml,bCss,bJs].forEach(t=>t.style.fontSize=proSize+'px');proMsg('🔤 Font size: '+proSize+'px')}
+function proTheme(){proDark=!proDark;[bHtml,bCss,bJs].forEach(t=>{t.style.background=proDark?'#1e1e1e':'#ffffff';t.style.color=proDark?'#00e676':'#111111'});proMsg(proDark?'🌙 Dark theme':'☀️ Light theme')}
+function proFull(){let p=document.getElementById('builderPage');document.fullscreenElement?document.exitFullscreen():p.requestFullscreen()}
+
+// Auto-save + auto-run while typing
+[bHtml,bCss,bJs].forEach(t=>t.addEventListener('input',()=>{
+localStorage.setItem('spyro_builder',JSON.stringify([bHtml.value,bCss.value,bJs.value]));
+proMsg('💾 Auto-saved '+new Date().toLocaleTimeString());
+clearTimeout(window.proT);window.proT=setTimeout(bRun,600);
+}));
+
+// Tab key inserts spaces like VS Code
+[bHtml,bCss,bJs].forEach(t=>t.addEventListener('keydown',e=>{
+if(e.key==='Tab'&&t.value.trim()!=='!'){e.preventDefault();let s=t.selectionStart;t.setRangeText('  ',s,t.selectionEnd,'end')}
+}));
+</script>
 </body></html>
+
