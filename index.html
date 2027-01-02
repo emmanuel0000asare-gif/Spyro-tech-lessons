@@ -3223,5 +3223,70 @@ title.style.setProperty('opacity','1','important');
 forceRows();setInterval(forceRows,500);
 })();
 </script>
+ <style>
+script,style{display:none!important}
+#inquireBox input,#inquireBox select{
+background:#fff!important;color:#000!important;
+border:1px solid #cbd5e1!important;
+}
+#inquireBox button{
+background:#d71920!important;color:#fff!important;
+text-transform:none!important;letter-spacing:0!important;
+}
+</style>
+
+<script>
+(function(){
+const SPYRO_EMAIL='newtonjnr848@gmail.com';
+
+async function sendForm(e,form,msg){
+e.preventDefault();
+let data=Object.fromEntries(new FormData(form));
+
+if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(data.email||'')){
+msg.textContent='❌ Please enter a complete email address, for example name@gmail.com.';
+return;
+}
+let btn=form.querySelector('button[type=submit],#privateSubmit');
+let old=btn.textContent;
+btn.disabled=true;btn.textContent='Sending...';
+msg.textContent='';
+
+data._subject='Spyro Tech Inquiry - '+data.name;
+data._template='table';
+
+try{
+let res=await fetch('https://formsubmit.co/ajax/'+SPYRO_EMAIL,{
+method:'POST',
+headers:{'Content-Type':'application/json','Accept':'application/json'},
+body:JSON.stringify(data)
+});
+let result=await res.json().catch(()=>({}));
+if(!res.ok||result.success===false||result.success==='false'){
+throw new Error(result.message||'FormSubmit rejected the request.');
+}
+msg.textContent='✅ Sent successfully. Spyro Tech will contact you soon.';
+form.reset();
+}catch(err){
+msg.textContent='❌ '+err.message;
+}
+btn.disabled=false;btn.textContent=old;
+}
+
+function attach(){
+let inquire=document.getElementById('inquireBox');
+if(inquire&&!inquire.dataset.fixed){
+inquire.dataset.fixed='1';
+inquire.onsubmit=e=>sendForm(e,inquire,document.getElementById('inquireMsg'));
+}
+let priv=document.getElementById('privateForm');
+if(priv&&!priv.dataset.fixed2){
+priv.dataset.fixed2='1';
+priv.onsubmit=e=>sendForm(e,priv,document.getElementById('privateMsg'));
+}
+}
+attach();setInterval(attach,800);
+})();
+</script>
 </body></html>
 
