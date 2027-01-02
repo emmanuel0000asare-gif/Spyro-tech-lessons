@@ -3695,5 +3695,211 @@ fixPrivateForm();
 setInterval(fixPrivateForm,300);
 })();
 </script>
+ <style>
+script,style{display:none!important}
+#admissionPage{margin:20px 0;background:#fff;border:1px solid #e2e8f0;border-radius:16px;overflow:hidden}
+.admHead{background:#0a1931;color:#fff;padding:26px;text-align:center;border-bottom:5px solid #d71920}
+.admHead h2{margin:8px 0 4px;color:#fff!important}
+.admHead p{color:#cbd5e1;margin:0}
+#admissionForm{padding:22px;display:grid;gap:16px}
+#admissionForm h3{color:#000!important;margin:14px 0 0;padding-bottom:8px;border-bottom:2px solid #e2e8f0}
+.admGrid{display:grid;gap:14px}
+@media(min-width:700px){.admGrid{grid-template-columns:1fr 1fr}}
+#admissionForm label{font-weight:bold;font-size:14px;color:#17233b}
+#admissionForm input,#admissionForm select,#admissionForm textarea{
+width:100%;box-sizing:border-box;margin-top:7px;padding:13px;border-radius:10px;
+background:#fff!important;color:#000!important;border:1px solid #cbd5e1!important;font-size:16px}
+#passportPreview{width:120px;height:140px;object-fit:cover;border:2px solid #d71920;border-radius:10px;display:none}
+#admSubmit{background:#d71920!important;color:#fff!important;border:0!important;padding:16px;
+border-radius:10px;font-weight:bold;font-size:16px;text-transform:none!important;letter-spacing:0!important}
+</style>
+
+<script>
+(function(){
+const SPYRO_EMAIL='spyrotechlessons@gmail.com';
+let app=document.getElementById('app');
+if(!app||document.getElementById('admissionPage'))return;
+
+let page=document.createElement('section');
+page.id='admissionPage';
+page.hidden=true;
+page.innerHTML=`
+<div class="admHead">
+<div style="font-size:42px">🐉</div>
+<h2>Spyro Tech</h2>
+<p>Online Admission Application Form</p>
+</div>
+
+<form id="admissionForm">
+<button type="button" onclick="location.hash='home'">← Back to Main Page</button>
+
+<h3>1. Personal Details</h3>
+<div class="admGrid">
+<label>Surname *<input name="surname" required></label>
+<label>First Name *<input name="firstname" required></label>
+<label>Other Names<input name="othernames"></label>
+<label>Date of Birth *<input name="dob" type="date" required></label>
+<label>Gender *
+<select name="gender" required>
+<option value="">Select</option><option>Male</option><option>Female</option>
+</select></label>
+<label>Nationality<input name="nationality" value="Ghanaian"></label>
+<label>Phone / WhatsApp *<input name="phone" required placeholder="024 XXX XXXX"></label>
+<label>Email Address *<input name="email" type="email" required placeholder="name@gmail.com"></label>
+</div>
+
+<label>Home Address<textarea name="address"></textarea></label>
+
+<label>Passport Picture
+<input id="passportInput" type="file" accept="image/*">
+</label>
+<img id="passportPreview" alt="Passport preview">
+<small>Preview only. Please attach the picture in the email before sending.</small>
+
+<h3>2. Programme Choice</h3>
+<div class="admGrid">
+<label>First Choice *
+<select name="choice1" required>
+<option value="">Select programme</option>
+<option>Cybersecurity & Ethical Hacking</option>
+<option>Python Programming</option>
+<option>Web Development</option>
+<option>Digital Literacy & Exams</option>
+</select></label>
+
+<label>Second Choice
+<select name="choice2">
+<option value="">Select programme</option>
+<option>Cybersecurity & Ethical Hacking</option>
+<option>Python Programming</option>
+<option>Web Development</option>
+<option>Digital Literacy & Exams</option>
+</select></label>
+
+<label>Mode of Study
+<select name="mode">
+<option>Online</option>
+<option>Private Lessons</option>
+</select></label>
+
+<label>Level
+<select name="level">
+<option>Beginner</option>
+<option>Intermediate</option>
+<option>Advanced</option>
+</select></label>
+</div>
+
+<h3>3. Educational Background</h3>
+<div class="admGrid">
+<label>School Attended<input name="school"></label>
+<label>Year Completed<input name="year" placeholder="2026"></label>
+<label>Examination
+<select name="exam">
+<option>WASSCE</option><option>BECE</option>
+<option>CTVET</option><option>Other</option>
+</select></label>
+<label>Index Number<input name="index"></label>
+</div>
+
+<label>Results / Grades
+<textarea name="results" placeholder="Example: English B3, Maths C4, Science B2..."></textarea>
+</label>
+
+<h3>4. Guardian Details</h3>
+<div class="admGrid">
+<label>Guardian Name<input name="guardian"></label>
+<label>Guardian Phone<input name="guardianPhone"></label>
+</div>
+
+<label>
+<input type="checkbox" required style="width:auto">
+I confirm that the information provided is correct.
+</label>
+
+<button id="admSubmit" type="submit">Submit Application</button>
+<p id="admMsg"></p>
+</form>`;
+
+app.appendChild(page);
+
+let menu=document.getElementById('dotMenu');
+if(menu&&!document.getElementById('menuAdmission')){
+let button=document.createElement('button');
+button.id='menuAdmission';
+button.textContent='🎓 Admission Form';
+button.onclick=function(){
+menu.hidden=true;
+location.hash='admission';
+};
+menu.appendChild(button);
+}
+
+page.querySelector('#passportInput').onchange=function(e){
+let file=e.target.files[0];
+let img=page.querySelector('#passportPreview');
+if(file){
+img.src=URL.createObjectURL(file);
+img.style.display='block';
+}
+};
+
+page.querySelector('#admissionForm').addEventListener('submit',function(e){
+e.preventDefault();
+
+let data=Object.fromEntries(new FormData(e.target));
+
+let subject=encodeURIComponent(
+'Spyro Tech Admission Application - '+data.surname+' '+data.firstname
+);
+
+let body=encodeURIComponent(
+'SPYRO TECH ADMISSION APPLICATION\n\n'+
+'PERSONAL DETAILS\n'+
+'Surname: '+data.surname+'\n'+
+'First Name: '+data.firstname+'\n'+
+'Other Names: '+(data.othernames||'')+'\n'+
+'Date of Birth: '+data.dob+'\n'+
+'Gender: '+data.gender+'\n'+
+'Nationality: '+data.nationality+'\n'+
+'Phone: '+data.phone+'\n'+
+'Email: '+data.email+'\n'+
+'Address: '+(data.address||'')+'\n\n'+
+'PROGRAMME CHOICE\n'+
+'First Choice: '+data.choice1+'\n'+
+'Second Choice: '+(data.choice2||'')+'\n'+
+'Mode: '+data.mode+'\n'+
+'Level: '+data.level+'\n\n'+
+'EDUCATION\n'+
+'School: '+(data.school||'')+'\n'+
+'Year Completed: '+(data.year||'')+'\n'+
+'Examination: '+data.exam+'\n'+
+'Index Number: '+(data.index||'')+'\n'+
+'Results: '+(data.results||'')+'\n\n'+
+'GUARDIAN\n'+
+'Name: '+(data.guardian||'')+'\n'+
+'Phone: '+(data.guardianPhone||'')
+);
+
+page.querySelector('#admMsg').textContent='Opening your email app...';
+
+location.href='mailto:'+SPYRO_EMAIL+
+'?subject='+subject+'&body='+body;
+});
+
+function route(){
+let open=location.hash==='#admission';
+page.hidden=!open;
+
+let home=document.getElementById('home');
+if(home&&open)home.hidden=true;
+if(home&&!open&&location.hash==='#home')home.hidden=false;
+if(open)window.scrollTo(0,0);
+}
+
+window.addEventListener('hashchange',route);
+route();
+})();
+</script>
 </body></html>
 
