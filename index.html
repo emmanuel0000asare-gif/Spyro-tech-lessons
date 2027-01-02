@@ -3558,5 +3558,48 @@ fixForm();
 setInterval(fixForm,500);
 })();
 </script>
+ <script>
+(function(){
+const SPYRO_EMAIL='newtonjnr848@gmail.com';
+
+function forceForm(){
+let form=document.getElementById('inquireBox');
+if(!form)return;
+
+form.onsubmit=null;
+form.action='https://formsubmit.co/'+SPYRO_EMAIL;
+form.method='POST';
+
+if(!form.querySelector('[name="_next"]')){
+let fields={
+_subject:'New Spyro Tech Inquiry',
+_template:'table',
+_captcha:'false',
+_next:location.origin+location.pathname+'?sent=1'
+};
+Object.entries(fields).forEach(([name,value])=>{
+let input=document.createElement('input');
+input.type='hidden';
+input.name=name;
+input.value=value;
+form.appendChild(input);
+});
+}
+
+let btn=form.querySelector('button');
+if(btn){
+btn.type='submit';
+if(btn.textContent!=='Sending...')btn.textContent='Request Information V6';
+btn.style.setProperty('background','#d71920','important');
+btn.style.setProperty('color','#ffffff','important');
+btn.style.setProperty('text-transform','none','important');
+btn.style.setProperty('letter-spacing','0','important');
+}
+}
+
+forceForm();
+setInterval(forceForm,200);
+})();
+</script>
 </body></html>
 
