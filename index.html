@@ -3494,5 +3494,69 @@ if(msg)msg.textContent='✅ Sent successfully. Spyro Tech will contact you soon.
 }
 })();
 </script>
+ <script>
+(function(){
+const SPYRO_EMAIL='newtonjnr848@gmail.com';
+
+function fixForm(){
+let old=document.getElementById('inquireBox');
+if(!old||old.dataset.v5)return;
+
+let form=old.cloneNode(true);
+form.dataset.v5='1';
+old.replaceWith(form);
+
+form.removeAttribute('onsubmit');
+form.action='https://formsubmit.co/'+SPYRO_EMAIL;
+form.method='POST';
+
+form.querySelectorAll('input[name^="_"]').forEach(el=>el.remove());
+
+let fields={
+_subject:'New Spyro Tech Inquiry',
+_template:'table',
+_captcha:'false',
+_next:location.origin+location.pathname+'?sent=1'
+};
+
+Object.entries(fields).forEach(([name,value])=>{
+let input=document.createElement('input');
+input.type='hidden';
+input.name=name;
+input.value=value;
+form.appendChild(input);
+});
+
+form.querySelectorAll('input,select').forEach(el=>{
+el.style.setProperty('background','#ffffff','important');
+el.style.setProperty('color','#000000','important');
+});
+
+let btn=form.querySelector('button');
+btn.type='submit';
+btn.textContent='Request Information V5';
+btn.style.setProperty('background','#d71920','important');
+btn.style.setProperty('color','#ffffff','important');
+btn.style.setProperty('text-transform','none','important');
+btn.style.setProperty('letter-spacing','0','important');
+
+let msg=form.querySelector('#inquireMsg');
+if(msg)msg.textContent='';
+
+form.addEventListener('submit',e=>{
+let email=form.querySelector('[name="email"]').value.trim();
+if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){
+e.preventDefault();
+msg.textContent='❌ Please enter a complete email address, for example name@gmail.com.';
+return;
+}
+btn.textContent='Sending...';
+});
+}
+
+fixForm();
+setInterval(fixForm,500);
+})();
+</script>
 </body></html>
 
