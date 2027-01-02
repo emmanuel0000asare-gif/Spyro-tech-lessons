@@ -2407,5 +2407,43 @@ if(tools)tools.appendChild(p);
 addEventListener('hashchange',routeTool);routeTool();
 })();
 </script>
+ <style>
+/* Tools comot for main page, only menu remain */
+#spyroTools{display:none!important}
+
+/* Remove blue highlight everywhere */
+button,nav a,#dotBtn{
+background:#1e293b!important;
+color:#f8fafc!important;
+border:1px solid #334155!important;
+box-shadow:none!important;
+}
+#dotMenu{background:#0f172a!important}
+#dotMenu button{
+background:transparent!important;
+border:0!important;
+color:#f8fafc!important;
+}
+#dotMenu button:hover,#dotMenu button:active{background:#1e293b!important}
+a{color:#f59e0b!important}
+::selection{background:#f59e0b;color:#111827}
+</style>
+
+<script>
+(function(){
+// Reset blue accent wey settings save
+let s=JSON.parse(localStorage.getItem('spyro_settings')||'{}');
+s.color='#f59e0b';
+localStorage.setItem('spyro_settings',JSON.stringify(s));
+
+// Clean any blue wey settings don paint for buttons
+document.querySelectorAll('button,nav a').forEach(b=>{
+b.style.background='';
+b.style.color='';
+});
+let dot=document.getElementById('dotBtn');
+if(dot){dot.style.background='';dot.style.color=''}
+})();
+</script>
 </body></html>
 
