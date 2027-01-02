@@ -3169,5 +3169,26 @@ el.innerHTML=`
 fixLessons();setInterval(fixLessons,800);
 })();
 </script>
+ <style>
+script,style{display:none!important}
+#proPrograms h2,.proCard h3,.proFeatures b,
+#privatePage h2,#inquireBox h3{
+color:#000!important;opacity:1!important;font-weight:800!important;
+}
+#proPrograms h2{font-size:34px!important}
+.proCard h3{font-size:24px!important;line-height:1.25!important}
+</style>
+<script>
+(function(){
+function blackTopics(){
+document.querySelectorAll('#proPrograms h2,.proCard h3,.proFeatures b,#privatePage h2,#inquireBox h3')
+.forEach(el=>{
+el.style.setProperty('color','#000','important');
+el.style.setProperty('opacity','1','important');
+});
+}
+blackTopics();setInterval(blackTopics,600);
+})();
+</script>
 </body></html>
 
