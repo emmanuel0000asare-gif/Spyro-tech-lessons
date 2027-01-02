@@ -3064,5 +3064,54 @@ btn.disabled=false;btn.textContent=old;
 }
 })();
 </script>
+ <style>
+script,style{display:none!important}
+:root{--navy:#0a1931;--navy2:#12284b;--red:#d71920;--light:#f4f6f9}
+body{background:#fff!important;color:#17233b!important}
+#app{background:#fff!important}
+#topBar{background:var(--navy)!important;color:#fff!important;border-radius:0!important}
+#app header{background:#fff!important;color:var(--navy)!important;border:0!important;
+border-bottom:3px solid var(--red)!important;border-radius:0!important;box-shadow:0 4px 18px rgba(10,25,49,.08)}
+#app header h1,#hello{color:var(--navy)!important}
+#proHero{background:linear-gradient(115deg,#07142a,#0a2450 62%,#123a75)!important;
+border-radius:0!important;margin:0 -12px 0!important}
+#proHero h2 span{color:#fff!important;text-decoration:underline;text-decoration-color:var(--red);text-decoration-thickness:5px}
+.proBadge{background:var(--red)!important;color:#fff!important}
+.proPrimary,#inquireBox button,#privateSubmit{background:var(--red)!important;color:#fff!important;border:0!important;border-radius:6px!important}
+.proGhost{border-radius:6px!important}
+.proStats{background:#fff!important;border-bottom:1px solid #e2e8f0}
+.proStats b{color:var(--navy)!important}
+#proPrograms{background:var(--light);margin:0 -12px;padding:34px 18px}
+#proPrograms h2{color:var(--navy);font-size:32px}
+.proCard{background:#fff!important;border:0!important;border-top:5px solid var(--navy)!important;
+border-radius:8px!important;box-shadow:0 10px 28px rgba(10,25,49,.10)}
+.proCard h3{color:var(--navy)}
+.proCard p,.proCard ul{color:#52627a!important}
+.proCard button{background:#fff!important;color:var(--red)!important;border:2px solid var(--red)!important;border-radius:6px!important}
+.proFeatures div{background:#fff!important;border:1px solid #e2e8f0!important;border-radius:8px!important;color:var(--navy)}
+.proFeatures small{color:#64748b!important}
+.card,.lesson{background:#fff!important;color:#17233b!important;border:1px solid #e2e8f0!important;
+border-radius:10px!important;box-shadow:0 8px 24px rgba(10,25,49,.08)}
+.card h2,.card h3,.lesson h2,.lesson h3{color:var(--navy)!important}
+nav{background:var(--navy)!important}
+nav a{background:transparent!important;color:#fff!important;border:0!important;border-radius:0!important}
+#dotBtn{background:var(--red)!important;color:#fff!important;border:0!important;border-radius:8px!important}
+#dotMenu{background:#fff!important;border:1px solid #e2e8f0!important}
+#dotMenu button{color:var(--navy)!important;background:#fff!important;border:0!important}
+#dotMenu button:active{background:var(--light)!important}
+footer{background:var(--navy)!important;color:#fff!important}
+</style>
+<script>
+(function(){
+function eccuColors(){
+document.querySelectorAll('.proPrimary,#inquireBox button,#privateSubmit,#dotBtn').forEach(b=>{
+b.style.setProperty('background','#d71920','important');
+b.style.setProperty('color','#fff','important');
+b.style.setProperty('border','0','important');
+});
+}
+eccuColors();setInterval(eccuColors,700);
+})();
+</script>
 </body></html>
 
