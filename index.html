@@ -5064,5 +5064,174 @@ addAboutUs();
 setInterval(addAboutUs,600);
 })();
 </script>
+ <style>
+script,style{display:none!important}
+.extraSection{margin:24px 0;background:#fff;border:1px solid #e2e8f0;border-radius:16px;padding:24px}
+.extraSection h2{color:#0a1931!important;text-align:center;margin:0 0 18px}
+.extraGrid{display:grid;gap:14px}
+@media(min-width:700px){.extraGrid{grid-template-columns:1fr 1fr}}
+.extraCard{background:#f8fafc;border:1px solid #e2e8f0;border-radius:12px;padding:16px;line-height:1.6}
+.extraCard h3{color:#000!important;margin:0 0 8px}
+.deadlineBox{background:#fff1f2;border:1px solid #fecdd3;color:#7f1d1d;
+padding:16px;border-radius:12px;text-align:center;font-weight:bold;line-height:1.7}
+details{background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;padding:14px;margin-top:10px}
+summary{font-weight:bold;cursor:pointer}
+details p{color:#475569;line-height:1.6}
+#whatsappBtn{position:fixed;right:18px;bottom:18px;z-index:9999;background:#25d366;
+color:#fff!important;text-decoration:none;padding:15px 18px;border-radius:999px;
+font-weight:bold;box-shadow:0 10px 25px rgba(0,0,0,.25)}
+#spyroFooter{margin:24px 0;background:#0a1931;color:#cbd5e1;border-radius:16px;
+padding:26px;text-align:center;line-height:1.8}
+#spyroFooter h2{color:#fff!important;margin:0}
+#spyroFooter a{color:#fff;font-weight:bold}
+</style>
+
+<a id="whatsappBtn" href="https://wa.me/233596346537?text=Hello%20Spyro%20Tech%2C%20I%20need%20help%20with%20my%20application." target="_blank">💬 Chat on WhatsApp</a>
+
+<script>
+(function(){
+let sections=`
+<section class="extraSection" id="programmeDetails">
+<h2>🎓 Programme Details</h2>
+<div class="extraGrid">
+<div class="extraCard"><h3>🛡️ Cybersecurity & Ethical Hacking</h3>
+Duration: 12 Weeks<br>Classes: Online, 3 times a week<br>
+You will learn: Networking, Linux, ethical hacking basics, security tools and practical labs.<br>
+<b>Certificate: Yes</b></div>
+
+<div class="extraCard"><h3>🐍 Python Programming</h3>
+Duration: 12 Weeks<br>Classes: Online, 3 times a week<br>
+You will learn: Python basics, projects, automation and problem solving.<br>
+<b>Certificate: Yes</b></div>
+
+<div class="extraCard"><h3>🌐 Web Development</h3>
+Duration: 12 Weeks<br>Classes: Online, 3 times a week<br>
+You will learn: HTML, CSS, JavaScript and how to build real websites.<br>
+<b>Certificate: Yes</b></div>
+
+<div class="extraCard"><h3>💻 Digital Literacy & Exams</h3>
+Duration: 8 Weeks<br>Classes: Online, 3 times a week<br>
+You will learn: Computer basics, Microsoft Office, internet skills and exam preparation.<br>
+<b>Certificate: Yes</b></div>
+</div>
+<p style="text-align:center"><b>Next Batch Starts:</b> After admission and payment confirmation.<br>
+Exact class time will be sent to admitted students.</p>
+</section>
+
+<section class="extraSection" id="requirements">
+<h2>✅ Admission Requirements</h2>
+<div class="deadlineBox">⏰ Admission is open. Apply early to secure your place.<br>
+Applications are processed in order of submission.</div>
+<div class="extraGrid" style="margin-top:14px">
+<div class="extraCard"><h3>Who Can Apply?</h3>
+BECE, WASSCE, CTVET students and anybody who wants to learn technology.
+Beginners are welcome.</div>
+<div class="extraCard"><h3>What You Need</h3>
+📱 Smartphone or 💻 laptop<br>🌐 Internet connection<br>
+🪪 Passport picture<br>📄 Result slip</div>
+</div>
+</section>
+
+<section class="extraSection" id="testimonials">
+<h2>⭐ What Our Students Say</h2>
+<div class="extraGrid">
+<div class="extraCard">“The lessons are practical and easy to understand. I built my first website during the programme.”<br><b>— Web Development Student</b></div>
+<div class="extraCard">“Spyro Tech helped me understand Python from the basics. The projects made learning fun.”<br><b>— Python Student</b></div>
+<div class="extraCard">“I joined as a beginner in cybersecurity. Now I understand networks and security tools better.”<br><b>— Cybersecurity Student</b></div>
+<div class="extraCard">“The online classes helped me learn from home without travelling.”<br><b>— Digital Literacy Student</b></div>
+</div>
+</section>
+
+<section class="extraSection" id="faq">
+<h2>❓ Frequently Asked Questions</h2>
+<details><summary>Are the classes online or physical?</summary>
+<p>Classes are online, with practical lessons, projects and assessments.</p></details>
+<details><summary>Will I get a certificate?</summary>
+<p>Yes. Students who complete the programme and assessments will receive a certificate.</p></details>
+<details><summary>Can I pay in installments?</summary>
+<p>Contact Spyro Tech on WhatsApp to discuss payment arrangements before admission is confirmed.</p></details>
+<details><summary>What if I miss a class?</summary>
+<p>Inform your instructor and complete the missed lesson and assignment.</p></details>
+<details><summary>How will I know my application was received?</summary>
+<p>After submitting, Spyro Tech will contact you by phone, WhatsApp or email.</p></details>
+</section>
+
+<footer id="spyroFooter">
+<div style="font-size:40px">🐉</div>
+<h2>Spyro Tech</h2>
+<p>Learn Technology. Build Skills. Create Your Future.</p>
+<p>📧 <a href="mailto:spyrotechlessons@gmail.com">spyrotechlessons@gmail.com</a><br>
+💬 <a href="https://wa.me/233596346537" target="_blank">Chat with us on WhatsApp</a></p>
+<p>© 2027 Spyro Tech. All rights reserved.</p>
+</footer>`;
+
+function addSections(){
+let app=document.getElementById('app');
+if(!app||document.getElementById('programmeDetails'))return;
+let wrap=document.createElement('div');
+wrap.innerHTML=sections;
+app.appendChild(wrap);
+}
+addSections();
+setInterval(addSections,600);
+
+/* Payment method: ONLY inside application form page */
+let originalOpen=window.open;
+window.open=function(){
+let win=originalOpen.apply(window,arguments);
+if(win){
+let tries=0;
+let timer=setInterval(function(){
+tries++;
+try{
+let form=win.document.getElementById('applicationForm');
+if(form&&!win.document.getElementById('paymentBox')){
+let box=win.document.createElement('div');
+box.id='paymentBox';
+box.style.cssText='background:#fff1f2;border:1px solid #fecdd3;color:#7f1d1d;padding:18px;border-radius:12px;line-height:1.8';
+box.innerHTML=`<b>💳 Tuition Payment Method</b><br>
+Programme Fee: <b>GH₵1,200</b><br>
+Pay via Mobile Money to:<br>
+<b style="font-size:24px;color:#d71920">0596346537</b><br>
+Use your full name as the payment reference.<br>
+After payment, send your payment screenshot on WhatsApp for confirmation.`;
+let button=form.querySelector('button[type="submit"]');
+form.insertBefore(box,button);
+clearInterval(timer);
+}
+}catch(e){}
+if(tries>40)clearInterval(timer);
+},300);
+}
+return win;
+};
+
+/* Payment method also inside printed admission letter only */
+function addPaymentToLetter(){
+let letter=document.getElementById('admissionLetter');
+if(!letter||document.getElementById('letterPayment'))return;
+let box=document.createElement('p');
+box.id='letterPayment';
+box.innerHTML=`<b>Payment Method:</b> Pay the programme fee of
+<b>GH₵1,200</b> via Mobile Money to <b>0596346537</b>.
+Use your full name and Candidate Number as reference.
+After payment, send your payment screenshot on WhatsApp for confirmation.`;
+let signature=document.getElementById('signatureSection');
+if(signature)letter.insertBefore(box,signature);
+else letter.appendChild(box);
+}
+addPaymentToLetter();
+setInterval(addPaymentToLetter,600);
+
+/* Confirmation message after application submission */
+document.addEventListener('submit',function(e){
+if(e.target.id==='admissionForm'){
+setTimeout(function(){
+alert('✅ Application submitted. Spyro Tech will contact you by phone, WhatsApp or email.');
+},1200);
+}
+},true);
+})();
+</script>
 </body></html>
 
