@@ -4127,5 +4127,559 @@ window.addEventListener('hashchange',route);
 route();
 })();
 </script>
+ <style>
+script,style{display:none!important}
+.requiredNote{color:#d71920;font-weight:bold}
+#resultPreview{width:100%;max-height:320px;object-fit:contain;border:1px solid #cbd5e1;border-radius:10px;display:none}
+.gradeGrid{display:grid;grid-template-columns:1fr 110px;gap:10px;margin-top:10px}
+</style>
+
+<script>
+(function(){
+function makeCompulsory(){
+let form=document.getElementById('admissionForm');
+if(!form||form.dataset.compulsory)return;
+form.dataset.compulsory='1';
+
+/* Passport compulsory */
+let passport=document.getElementById('passportInput');
+if(passport){
+passport.required=true;
+let label=passport.closest('label');
+if(label&&!label.querySelector('.requiredNote')){
+label.insertAdjacentHTML('afterbegin',
+'<span class="requiredNote">Passport Picture * (Compulsory)</span><br>');
+}
+}
+
+/* Results compulsory */
+let results=form.querySelector('[name="results"]');
+if(results){
+results.required=true;
+results.placeholder='Enter all subjects and grades. Example: English B3, Maths C4, Science B2, ICT A1';
+let label=results.closest('label');
+if(label&&!label.querySelector('.requiredNote')){
+label.insertAdjacentHTML('afterbegin',
+'<span class="requiredNote">Results / Grades * (Compulsory)</span><br>');
+}
+
+/* Add structured subject and grade fields */
+if(!document.getElementById('gradeFields')){
+let box=document.createElement('div');
+box.id='gradeFields';
+box.innerHTML='<b>Enter Your Main Subjects and Grades *</b>';
+['English Language','Core Mathematics','Integrated Science','Elective 1','Elective 2','Elective 3']
+.forEach(function(subject,i){
+box.innerHTML+=`
+<div class="gradeGrid">
+<input name="subject${i+1}" value="${subject}" required>
+<select name="grade${i+1}" required>
+<option value="">Grade</option>
+<option>A1</option><option>B2</option><option>B3</option>
+<option>C4</option><option>C5</option><option>C6</option>
+<option>D7</option><option>E8</option><option>F9</option>
+</select>
+</div>`;
+});
+label.after(box);
+}
+
+/* Result slip upload compulsory */
+if(!document.getElementById('resultSlip')){
+let upload=document.createElement('label');
+upload.innerHTML=`
+<span class="requiredNote">Upload Result Slip * (Compulsory)</span>
+<input id="resultSlip" type="file" accept="image/*,.pdf" required>
+<small>Upload a clear picture or PDF of your result slip. Attach it in the email before sending.</small>
+<img id="resultPreview" alt="Result slip preview">`;
+document.getElementById('gradeFields').after(upload);
+
+upload.querySelector('#resultSlip').onchange=function(e){
+let file=e.target.files[0];
+let img=upload.querySelector('#resultPreview');
+if(file&&file.type.startsWith('image/')){
+img.src=URL.createObjectURL(file);
+img.style.display='block';
+}else{
+img.style.display='none';
+}
+};
+}
+}
+}
+
+makeCompulsory();
+setInterval(makeCompulsory,600);
+
+/* Block submission if passport or results are missing */
+document.addEventListener('submit',function(e){
+if(e.target.id!=='admissionForm')return;
+
+let passport=document.getElementById('passportInput');
+let slip=document.getElementById('resultSlip');
+let results=e.target.querySelector('[name="results"]');
+let msg=document.getElementById('admMsg');
+
+let missing='';
+if(!passport||!passport.files.length){
+missing='Please upload your passport picture. It is compulsory.';
+}else if(!results||!results.value.trim()){
+missing='Please enter your results and grades. They are compulsory.';
+}else if(!slip||!slip.files.length){
+missing='Please upload your result slip. It is compulsory.';
+}
+
+if(missing){
+e.preventDefault();
+e.stopImmediatePropagation();
+if(msg)msg.textContent='❌ '+missing;
+alert(missing);
+}
+},true);
+})();
+</script>
+ <style>
+script,style{display:none!important}
+#signatureSection{
+margin-top:38px;padding-top:22px;border-top:2px solid #0a1931;
+page-break-inside:avoid}
+#signatureSection h3{text-align:left!important;text-decoration:none!important}
+.signatureGrid{display:grid;gap:28px;margin-top:34px}
+@media(min-width:700px){.signatureGrid{grid-template-columns:1fr 1fr}}
+.signatureLine{border-bottom:2px solid #111;min-height:42px}
+.signatureGrid p{margin:8px 0 0;font-size:14px}
+</style>
+
+<script>
+(function(){
+function addSignature(){
+let letter=document.getElementById('admissionLetter');
+if(!letter||document.getElementById('signatureSection'))return;
+
+let section=document.createElement('div');
+section.id='signatureSection';
+section.innerHTML=`
+<h3>APPLICANT ACCEPTANCE</h3>
+<p>I, <b id="signName">______________________________</b>,
+accept this offer of admission to Spyro Tech and agree to follow the rules and regulations of the programme.</p>
+
+<div class="signatureGrid">
+<div>
+<div class="signatureLine"></div>
+<p><b>Applicant Signature</b></p>
+</div>
+
+<div>
+<div class="signatureLine"></div>
+<p><b>Date</b></p>
+</div>
+
+<div>
+<div class="signatureLine"></div>
+<p><b>Full Name</b></p>
+</div>
+
+<div>
+<div class="signatureLine"></div>
+<p><b>Candidate Number</b></p>
+</div>
+</div>
+
+<div class="signatureGrid">
+<div>
+<div class="signatureLine"></div>
+<p><b>Parent / Guardian Signature</b> (if applicable)</p>
+</div>
+
+<div>
+<div class="signatureLine"></div>
+<p><b>Date</b></p>
+</div>
+</div>`;
+
+letter.appendChild(section);
+
+/* Fill applicant name and candidate number */
+let name=document.getElementById('letterName');
+let candidate=document.getElementById('letterCandidate');
+let signName=document.getElementById('signName');
+
+function fill(){
+if(name&&name.textContent.trim()){
+signName.textContent=name.textContent.trim();
+}
+let lines=section.querySelectorAll('.signatureLine');
+if(candidate&&candidate.textContent.trim()&&lines[3]){
+lines[3].textContent=candidate.textContent.trim();
+lines[3].style.fontWeight='bold';
+}
+if(name&&name.textContent.trim()&&lines[2]){
+lines[2].textContent=name.textContent.trim();
+lines[2].style.fontWeight='bold';
+}
+}
+fill();
+setInterval(fill,700);
+}
+
+addSignature();
+setInterval(addSignature,700);
+})();
+</script>
+ <style>
+script,style{display:none!important}
+.guardianRequired{color:#d71920;font-weight:bold}
+</style>
+
+<script>
+(function(){
+function makeGuardianCompulsory(){
+let form=document.getElementById('admissionForm');
+if(!form||form.dataset.guardianRequired)return;
+form.dataset.guardianRequired='1';
+
+let guardian=form.querySelector('[name="guardian"]');
+let phone=form.querySelector('[name="guardianPhone"]');
+
+if(guardian){
+guardian.required=true;
+guardian.placeholder='Enter guardian full name';
+let label=guardian.closest('label');
+if(label&&!label.querySelector('.guardianRequired')){
+label.insertAdjacentHTML('afterbegin',
+'<span class="guardianRequired">Guardian Name * (Compulsory)</span><br>');
+}
+}
+
+if(phone){
+phone.required=true;
+phone.placeholder='024 XXX XXXX';
+let label=phone.closest('label');
+if(label&&!label.querySelector('.guardianRequired')){
+label.insertAdjacentHTML('afterbegin',
+'<span class="guardianRequired">Guardian Phone * (Compulsory)</span><br>');
+}
+}
+
+/* Add relationship and address */
+let grid=guardian ? guardian.closest('.admGrid') : null;
+if(grid&&!form.querySelector('[name="guardianRelationship"]')){
+let relationship=document.createElement('label');
+relationship.innerHTML=`
+<span class="guardianRequired">Relationship to Applicant * (Compulsory)</span>
+<select name="guardianRelationship" required>
+<option value="">Select relationship</option>
+<option>Father</option>
+<option>Mother</option>
+<option>Brother</option>
+<option>Sister</option>
+<option>Uncle</option>
+<option>Aunt</option>
+<option>Other</option>
+</select>`;
+
+let address=document.createElement('label');
+address.innerHTML=`
+<span class="guardianRequired">Guardian Address * (Compulsory)</span>
+<input name="guardianAddress" required placeholder="Enter guardian address">`;
+
+grid.appendChild(relationship);
+grid.appendChild(address);
+}
+}
+
+makeGuardianCompulsory();
+setInterval(makeGuardianCompulsory,600);
+
+/* Block submission if guardian details are missing */
+document.addEventListener('submit',function(e){
+if(e.target.id!=='admissionForm')return;
+
+let form=e.target;
+let guardian=form.querySelector('[name="guardian"]');
+let phone=form.querySelector('[name="guardianPhone"]');
+let relationship=form.querySelector('[name="guardianRelationship"]');
+let address=form.querySelector('[name="guardianAddress"]');
+let msg=document.getElementById('admMsg');
+
+let missing='';
+if(!guardian||!guardian.value.trim()){
+missing='Please enter the guardian name. It is compulsory.';
+}else if(!phone||!phone.value.trim()){
+missing='Please enter the guardian phone number. It is compulsory.';
+}else if(!relationship||!relationship.value){
+missing='Please select the guardian relationship. It is compulsory.';
+}else if(!address||!address.value.trim()){
+missing='Please enter the guardian address. It is compulsory.';
+}
+
+if(missing){
+e.preventDefault();
+e.stopImmediatePropagation();
+if(msg)msg.textContent='❌ '+missing;
+alert(missing);
+}
+},true);
+})();
+</script>
+ <style>
+script,style{display:none!important}
+.tuitionRequired{color:#d71920;font-weight:bold}
+</style>
+
+<script>
+(function(){
+function addTuitionPayer(){
+let form=document.getElementById('admissionForm');
+if(!form||form.dataset.tuitionPayer)return;
+form.dataset.tuitionPayer='1';
+
+let guardian=form.querySelector('[name="guardian"]');
+let grid=guardian ? guardian.closest('.admGrid') : null;
+if(!grid)return;
+
+let payer=document.createElement('label');
+payer.innerHTML=`
+<span class="tuitionRequired">Who Will Pay the Tuition? * (Compulsory)</span>
+<select name="tuitionPayer" required>
+<option value="">Select who will pay</option>
+<option>Myself</option>
+<option>Parent</option>
+<option>Guardian</option>
+<option>Sponsor</option>
+<option>Employer</option>
+<option>Other</option>
+</select>`;
+
+let sponsorName=document.createElement('label');
+sponsorName.id='sponsorNameField';
+sponsorName.innerHTML=`
+<span class="tuitionRequired">Name of Person Paying *</span>
+<input name="sponsorName" placeholder="Enter full name of payer">`;
+
+let sponsorPhone=document.createElement('label');
+sponsorPhone.id='sponsorPhoneField';
+sponsorPhone.innerHTML=`
+<span class="tuitionRequired">Phone Number of Person Paying *</span>
+<input name="sponsorPhone" placeholder="024 XXX XXXX">`;
+
+grid.appendChild(payer);
+grid.appendChild(sponsorName);
+grid.appendChild(sponsorPhone);
+
+let select=payer.querySelector('select');
+let nameInput=sponsorName.querySelector('input');
+let phoneInput=sponsorPhone.querySelector('input');
+
+function update(){
+let isSelf=select.value==='Myself';
+sponsorName.style.display=isSelf?'none':'block';
+sponsorPhone.style.display=isSelf?'none':'block';
+nameInput.required=!isSelf&&select.value!=='';
+phoneInput.required=!isSelf&&select.value!=='';
+
+if(select.value==='Guardian'){
+let guardianName=form.querySelector('[name="guardian"]');
+let guardianPhone=form.querySelector('[name="guardianPhone"]');
+if(guardianName)nameInput.value=guardianName.value;
+if(guardianPhone)phoneInput.value=guardianPhone.value;
+}
+}
+select.addEventListener('change',update);
+update();
+}
+
+addTuitionPayer();
+setInterval(addTuitionPayer,600);
+
+/* Block submission if tuition payer is missing */
+document.addEventListener('submit',function(e){
+if(e.target.id!=='admissionForm')return;
+
+let form=e.target;
+let payer=form.querySelector('[name="tuitionPayer"]');
+let sponsorName=form.querySelector('[name="sponsorName"]');
+let sponsorPhone=form.querySelector('[name="sponsorPhone"]');
+let msg=document.getElementById('admMsg');
+
+let missing='';
+if(!payer||!payer.value){
+missing='Please select who will pay the tuition. It is compulsory.';
+}else if(payer.value!=='Myself'&&(!sponsorName||!sponsorName.value.trim())){
+missing='Please enter the name of the person paying the tuition.';
+}else if(payer.value!=='Myself'&&(!sponsorPhone||!sponsorPhone.value.trim())){
+missing='Please enter the phone number of the person paying the tuition.';
+}
+
+if(missing){
+e.preventDefault();
+e.stopImmediatePropagation();
+if(msg)msg.textContent='❌ '+missing;
+alert(missing);
+}
+},true);
+})();
+</script>
+ <style>
+script,style{display:none!important}
+.fieldError{border:2px solid #d71920!important;background:#fff1f2!important}
+#errorBox{display:none;background:#fff1f2;border:1px solid #fecdd3;color:#7f1d1d;
+padding:16px;border-radius:12px;line-height:1.7}
+#errorBox b{color:#d71920}
+</style>
+
+<script>
+(function(){
+function prepare(){
+let form=document.getElementById('admissionForm');
+if(!form||form.dataset.strictCheck)return;
+form.dataset.strictCheck='1';
+form.noValidate=true;
+
+/* Make every field compulsory */
+form.querySelectorAll('input,select,textarea').forEach(function(field){
+if(field.type!=='checkbox')field.required=true;
+});
+
+/* Error box */
+let box=document.createElement('div');
+box.id='errorBox';
+let button=document.getElementById('admSubmit');
+if(button)form.insertBefore(box,button);
+}
+prepare();
+setInterval(prepare,600);
+
+document.addEventListener('submit',function(e){
+if(e.target.id!=='admissionForm')return;
+
+let form=e.target;
+let errors=[];
+
+form.querySelectorAll('.fieldError').forEach(function(f){
+f.classList.remove('fieldError');
+});
+
+function check(name,condition,message){
+let field=form.querySelector('[name="'+name+'"]');
+if(!field)return;
+if(!condition(field.value.trim())){
+errors.push(message);
+field.classList.add('fieldError');
+}
+}
+
+let nameRegex=/^[A-Za-z][A-Za-z\s'-]{1,}$/;
+let phoneRegex=/^(0[235]\d{8}|\+233[235]\d{8})$/;
+let emailRegex=/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+
+/* Personal details */
+check('surname',v=>nameRegex.test(v),'Surname must be correct and complete.');
+check('firstname',v=>nameRegex.test(v),'First name must be correct and complete.');
+check('othernames',v=>v===''||nameRegex.test(v),'Other names must contain letters only.');
+check('gender',v=>v!=='','Select your gender.');
+check('nationality',v=>nameRegex.test(v),'Enter your nationality.');
+check('phone',v=>phoneRegex.test(v.replace(/\s/g,'')),'Enter a correct Ghana phone number. Example: 0241234567');
+check('email',v=>emailRegex.test(v),'Enter a correct email address. Example: name@gmail.com');
+check('address',v=>v.length>=5,'Enter your complete home address.');
+
+/* Date of birth */
+let dob=form.querySelector('[name="dob"]');
+if(dob){
+let date=new Date(dob.value);
+let age=(Date.now()-date.getTime())/(365.25*24*60*60*1000);
+if(!dob.value||isNaN(date)||age<10||age>80){
+errors.push('Enter a correct date of birth.');
+dob.classList.add('fieldError');
+}
+}
+
+/* Programme */
+check('choice1',v=>v!=='','Select your first programme choice.');
+check('choice2',v=>v!=='','Select your second programme choice.');
+check('mode',v=>v!=='','Select your mode of study.');
+check('level',v=>v!=='','Select your level.');
+
+let c1=form.querySelector('[name="choice1"]');
+let c2=form.querySelector('[name="choice2"]');
+if(c1&&c2&&c1.value&&c1.value===c2.value){
+errors.push('First choice and second choice cannot be the same programme.');
+c2.classList.add('fieldError');
+}
+
+/* Education */
+check('school',v=>v.length>=3,'Enter the school you attended.');
+check('year',v=>/^(19|20)\d{2}$/.test(v)&&Number(v)<=new Date().getFullYear(),
+'Enter a correct year completed. Example: 2026');
+check('exam',v=>v!=='','Select your examination type.');
+check('index',v=>/^[A-Za-z0-9\/-]{5,}$/.test(v),'Enter your correct index number.');
+check('results',v=>v.length>=10,'Enter your complete results and grades.');
+
+/* Subjects and grades */
+for(let i=1;i<=6;i++){
+check('subject'+i,v=>v.length>=2,'Enter subject '+i+'.');
+check('grade'+i,v=>v!=='','Select grade for subject '+i+'.');
+}
+
+/* Guardian */
+check('guardian',v=>nameRegex.test(v),'Enter the correct guardian full name.');
+check('guardianPhone',v=>phoneRegex.test(v.replace(/\s/g,'')),
+'Enter a correct guardian phone number.');
+check('guardianRelationship',v=>v!=='','Select guardian relationship.');
+check('guardianAddress',v=>v.length>=5,'Enter the complete guardian address.');
+
+/* Tuition payer */
+check('tuitionPayer',v=>v!=='','Select who will pay the tuition.');
+let payer=form.querySelector('[name="tuitionPayer"]');
+if(payer&&payer.value&&payer.value!=='Myself'){
+check('sponsorName',v=>nameRegex.test(v),'Enter the correct name of the person paying.');
+check('sponsorPhone',v=>phoneRegex.test(v.replace(/\s/g,'')),
+'Enter a correct phone number for the person paying.');
+}
+
+/* Uploads */
+let passport=document.getElementById('passportInput');
+if(!passport||!passport.files.length){
+errors.push('Upload your passport picture.');
+if(passport)passport.classList.add('fieldError');
+}else if(passport.files[0].size>5*1024*1024){
+errors.push('Passport picture must not be more than 5MB.');
+passport.classList.add('fieldError');
+}
+
+let slip=document.getElementById('resultSlip');
+if(!slip||!slip.files.length){
+errors.push('Upload your result slip.');
+if(slip)slip.classList.add('fieldError');
+}else if(slip.files[0].size>10*1024*1024){
+errors.push('Result slip must not be more than 10MB.');
+slip.classList.add('fieldError');
+}
+
+/* Declaration */
+let declaration=form.querySelector('input[type="checkbox"]');
+if(!declaration||!declaration.checked){
+errors.push('Tick the declaration to confirm your credentials are correct and complete.');
+}
+
+/* Stop submission if anything is wrong */
+let box=document.getElementById('errorBox');
+if(errors.length){
+e.preventDefault();
+e.stopImmediatePropagation();
+
+if(box){
+box.style.display='block';
+box.innerHTML='<b>❌ Please correct the following before submitting:</b><br>• '+
+errors.join('<br>• ');
+box.scrollIntoView({behavior:'smooth',block:'center'});
+}
+alert('Your credentials are not correct and complete. Please check the form.');
+}else if(box){
+box.style.display='none';
+}
+},true);
+})();
+</script>
 </body></html>
 
