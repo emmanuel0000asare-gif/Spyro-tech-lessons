@@ -1014,5 +1014,212 @@ clearTimeout(window.proT);window.proT=setTimeout(bRun,600);
 if(e.key==='Tab'&&t.value.trim()!=='!'){e.preventDefault();let s=t.selectionStart;t.setRangeText('  ',s,t.selectionEnd,'end')}
 }));
 </script>
+ <a href="#quiz" style="display:block;text-align:center;margin:20px">
+<button style="background:linear-gradient(90deg,#00b0ff,#00e676);color:white;padding:15px 25px;border:none;border-radius:25px;font-weight:900">📝 Open Question Sets 1-5</button>
+</a>
+
+<div id="quizPage" hidden style="position:fixed;inset:0;background:#111;color:white;z-index:999;overflow:auto;padding:15px">
+<h2 style="text-align:center">🐉 Spyro Tech Questions</h2>
+<p style="text-align:center"><a href="#" style="color:#ffee00;font-weight:bold">⬅ Back to Lessons</a></p>
+<div id="quizSets" style="display:flex;gap:6px;flex-wrap:wrap;justify-content:center"></div>
+<h3 id="quizTitle"></h3>
+<div id="quizBox"></div>
+<button onclick="quizSubmit()" style="width:100%;padding:15px;background:#00e676;border:none;border-radius:15px;font-weight:900;font-size:17px">✅ SUBMIT ANSWERS</button>
+<h2 id="quizScore" style="text-align:center;color:#ffee00"></h2>
+</div>
+
+<script>
+const QUIZ={
+"Set 1":[
+["Two identical resistors change from series to parallel. Total current becomes",["unchanged","4 times larger","half","2 times larger"],1],
+["Voltage across a fixed resistor is doubled. Power becomes",["unchanged","2 times larger","4 times larger","8 times larger"],2],
+["Which gate output is 0 only when both inputs are 1?",["NAND","XNOR","NOR","OR"],0],
+["Doubling length and area of a wire makes resistance",["half","4 times larger","unchanged","double"],2],
+["Which statement is FALSE?",["A fuse protects a circuit","A capacitor stores charge","A transistor can act as a switch","A diode amplifies signals"],3],
+["An LED reverse connected will most likely",["convert DC to AC","glow brighter","act as a capacitor","not light"],3],
+["Which pair are BOTH non-volatile?",["RAM and ROM","ROM and EEPROM","Registers and ROM","RAM and cache"],1],
+["110V device plugged into 220V. Prevention was a",["rectifier only","longer cable","step-up transformer","step-down transformer"],3]],
+"Set 2":[
+["A 4-input logic circuit has how many truth table rows?",["8","4","32","16"],3],
+["60W and 100W lamps, same voltage. Higher resistance?",["neither","100W lamp","60W lamp","both equal"],2],
+["XOR with one input fixed at 1 behaves as",["buffer","NOT gate","OR gate","AND gate"],1],
+["Which equals 4700 pF?",["4.7 uF","0.47 pF","47 nF","4.7 nF"],3],
+["A circuit that must remember a previous input is",["sequential","combinational","demultiplexer","rectifier"],0],
+["Which protects data best from direct lightning?",["off-site backup","surge protector","small fuse","UPS"],0],
+["Which recorder suits IP cameras?",["analogue DVR","multiplexer","NVR","oscilloscope"],2],
+["Largest decimal value of 8 bits is",["255","512","256","128"],0]],
+"Set 3":[
+["Wire cut in two equal halves joined in parallel. Resistance is",["double","one quarter","the same","one half"],1],
+["In series unequal resistors, which is same for all?",["current","voltage","resistance","power"],0],
+["Which gate output is 1 for inputs 1 and 1?",["XOR","NAND","NOR","XNOR"],3],
+["Transformer on steady DC gives, after switch-on",["lower DC","no steady output","higher DC","AC output"],1],
+["Magnet at rest inside a coil produces",["no induced voltage","maximum voltage","steady AC","steady DC"],0],
+["Which is measured in kWh?",["current","electrical energy","power","voltage"],1],
+["Cutting a bar magnet in half gives",["two north poles","two magnets each with two poles","two unmagnetised pieces","one north, one south piece"],1],
+["Which changes DC from solar batteries into AC?",["rectifier","inverter","capacitor","fuse"],1]],
+"Set 4":[
+["Two 100 ohm in parallel, in series with 50 ohms, give",["50 ohms","100 ohms","150 ohms","250 ohms"],1],
+["240V supplies 1.8kW. Best fuse rating is",["5A","13A","3A","7A"],1],
+["NOT after NOR is equivalent to",["AND","NAND","XOR","OR"],3],
+["Which cable change reduces resistance most?",["half length, double area","half length only","double area only","double length and area"],0],
+["Full-wave rectification differs because it",["needs no diodes","uses only positive half","produces AC","uses both halves"],3],
+["Heat from CPU to heat sink travels mainly by",["radiation","convection","conduction","induction"],2],
+["Which is NOT renewable?",["wind","water","uranium","sunlight"],2],
+["Binary 11010110 equals",["182","214","212","206"],1]],
+"Set 5":[
+["Three equal resistors R in parallel total",["R/3","3R","R/9","R"],0],
+["Resistance fixed, current triples, power becomes",["6 times","unchanged","3 times","9 times"],3],
+["Which inputs make NOR give 1?",["0 and 1","1 and 0","1 and 1","0 and 0"],3],
+["0.001 uF equals",["100 nF","1 nF","1 pF","10 nF"],1],
+["Half-duplex differs from full duplex because it",["sends one way only","cannot send both ways at once","needs no sender","is always wired"],1],
+["Which is a passive component?",["microcontroller","processor","resistor","transistor"],2],
+["Breadboard preferred to PCB when",["permanent joint needed","design still being tested","mass-produced","vibration severe"],1],
+["Twisted pair analogue CCTV to BNC needs",["rectifiers","heat sinks","baluns","stabilisers"],2]]
+};
+let quizSet="Set 1";
+Object.keys(QUIZ).forEach(s=>{
+let b=document.createElement('button');b.textContent=s;
+b.style.cssText='padding:11px 16px;border:none;border-radius:20px;font-weight:900;background:#7c4dff;color:white';
+b.onclick=()=>quizLoad(s);document.getElementById('quizSets').appendChild(b);
+});
+function quizLoad(s){
+quizSet=s;document.getElementById('quizScore').textContent='';
+document.getElementById('quizTitle').textContent='Digital Fundamentals: Question '+s;
+document.getElementById('quizBox').innerHTML=QUIZ[s].map((q,i)=>`
+<div style="background:#1e1e1e;padding:14px;border-radius:15px;margin:12px 0">
+<p><b>${i+1}. ${q[0]}</b></p>
+${q[1].map((o,j)=>`<label style="display:block;padding:9px;background:#2a2a2a;border-radius:10px;margin:6px 0">
+<input type="radio" name="q${i}" value="${j}"> ${"ABCD"[j]}. ${o}</label>`).join('')}
+<p id="ans${i}" style="font-weight:bold"></p></div>`).join('');
+}
+function quizSubmit(){
+let score=0;
+QUIZ[quizSet].forEach((q,i)=>{
+let picked=document.querySelector(`input[name=q${i}]:checked`);
+let ok=picked&&+picked.value===q[2];if(ok)score++;
+let a=document.getElementById('ans'+i);
+a.textContent=(ok?'✅ Correct! ':'❌ Wrong. ')+'Answer: '+"ABCD"[q[2]]+'. '+q[1][q[2]];
+a.style.color=ok?'#00e676':'#ff5252';
+});
+document.getElementById('quizScore').textContent=`🏆 Score: ${score}/${QUIZ[quizSet].length} (${score*2} marks)`;
+window.scrollTo(0,0);
+}
+function quizRoute(){document.getElementById('quizPage').hidden=location.hash!=='#quiz'}
+addEventListener('hashchange',quizRoute);quizLoad('Set 1');quizRoute();
+</script>
+ <script>
+const THEORY={
+"Set 1":[
+["Three 30 ohm resistors: two in parallel, that pair in series with the third, across 90V. Find total current, current in each parallel resistor and total power.","Parallel: 15 ohm. Total: 45 ohm. Total current: 90/45 = 2A. Each parallel resistor: 1A. Total power: 90 x 2 = 180W."],
+["Explain why electricity is transmitted at high voltage.","P = VI, so high voltage means low current for same power. Heat loss = I²R, so low current wastes far less energy and allows thinner cables."],
+["Transformer and diodes work, but DC output is very rough. Likely faulty part?","Filter/smoothing capacitor. It charges when voltage rises and discharges when it falls, reducing ripple."],
+["Truth table for Y = (A AND B) OR (NOT C).","ABC to Y: 000→1, 001→0, 010→1, 011→0, 100→1, 101→0, 110→1, 111→1."],
+["Compare hydroelectric and thermal generation.","Hydro: water, high building cost, low running cost, no smoke but floods land. Thermal: coal/oil/gas, lower building cost, high fuel cost, pollution and greenhouse gases."]],
+"Set 2":[
+["Resistor: brown, black, red, silver. Value, min, max, largest current from 12V?","1000 ohm ±10%. Min 900 ohm, max 1100 ohm. Largest current = 12/900 = 0.0133A (13.3mA)."],
+["2kW heater + 500W TV, 3 hours daily on 240V. Total current and energy in 30 days?","Total 2500W. Current = 2500/240 = 10.42A. Energy = 2.5 x 3 x 30 = 225 kWh."],
+["Convert 45 and 78 to binary, then AND them.","45 = 101101, 78 = 1001110. AND: 0101101 AND 1001110 = 0001100 = 12."],
+["Metal-cased appliance, 2-pin plug, leakage fault. Danger and 3-pin solution?","Metal case can become live and shock user. Earth pin carries fault current to earth and blows fuse/trips breaker, keeping case near earth voltage."],
+["Multiplexer vs demultiplexer, and a system using both.","Mux: many inputs to one output. Demux: one input to many outputs. Example: telephone/data link sends many signals on one line, then separates them at receiving end."]],
+"Set 3":[
+["12 ohm and 6 ohm in parallel, in series with 8 ohms across 36V. Find total current, each parallel current, power in 8 ohm.","Parallel = 4 ohm, total = 12 ohm, total current = 3A. Parallel voltage = 12V, so currents = 1A and 2A. Power in 8 ohm = 3² x 8 = 72W."],
+["Village far from grid: recommend two generation methods with limitation each.","Solar: no fuel, but needs batteries at night/cloud. Hydro if river available: cheap running, but high building cost and depends on water flow."],
+["Why UPS protects against power failure but not direct lightning?","UPS battery supplies power when mains fails. Direct lightning has huge voltage/energy that can destroy UPS and connected equipment; off-site backup protects data."],
+["Using only NAND gates, make NOT and AND.","NOT: join both NAND inputs together. AND: NAND gate followed by that NOT gate."],
+["RAM vs EEPROM, where each is suitable.","RAM: volatile, fast, for running programs/data. EEPROM: non-volatile, slower, for firmware/settings that must remain after power off."]],
+"Set 4":[
+["240V feeds 60 ohm in parallel with series 40 + 80 ohms. Total resistance, total current, voltage across 80 ohm?","Series pair = 120 ohm. Parallel with 60 = 40 ohm. Total current = 240/40 = 6A. Series branch current = 2A, so V across 80 ohm = 160V."],
+["Cable resistivity 0.0000000172, length 100m, area 2.5mm². Resistance and voltage lost at 10A?","R = ρL/A = 0.688 ohm. Voltage lost = IR = 10 x 0.688 = 6.88V."],
+["Brown and blue wires swapped, appliance still works. Why dangerous?","Switch/fuse may now be in neutral, so inside parts remain live even when switched off. Also screw shell etc can become live."],
+["Alarm sounds only when system ON and door OR window open. Boolean expression?","Y = S AND (D OR W). Y=1 only when S=1 and at least one of D,W is 1; all other combinations give 0."],
+["Stages of nuclear power plant, two waste/coolant problems.","Fission heats coolant, makes steam, turbine spins generator. Problems: radioactive waste stays dangerous long and needs secure storage; coolant leaks/heat discharge can harm environment."]],
+"Set 5":[
+["Four 12 ohm resistors: two series pairs in parallel across 48V. One burns open. Current before and after?","Each pair = 24 ohm, parallel total = 12 ohm, current before = 4A. After fault one pair remains: 48/24 = 2A."],
+["Line resistance 5 ohms delivers 100kW. Loss at 1000V vs 10000V?","At 1000V: I=100A, loss=I²R=50,000W. At 10,000V: I=10A, loss=500W. Higher voltage loses 100 times less."],
+["How is electromagnetic induction used in wind generation? Two ways to increase voltage?","Wind turns turbine/coil or magnets, changing magnetic flux induces voltage. Increase: stronger magnets, more coil turns, faster rotation, larger coil area."],
+["Simplify and truth table: Y = (A AND B) OR (A AND NOT B).","Y = A. So A=0 gives Y=0 for any B; A=1 gives Y=1 for any B."],
+["Computer shutting down from overheating: three causes/checks and remedy each.","Dust/blocked fan: clean vents. Failed fan: replace. Dry thermal paste/loose heat sink: reapply paste and refit. Also check airflow and heavy background programs."]]
+};
+const oldLoad=quizLoad, oldSubmit=quizSubmit;
+quizLoad=function(s){
+oldLoad(s);
+document.getElementById('quizBox').innerHTML+=
+'<h3>Section B: Theory (write your answer, model answer go show after submit)</h3>'+
+THEORY[s].map((q,i)=>`<div style="background:#1e1e1e;padding:14px;border-radius:15px;margin:12px 0">
+<p><b>${i+9}. ${q[0]}</b></p>
+<textarea placeholder="Write your answer here..." style="width:100%;height:90px;background:#2a2a2a;color:white;border:none;border-radius:10px;padding:10px"></textarea>
+<p id="theoryAns${i}" hidden style="color:#00e676"><b>✅ Model Answer:</b> ${q[1]}</p></div>`).join('');
+};
+quizSubmit=function(){
+oldSubmit();
+THEORY[quizSet].forEach((q,i)=>document.getElementById('theoryAns'+i).hidden=false);
+};
+quizLoad('Set 1');
+</script>
+ <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<script>
+// 🐉 Spyro Tech: All Questions Auto-Loader
+pdfjsLib.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+
+const ALL_FILES=[
+['Digital Set 1','Question_Set_1.pdf','Question_Set_1_Answers.pdf'],
+['Digital Set 2','Question_Set_2.pdf','Question_Set_2_Answers.pdf'],
+['Digital Set 3','Question_Set_3.pdf','Question_Set_3_Answers.pdf'],
+['Digital Set 4','Question_Set_4.pdf','Question_Set_4_Answers.pdf'],
+['Digital Set 5','Question_Set_5.pdf','Question_Set_5_Answers.pdf'],
+['Python Chapter 1 (237)','Python_Chapter1_Question_Paper.pdf','Python_Chapter1_Answer_Sheet.pdf']
+];
+
+async function pdfText(file){
+let pdf=await pdfjsLib.getDocument(file).promise,txt='';
+for(let i=1;i<=pdf.numPages;i++){
+let page=await pdf.getPage(i),c=await page.getTextContent();
+txt+=c.items.map(x=>x.str).join('\n')+'\n';
+}
+return txt;
+}
+function parseAnswers(txt){
+let ans={};
+let re=/(?:^|\n)\s*(\d{1,3})\s*[.\-:)]\s*([A-D])\b/g,m;
+while((m=re.exec(txt)))ans[+m[1]]='ABCD'.indexOf(m[2]);
+if(Object.keys(ans).length<5){ // answer sheet fit be like: 1 D 2 A 3 C
+re=/(\d{1,3})\s+([A-D])(?=\s|$)/g;
+while((m=re.exec(txt)))ans[+m[1]]='ABCD'.indexOf(m[2]);
+}
+return ans;
+}
+function parseQuestions(txt,ans){
+txt=txt.replace(/Python Quest[^\n]*/g,'').replace(/Digital Fundamentals[^\n]*/g,'')
+.replace(/Name:[^\n]*/g,'').replace(/Section A[^\n]*/g,'');
+let parts=txt.split(/\n(?=\d{1,3}\.\s)/),qs=[];
+parts.forEach(p=>{
+let head=p.match(/^(\d{1,3})\.\s*([\s\S]*)/);if(!head)return;
+let num=+head[1],body=head[2];
+let opts=[...body.matchAll(/(?:^|\n)\s*([A-D])\.\s*([^\n]+(?:\n(?![A-D]\.\s|\d{1,3}\.\s)[^\n]+)*)/g)];
+if(opts.length>=4){
+let qtext=body.slice(0,opts[0].index).replace(/\s+/g,' ').trim();
+qs.push([num+'. '+qtext,opts.slice(0,4).map(o=>o[2].replace(/\s+/g,' ').trim()),ans[num]??0]);
+}
+});
+return qs;
+}
+// Add buttons for all sets
+ALL_FILES.forEach(([name,qFile,aFile])=>{
+let b=document.createElement('button');b.textContent='📚 '+name;
+b.style.cssText='padding:11px 16px;border:none;border-radius:20px;font-weight:900;background:#ff0080;color:white;margin:4px';
+b.onclick=async()=>{
+document.getElementById('quizTitle').textContent='⏳ Loading '+name+'...';
+try{
+let [qTxt,aTxt]=await Promise.all([pdfText(qFile),pdfText(aFile)]);
+QUIZ[name]=parseQuestions(qTxt,parseAnswers(aTxt));
+quizLoad(name);
+document.getElementById('quizTitle').textContent=name+' — '+QUIZ[name].length+' questions';
+}catch(e){
+document.getElementById('quizTitle').textContent='❌ No fit load '+qFile+' — check say PDF dey GitHub root with exact name';
+}
+};
+document.getElementById('quizSets').appendChild(b);
+});
+</script>
 </body></html>
 
