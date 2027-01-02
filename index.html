@@ -2670,5 +2670,25 @@ script,style{display:none!important}
 script,style{display:none!important}
 a[href*="wa.me"],a[href*="whatsapp.com"]{display:none!important}
 </style>
+ <style>
+script,style{display:none!important}
+a[href*="wa.me"],a[href*="whatsapp.com"]{
+display:flex!important;position:fixed!important;
+right:14px!important;bottom:92px!important;z-index:95!important;
+width:auto!important;height:auto!important;max-width:190px!important;
+padding:11px 15px!important;border-radius:99px!important;
+background:#25d366!important;color:#062e16!important;
+font-size:14px!important;font-weight:bold!important;
+text-decoration:none!important;box-shadow:0 12px 28px rgba(0,0,0,.4)!important;
+}
+</style>
+<script>
+(function(){
+document.querySelectorAll('a[href*="wa.me"],a[href*="whatsapp.com"]').forEach(a=>{
+a.textContent='💬 Private Lessons';
+a.title='Private lessons: GHS 450.00 (Christmas promo)';
+});
+})();
+</script>
 </body></html>
 
