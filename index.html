@@ -3985,5 +3985,147 @@ fillAdmission(JSON.parse(saved));
 }
 })();
 </script>
+ <style>
+script,style{display:none!important}
+.programFee,#admFee{display:none!important}
+#letterPage{margin:20px 0}
+#admissionLetter{
+background:#fff;color:#111;padding:34px 28px;border:1px solid #ddd;
+font-family:Georgia,serif;line-height:1.65;box-shadow:0 10px 30px rgba(0,0,0,.12)}
+.letterTop{display:flex;justify-content:space-between;gap:16px;font-size:13px}
+.letterSchool{text-align:center;margin:18px 0;border-top:4px solid #0a1931;border-bottom:3px solid #d71920;padding:14px}
+.letterSchool h2{color:#0a1931!important;margin:4px 0;text-transform:uppercase}
+.letterSchool p{margin:0;color:#d71920;font-weight:bold}
+#letterPhoto{width:110px;height:130px;object-fit:cover;float:right;border:1px solid #ccc}
+#admissionLetter h3{text-align:center;text-decoration:underline;color:#000!important}
+#downloadLetter{
+width:100%;padding:16px;margin-top:16px;background:#d71920!important;color:#fff!important;
+border:0!important;border-radius:10px;font-weight:bold;font-size:16px;
+text-transform:none!important;letter-spacing:0!important}
+@media print{
+body *{visibility:hidden}
+#admissionLetter,#admissionLetter *{visibility:visible}
+#admissionLetter{position:absolute;left:0;top:0;width:100%;box-shadow:none;border:0}
+#downloadLetter{display:none!important}
+}
+</style>
+
+<script>
+(function(){
+let app=document.getElementById('app');
+if(!app||document.getElementById('letterPage'))return;
+
+let page=document.createElement('section');
+page.id='letterPage';
+page.hidden=true;
+page.innerHTML=`
+<div id="admissionLetter">
+<div class="letterTop">
+<div><b>Admissions Office</b><br>Email: spyrotechlessons@gmail.com</div>
+<div style="text-align:right">Spyro Tech<br>Online Learning</div>
+</div>
+
+<div class="letterSchool">
+<div style="font-size:42px">🐉</div>
+<h2>Spyro Tech</h2>
+<p>2027 Academic Year</p>
+</div>
+
+<p style="text-align:right" id="letterDate"></p>
+<img id="letterPhoto" alt="">
+<p id="letterAddress"></p>
+<p>Dear <b id="letterName"></b></p>
+<p><b>Candidate Number:</b> <span id="letterCandidate"></span></p>
+
+<h3 id="letterTitle"></h3>
+
+<p>With reference to your application, I am pleased to offer you provisional admission to
+<b>Spyro Tech</b> to pursue a programme in <b id="letterProgramme"></b>.</p>
+
+<ol>
+<li>The offer is based on the information provided in your application.</li>
+<li>If any information provided is found to be incorrect, your admission may be withdrawn.</li>
+<li>You are required to pay a programme fee of
+<b>One Thousand Two Hundred Ghana Cedis (GH₵1,200.00)</b>.</li>
+<li>To secure your admission, payment should be made after receiving payment instructions from Spyro Tech.</li>
+<li>Your Candidate Number should be quoted when making payment.</li>
+<li>Teaching will be delivered online, with practical lessons, projects and assessments.</li>
+<li>You are required to participate actively and complete all programme requirements.</li>
+<li>Spyro Tech reserves the right not to run a programme that does not meet the minimum enrolment requirement.</li>
+</ol>
+
+<p>Please accept my congratulations on your admission to Spyro Tech.</p>
+<p>Yours faithfully,</p>
+<p style="font-family:cursive;font-size:28px;margin:24px 0 4px">Spyro Tech</p>
+<p><b>ADMISSIONS OFFICE</b><br>SPYRO TECH</p>
+</div>
+
+<button id="downloadLetter" type="button">⬇ Download Admission Letter (PDF)</button>
+<button type="button" onclick="location.hash='home'" style="width:100%;padding:14px;margin-top:10px">
+← Back to Main Page
+</button>`;
+app.appendChild(page);
+
+document.getElementById('downloadLetter').onclick=function(){
+window.print();
+};
+
+function showLetter(data){
+let fullName=[data.surname,data.firstname,data.othernames].filter(Boolean).join(' ');
+let candidate='ST'+new Date().getFullYear()+
+Math.floor(1000+Math.random()*9000);
+
+document.getElementById('letterDate').textContent=
+new Date().toLocaleDateString('en-GB',{
+day:'numeric',month:'long',year:'numeric'
+});
+document.getElementById('letterAddress').innerHTML=
+(data.address||'')+'<br>'+(data.phone||'');
+document.getElementById('letterName').textContent=fullName;
+document.getElementById('letterCandidate').textContent=candidate;
+document.getElementById('letterTitle').textContent=
+'OFFER OF ADMISSION: '+data.choice1.toUpperCase();
+document.getElementById('letterProgramme').textContent=
+data.choice1.toUpperCase();
+
+let preview=document.getElementById('passportPreview');
+let photo=document.getElementById('letterPhoto');
+if(preview&&preview.src){
+photo.src=preview.src;
+photo.style.display='block';
+}else{
+photo.style.display='none';
+}
+
+localStorage.setItem('spyroAdmissionLetter',JSON.stringify({
+data:data,candidate:candidate
+}));
+
+location.hash='letter';
+route();
+}
+
+/* Capture admission submission before email opens */
+window.addEventListener('submit',function(e){
+if(e.target.id!=='admissionForm')return;
+let data=Object.fromEntries(new FormData(e.target));
+setTimeout(function(){showLetter(data);},900);
+},true);
+
+function route(){
+let open=location.hash==='#letter';
+page.hidden=!open;
+let home=document.getElementById('home');
+let admission=document.getElementById('admissionPage');
+if(open){
+if(home)home.hidden=true;
+if(admission)admission.hidden=true;
+window.scrollTo(0,0);
+}
+}
+window.addEventListener('hashchange',route);
+route();
+})();
+</script>
 </body></html>
 
