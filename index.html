@@ -2469,5 +2469,132 @@ setInterval(killBlue,500);
 new MutationObserver(killBlue).observe(document.body,{attributes:true,subtree:true,attributeFilter:['style','class']});
 })();
 </script>
+ <style>
+#aiPage{margin:20px 0;padding:22px;background:#1e293b;border:1px solid #334155;border-radius:22px}
+#aiPage textarea,#aiPage input{width:100%;box-sizing:border-box;margin:10px 0}
+.aiAnswer{background:#0f172a;border:1px solid #334155;border-radius:18px;padding:18px;margin:16px 0;line-height:1.7}
+.aiAnswer h3{color:#f59e0b;margin-top:0}
+.aiAnswer code{background:#020617;color:#a6f4c5;padding:2px 7px;border-radius:7px}
+.aiAnswer pre{background:#020617;color:#a6f4c5;padding:14px;border-radius:12px;overflow:auto;white-space:pre-wrap}
+</style>
+
+<script>
+(function(){
+let app=document.getElementById('app'),menu=document.getElementById('dotMenu');
+if(!app)return;
+
+// Add AI to ⋮ menu, above Settings
+if(menu&&!document.getElementById('menuAI')){
+let b=document.createElement('button');
+b.id='menuAI';b.textContent='🤖 AI Question Solver';
+b.onclick=()=>{menu.hidden=true;location.hash='ai'};
+let settings=document.getElementById('menuSettings');
+menu.insertBefore(b,settings);
+}
+
+// AI Page
+let page=document.createElement('section');
+page.id='aiPage';page.hidden=true;
+page.innerHTML=`
+<button onclick="location.hash='home'">← Back to Main Page</button>
+<h2>🤖 Spyro AI Question Solver</h2>
+<p style="color:#94a3b8">Upload questions file or type/paste questions. One question per line.</p>
+<input type="file" id="aiFile" accept=".txt,.pdf">
+<textarea id="aiQuestions" rows="8" placeholder="Example:
+What is a computer?
+Explain variable in Python
+What is demand in Economics?"></textarea>
+<button id="aiSolve" style="width:100%">🤖 Answer All Questions</button>
+<button id="aiDownload" style="width:100%;margin-top:10px">⬇ Download Answers</button>
+<div id="aiResults"></div>`;
+app.appendChild(page);
+
+const KNOWLEDGE=[
+[['computer'],'A computer is an electronic device that accepts data, processes it, stores it and produces information.','Input → Process → Output. Example: you type with keyboard, CPU processes it, monitor shows result.'],
+[['input device'],'Input devices send data into the computer.','Examples: keyboard, mouse, scanner, microphone, webcam and touchscreen.'],
+[['output device'],'Output devices show result from the computer.','Examples: monitor, printer, speaker and projector.'],
+[['ram','rom'],'RAM is temporary memory and loses data when power goes off. ROM is permanent memory that stores startup instructions.','Example: open apps use RAM. BIOS/UEFI startup program is stored in ROM.'],
+[['operating system'],'An operating system manages hardware, software, files, memory and security.','Examples: Windows, Linux, Android and macOS.'],
+[['variable'],'A variable is a named place used to store a value in programming.','name = "Spyro"\nage = 18\nprint(name, age)'],
+[['print'],'print() displays output on the screen in Python.','print("Hello Spyro Tech")'],
+[['loop','for loop','while'],'A loop repeats instructions many times without writing them again.','for i in range(1, 6):\n    print(i)'],
+[['function'],'A function is a reusable block of code that performs a task.','def greet(name):\n    print("Hello", name)\n\ngreet("Spyro")'],
+[['list'],'A list stores many items in one variable using square brackets.','fruits = ["mango", "orange", "banana"]\nprint(fruits[0])'],
+[['html'],'HTML is the language used to structure web pages.','<h1>Hello</h1>\n<p>This is a paragraph.</p>'],
+[['css'],'CSS is used to style web pages: colors, size, spacing and layout.','h1 {\n  color: orange;\n  text-align: center;\n}'],
+[['javascript'],'JavaScript makes web pages interactive.','alert("Welcome to Spyro Tech");'],
+[['demand'],'Demand is the quantity of a good consumers are willing and able to buy at a given price in a period.','Example: if price of bread falls, more people may buy bread, so quantity demanded increases.'],
+[['supply'],'Supply is the quantity of a good producers are willing and able to sell at a given price.','Example: if price of yam rises, farmers may supply more yam to market.'],
+[['inflation'],'Inflation is a general and continuous rise in prices of goods and services.','Example: bread moves from GH₵10 to GH₵15, transport and food also increase.'],
+[['monopoly'],'Monopoly is a market with only one seller of a product.','Example: one company controls supply, so it can influence price strongly.'],
+[['african studies'],'African Studies teaches African history, culture, identity, values and solutions to African problems.','Example: learning about Kwame Nkrumah, African kingdoms, languages and traditions.'],
+[['independence','ghana'],'Ghana gained independence on 6th March, 1957, led by Dr Kwame Nkrumah.','Ghana was the first sub-Saharan African country to gain independence from British colonial rule.']
+];
+
+function answerQuestion(q){
+let low=q.toLowerCase();
+for(let [keys,detail,example] of KNOWLEDGE){
+if(keys.some(k=>low.includes(k))){
+return `<p><b>Answer:</b> ${detail}</p><p><b>Example / Detail:</b></p><pre>${example}</pre>`;
+}
+}
+return `<p><b>Answer:</b> Break the question into key words, define the main term, explain how it works, then give one real-life example.</p>
+<p><b>How to answer am for exam:</b></p>
+<pre>1. Definition: State wetin the term mean.
+2. Explanation: Explain am with 3-4 points.
+3. Example: Give one clear example.
+4. Conclusion: Summarize your answer.</pre>
+<p>💡 Tip: Add this topic to Spyro AI knowledge or ask your teacher for class note, then upload am.</p>`;
+}
+
+let lastAnswers='';
+document.getElementById('aiSolve').onclick=()=>{
+let qs=document.getElementById('aiQuestions').value.split('\n').map(x=>x.trim()).filter(Boolean);
+if(!qs.length)return alert('Type or upload questions first');
+document.getElementById('aiResults').innerHTML='<p>🤖 Spyro AI dey think...</p>';
+setTimeout(()=>{
+lastAnswers=qs.map((q,i)=>`${i+1}. ${q}`).join('\n');
+document.getElementById('aiResults').innerHTML=qs.map((q,i)=>`
+<div class="aiAnswer"><h3>${i+1}. ${q}</h3>${answerQuestion(q)}</div>`).join('');
+},700);
+};
+document.getElementById('aiDownload').onclick=()=>{
+let text=document.getElementById('aiResults').innerText;
+if(!text)return alert('Answer questions first');
+let a=document.createElement('a');
+a.href=URL.createObjectURL(new Blob([text],{type:'text/plain'}));
+a.download='spyro-ai-answers.txt';a.click();
+};
+document.getElementById('aiFile').onchange=async e=>{
+let file=e.target.files[0];if(!file)return;
+if(file.name.endsWith('.txt')){
+document.getElementById('aiQuestions').value=await file.text();
+}else if(file.name.endsWith('.pdf')){
+document.getElementById('aiQuestions').value='⏳ Reading PDF...';
+try{
+pdfjsLib.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+let pdf=await pdfjsLib.getDocument({data:await file.arrayBuffer()}).promise;
+let text='';
+for(let p=1;p<=pdf.numPages;p++){
+let page=await pdf.getPage(p),content=await page.getTextContent();
+text+=content.items.map(i=>i.str).join(' ')+'\n';
+}
+let questions=text.match(/[^.?!]*\?/g)||[text];
+document.getElementById('aiQuestions').value=questions.join('\n');
+}catch(err){alert('PDF no load: '+err.message)}
+}
+document.getElementById('aiSolve').click();
+};
+
+function routeAI(){
+let isAI=location.hash==='#ai';
+page.hidden=!isAI;
+let home=document.getElementById('home');
+if(home&&isAI)home.hidden=true;
+if(home&&!isAI&&!location.hash.startsWith('#tool-'))home.hidden=false;
+}
+addEventListener('hashchange',routeAI);routeAI();
+})();
+</script>
 </body></html>
 
