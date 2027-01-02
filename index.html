@@ -2663,5 +2663,23 @@ el.style.setProperty('display','none','important');
 });
 })();
 </script>
+<style>
+script,style{display:none!important}
+</style>
+<script>
+(function(){
+function removeChat(){
+document.querySelectorAll('a,button,div').forEach(el=>{
+let t=el.textContent||'';
+if(t.includes('Private lessons')&&t.includes('Chat on WhatsApp')){
+let target=el.closest('a,button')||el;
+target.style.setProperty('display','none','important');
+}
+});
+}
+removeChat();
+setInterval(removeChat,500);
+})();
+</script> 
 </body></html>
 
