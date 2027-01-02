@@ -1675,5 +1675,443 @@ document.body.appendChild(a);sessionStorage.setItem('spyro_announce','1');
 }
 })();
 </script>
+ <style>
+#builderPage{margin:20px 0;padding:20px;background:#1e293b;border:1px solid #334155;border-radius:20px}
+#builderPage textarea{width:100%;height:220px;box-sizing:border-box;background:#020617;color:#a6f4c5;border:1px solid #334155;border-radius:14px;padding:14px;font-family:monospace}
+.bTabs,.bBtns{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+.bTabs button.active{background:#f59e0b;color:#111827}
+#preview{width:100%;height:360px;background:#fff;border:0;border-radius:16px}
+</style>
+
+<section id="builderPage" hidden>
+<h2>💻 Code Builder</h2>
+<p>Type <b>!</b> for HTML, then press Tab for Emmet starter.</p>
+<div class="bTabs">
+<button class="active" onclick="bTab('html',this)">HTML</button>
+<button onclick="bTab('css',this)">CSS</button>
+<button onclick="bTab('js',this)">JavaScript</button>
+</div>
+<textarea id="codeHtml" spellcheck="false"><h1>Hello Spyro Tech 🐉</h1>
+<button onclick="hello()">Click Me</button></textarea>
+<textarea id="codeCss" spellcheck="false" hidden>body{font-family:Arial;text-align:center;background:#0f172a;color:white;padding:40px}
+button{background:#f59e0b;border:0;padding:14px 22px;border-radius:12px;font-weight:bold}</textarea>
+<textarea id="codeJs" spellcheck="false" hidden>function hello(){
+alert("Welcome to Spyro Tech!");
+}</textarea>
+<div class="bBtns">
+<button onclick="runCode()">▶ Run</button>
+<button onclick="copyCode()">📋 Copy</button>
+<button onclick="saveCode()">💾 Save</button>
+<button onclick="downloadCode()">⬇ Download</button>
+<button onclick="clearCode()">🗑 Clear</button>
+</div>
+<iframe id="preview"></iframe>
+</section>
+
+<script>
+(function(){
+let home=document.getElementById('home'),page=document.getElementById('builderPage');
+if(home&&page)home.appendChild(page);
+let saved=JSON.parse(localStorage.getItem('spyro_builder')||'null');
+if(saved){codeHtml.value=saved.html;codeCss.value=saved.css;codeJs.value=saved.js}
+window.bTab=(id,btn)=>{
+['html','css','js'].forEach(x=>document.getElementById('code'+x[0].toUpperCase()+x.slice(1)).hidden=x!==id);
+document.querySelectorAll('.bTabs button').forEach(b=>b.classList.remove('active'));
+btn.classList.add('active');
+};
+function fullCode(){return `<!DOCTYPE html><html><head><meta name="viewport" content="width=device-width,initial-scale=1"><style>${codeCss.value}<\/style></head><body>${codeHtml.value}<script>${codeJs.value}<\/script></body></html>`}
+window.runCode=()=>preview.srcdoc=fullCode();
+window.copyCode=async()=>{await navigator.clipboard.writeText(fullCode());alert('✅ Copied')};
+window.saveCode=()=>{localStorage.setItem('spyro_builder',JSON.stringify({html:codeHtml.value,css:codeCss.value,js:codeJs.value}));alert('✅ Saved')};
+window.downloadCode=()=>{
+let a=document.createElement('a');
+a.href=URL.createObjectURL(new Blob([fullCode()],{type:'text/html'}));
+a.download='spyro-tech-project.html';a.click();
+};
+window.clearCode=()=>{if(confirm('Clear all code?')){codeHtml.value='';codeCss.value='';codeJs.value='';runCode()}};
+codeHtml.addEventListener('keydown',e=>{
+if(e.key==='Tab'&&codeHtml.value.trim()==='!'){
+e.preventDefault();
+codeHtml.value='<!DOCTYPE html>\n<html lang="en">\n<head>\n<meta charset="UTF-8">\n<meta name="viewport" content="width=device-width, initial-scale=1.0">\n<title>Spyro Tech</title>\n</head>\n<body>\n\n</body>\n</html>';
+}
+});
+[codeHtml,codeCss,codeJs].forEach(x=>x.addEventListener('input',()=>{
+localStorage.setItem('spyro_builder',JSON.stringify({html:codeHtml.value,css:codeCss.value,js:codeJs.value}));
+}));
+function route(){page.hidden=location.hash!=='#builder';if(!page.hidden)runCode()}
+addEventListener('hashchange',route);route();
+})();
+</script>
+ <style>
+#quizPage{margin:20px 0;padding:20px;background:#1e293b;border:1px solid #334155;border-radius:20px}
+#quizPage select{width:100%;padding:14px;border-radius:12px;margin:10px 0}
+.qBox{background:#0f172a;border:1px solid #334155;border-radius:16px;padding:16px;margin:14px 0}
+.qBox label{display:block;background:#1e293b;padding:12px;border-radius:12px;margin:8px 0;cursor:pointer}
+#quizScore{font-size:20px;font-weight:bold;color:#f59e0b}
+</style>
+
+<section id="quizPage" hidden>
+<h2>📝 Practice Questions</h2>
+<select id="quizSet" onchange="loadQuiz()">
+<option value="digital">Digital Literacy</option>
+<option value="python">Python</option>
+<option value="african">African Studies</option>
+<option value="economics">Economics</option>
+<option value="btct">BTCT 107</option>
+</select>
+<div id="quizList"></div>
+<button onclick="markQuiz()">✅ Submit Answers</button>
+<p id="quizScore"></p>
+</section>
+
+<script>
+(function(){
+let home=document.getElementById('home'),page=document.getElementById('quizPage');
+if(home&&page)home.appendChild(page);
+
+const QUIZ={
+digital:[
+['What does CPU stand for?',['Central Processing Unit','Computer Personal Unit','Central Program Utility','Control Processing User'],0],
+['Which device is used to input text?',['Monitor','Keyboard','Printer','Speaker'],1],
+['What does WWW stand for?',['World Wide Web','Web World Wide','World Web Window','Wide World Web'],0],
+['Which is an output device?',['Mouse','Scanner','Monitor','Microphone'],2],
+['RAM is used for?',['Permanent storage','Temporary storage','Printing','Internet'],1]
+],
+python:[
+['How do you print Hello in Python?',['echo Hello','print("Hello")','show Hello','console.log("Hello")'],1],
+['Which symbol starts a comment?',['//','#','<!--','**'],1],
+['What is 2 ** 3?',['6','8','9','5'],1],
+['Which keyword creates a function?',['func','function','def','make'],2],
+['Which data type is [1,2,3]?',['Tuple','List','Dictionary','Set'],1]
+],
+african:[
+['Which river is the longest in Africa?',['Congo','Niger','Nile','Zambezi'],2],
+['Ghana gained independence in which year?',['1957','1960','1945','1979'],0],
+['Who was Ghana first President?',['J.B. Danquah','Kwame Nkrumah','Kofi Busia','Jerry Rawlings'],1],
+['The Sahara is a?',['Forest','Desert','River','Mountain'],1],
+['AU stands for?',['African Union','Africa Unity','African United','All Union'],0]
+],
+economics:[
+['Demand means?',['Desire backed by ability to pay','Only desire','Supply of goods','Price of goods'],0],
+['When price increases, quantity demanded usually?',['Increases','Decreases','Stays same','Doubles'],1],
+['A market with one seller is?',['Oligopoly','Monopoly','Perfect competition','Duopoly'],1],
+['Money used as medium of?',['Exchange','Production','Storage only','Tax'],0],
+['Inflation means?',['Fall in prices','General rise in prices','Rise in employment','Fall in money supply'],1]
+],
+btct:[
+['HTML stands for?',['HyperText Markup Language','HighText Machine Language','Hyperlink Text Mode','Home Tool Markup'],0],
+['Which tag creates a paragraph?',['<para>','<p>','<text>','<pg>'],1],
+['CSS is used for?',['Styling web pages','Database','Printing','Networking'],0],
+['Which tag creates a link?',['<link>','<a>','<href>','<url>'],1],
+['JavaScript makes web pages?',['Static','Interactive','Printed','Offline only'],1]
+]
+};
+
+window.loadQuiz=()=>{
+let set=QUIZ[quizSet.value];
+quizList.innerHTML=set.map((q,i)=>`
+<div class="qBox"><b>${i+1}. ${q[0]}</b>
+${q[1].map((opt,j)=>`<label><input type="radio" name="q${i}" value="${j}"> ${opt}</label>`).join('')}
+</div>`).join('');
+quizScore.textContent='';
+};
+window.markQuiz=()=>{
+let set=QUIZ[quizSet.value],score=0;
+set.forEach((q,i)=>{
+let picked=document.querySelector(`input[name=q${i}]:checked`);
+if(picked&&+picked.value===q[2])score++;
+});
+quizScore.textContent=`Score: ${score}/${set.length} (${Math.round(score/set.length*100)}%)`;
+localStorage.setItem('spyro_last_score',quizScore.textContent);
+};
+function route(){page.hidden=location.hash!=='#quiz';if(!page.hidden)loadQuiz()}
+addEventListener('hashchange',route);route();
+})();
+</script>
+ <style>
+#theoryBox{margin:20px 0;padding:20px;background:#1e293b;border:1px solid #334155;border-radius:20px}
+.theoryQ{background:#0f172a;border:1px solid #334155;border-radius:16px;padding:16px;margin:12px 0}
+.theoryA{display:none;background:#020617;color:#a6f4c5;border-radius:12px;padding:14px;margin-top:12px;line-height:1.6}
+#pdfText{background:#020617;color:#e2e8f0;border-radius:14px;padding:16px;white-space:pre-wrap;max-height:420px;overflow:auto}
+#theoryBox input{width:100%;box-sizing:border-box;margin:10px 0}
+</style>
+
+<section id="theoryBox" hidden>
+<h2>📚 Theory Questions</h2>
+<div id="theoryList"></div>
+
+<h2>📄 PDF Loader</h2>
+<p>Upload PDF, read am inside website.</p>
+<input type="file" id="pdfFile" accept="application/pdf">
+<input id="pdfSearch" placeholder="Search inside PDF..." oninput="searchPdf()">
+<div id="pdfText">No PDF loaded yet.</div>
+</section>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<script>
+(function(){
+let quiz=document.getElementById('quizPage'),box=document.getElementById('theoryBox');
+if(quiz&&box)quiz.appendChild(box);
+
+const THEORY=[
+['Explain what a computer is.','A computer is an electronic device that accepts data as input, processes it, stores it, and produces information as output.'],
+['State four input devices.','Keyboard, mouse, scanner, microphone, webcam and touchscreen.'],
+['State four output devices.','Monitor, printer, speaker, projector and headphones.'],
+['Differentiate between RAM and ROM.','RAM is temporary and loses data when power goes off. ROM is permanent and stores startup instructions.'],
+['Explain the function of an operating system.','It manages hardware and software, controls files, memory, security and allows users to interact with the computer.'],
+['What is a variable in Python?','A variable is a named storage location used to store a value, for example: name = "Spyro".'],
+['Explain demand in Economics.','Demand is the quantity of a good consumers are willing and able to buy at a given price within a period.'],
+['State four importance of African Studies.','It promotes African identity, preserves culture, teaches African history, and helps solve African problems using African knowledge.']
+];
+
+theoryList.innerHTML=THEORY.map((x,i)=>`
+<div class="theoryQ"><b>${i+1}. ${x[0]}</b><br><br>
+<button onclick="let a=document.getElementById('ans${i}');a.style.display=a.style.display==='block'?'none':'block'">👁 Show Model Answer</button>
+<div class="theoryA" id="ans${i}">${x[1]}</div></div>`).join('');
+
+let fullPdf='';
+pdfFile.addEventListener('change',async e=>{
+let file=e.target.files[0];if(!file)return;
+pdfText.textContent='⏳ Loading PDF...';
+try{
+pdfjsLib.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+let data=await file.arrayBuffer();
+let pdf=await pdfjsLib.getDocument({data}).promise;
+fullPdf='';
+for(let p=1;p<=pdf.numPages;p++){
+let page=await pdf.getPage(p);
+let text=await page.getTextContent();
+fullPdf+=`\n\n--- PAGE ${p} ---\n`+text.items.map(i=>i.str).join(' ');
+}
+pdfText.textContent=fullPdf||'No text found inside this PDF.';
+}catch(err){pdfText.textContent='❌ PDF no load: '+err.message}
+});
+window.searchPdf=()=>{
+let word=pdfSearch.value.trim().toLowerCase();
+if(!word){pdfText.textContent=fullPdf;return}
+let lines=fullPdf.split('. ').filter(x=>x.toLowerCase().includes(word));
+pdfText.textContent=lines.length?lines.join('.\n\n'):'No result for: '+word;
+};
+function route(){box.hidden=location.hash!=='#quiz'}
+addEventListener('hashchange',route);route();
+})();
+</script>
+ <style>
+/* Developer Tools Theme */
+:root{--bg:#0f172a;--card:#1e293b;--line:#334155;--text:#f8fafc;--muted:#94a3b8;--amber:#f59e0b;--cyan:#22d3ee}
+body{background:var(--bg)!important;color:var(--text)!important;font-family:Arial,sans-serif}
+#app{max-width:1100px;margin:auto;padding:18px}
+#app header{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;
+background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px;margin-bottom:18px}
+#app h1{margin:0;font-size:28px}
+#hello{color:var(--muted);margin:6px 0 0}
+nav{display:flex;gap:10px;flex-wrap:wrap;margin:16px 0}
+nav a,button{background:var(--amber);color:#111827!important;border:0;border-radius:12px;
+padding:12px 16px;font-weight:bold;text-decoration:none;cursor:pointer}
+input,select,textarea{background:#020617;color:var(--text);border:1px solid var(--line);
+border-radius:12px;padding:13px}
+.card,.lesson{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;margin:14px 0}
+#spyroLogo{width:64px;height:64px;object-fit:contain;border-radius:16px}
+.snow{display:none!important}
+[hidden]{display:none!important}
+@media(max-width:640px){
+#app{padding:12px}#app h1{font-size:23px}
+nav a,button{flex:1;text-align:center}
+}
+</style>
+
+<script>
+(function(){
+// Logo: put your logo file name here if e different
+let header=document.querySelector('#app header');
+if(header&&!document.getElementById('spyroLogo')){
+let img=document.createElement('img');
+img.id='spyroLogo';img.src='spyro-logo.png';img.alt='Spyro Tech Logo';
+img.onerror=()=>{img.outerHTML='<div style="font-size:54px">🐉</div>'};
+header.prepend(img);
+}
+// Hide Builder + Questions until login
+let app=document.getElementById('app');
+function guard(){
+let locked=!app||app.hidden;
+['builderPage','quizPage','theoryBox'].forEach(id=>{
+let el=document.getElementById(id);
+if(el&&locked)el.hidden=true;
+});
+if(locked&&(location.hash==='#builder'||location.hash==='#quiz')){
+history.replaceState(null,'',location.pathname);
+}
+}
+if(app)new MutationObserver(guard).observe(app,{attributes:true,attributeFilter:['hidden']});
+addEventListener('hashchange',guard);guard();
+})();
+</script>
+ <style>
+#app header,header,nav{position:static!important;top:auto!important}
+#loginBot{position:fixed;inset:0;background:radial-gradient(circle at 50% 35%,#1e293b,#0f172a 70%);
+z-index:9999;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;transition:opacity .5s}
+#randomBot{font-size:96px;animation:botBounce 1s ease-in-out infinite}
+#botTitle{color:#fff;font-size:30px;margin:16px 0 6px}
+#botMsg{color:#94a3b8;margin:0}
+#loginBot .bar{width:210px;height:8px;background:#1e293b;border-radius:99px;margin-top:24px;overflow:hidden}
+#loginBot .bar i{display:block;height:100%;width:0;background:#f59e0b;animation:botLoad 2.2s ease forwards}
+@keyframes botBounce{50%{transform:translateY(-14px) rotate(-3deg)}}
+@keyframes botLoad{to{width:100%}}
+#spyroTools{margin:20px 0;padding:20px;background:#1e293b;border:1px solid #334155;border-radius:20px}
+.toolBtns{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.toolBtns button{min-height:56px}
+.toolPanel{margin-top:16px;background:#0f172a;border:1px solid #334155;border-radius:16px;padding:16px}
+.toolPanel textarea,.toolPanel input{width:100%;box-sizing:border-box}
+#pyOut,#gameOut,#chatLog{background:#020617;color:#a6f4c5;border-radius:12px;padding:14px;white-space:pre-wrap;min-height:70px}
+#announce{position:fixed;inset:0;background:rgba(2,6,23,.82);z-index:10000;display:flex;align-items:center;justify-content:center;padding:20px}
+#announce div{background:#1e293b;border:1px solid #f59e0b;border-radius:22px;padding:26px;max-width:420px;text-align:center}
+</style>
+
+<div id="loginBot" hidden>
+<div id="randomBot">🤖</div><h2 id="botTitle">Welcome</h2>
+<p id="botMsg">Preparing your lessons...</p>
+<div class="bar"><i></i></div>
+</div>
+
+<script>
+(function(){
+let app=document.getElementById('app'),bot=document.getElementById('loginBot'),shown=false;
+const bots=['🤖','🐉','🦉','🚀','👾','🦾','🎓','💻'];
+const msgs=['Preparing your lessons...','Loading your coding world...','Your lessons are almost ready...','Let us build something great today...'];
+function showBot(){
+if(shown||app.hidden)return;shown=true;
+let name=(document.getElementById('hello')?.textContent||'').replace('Welcome,','').trim();
+randomBot.textContent=bots[Math.floor(Math.random()*bots.length)];
+botTitle.textContent='Welcome'+(name?', '+name:'')+' 👋';
+botMsg.textContent=msgs[Math.floor(Math.random()*msgs.length)];
+bot.hidden=false;bot.style.opacity='1';
+let bar=bot.querySelector('.bar i');bar.style.animation='none';void bar.offsetWidth;bar.style.animation='';
+setTimeout(()=>{bot.style.opacity='0';setTimeout(()=>bot.hidden=true,500)},2400);
+}
+new MutationObserver(()=>{app.hidden?shown=false:showBot()}).observe(app,{attributes:true,attributeFilter:['hidden']});
+})();
+</script>
+
+<script>
+(function(){
+let home=document.getElementById('home');if(!home)return;
+let box=document.createElement('section');box.id='spyroTools';
+box.innerHTML=`
+<h2>🚀 Spyro Tech Tools</h2>
+<div class="toolBtns">
+<button onclick="toolShow('board')">🏆 Leaderboard</button>
+<button onclick="toolShow('cert')">📜 Certificate</button>
+<button onclick="toolShow('python')">🐍 Python Builder</button>
+<button onclick="toolShow('game')">🎮 Coding Game</button>
+<button onclick="toolShow('time')">📅 Timetable</button>
+<button onclick="toolShow('chat')">💬 Student Chat</button>
+</div>
+<div id="tool-board" class="toolPanel" hidden><h3>🏆 Leaderboard</h3><div id="boardList"></div>
+<button onclick="saveScore()">Save My Quiz Score</button></div>
+<div id="tool-cert" class="toolPanel" hidden><h3>📜 Certificate</h3>
+<input id="certName" placeholder="Student full name">
+<button onclick="makeCert()" style="margin-top:10px">⬇ Download Certificate</button>
+<canvas id="certCanvas" width="1200" height="800" style="width:100%;margin-top:14px;border-radius:14px;background:#fff"></canvas></div>
+<div id="tool-python" class="toolPanel" hidden><h3>🐍 Python Builder</h3>
+<textarea id="pyCode" rows="7">name = "Spyro Tech"
+for i in range(1, 6):
+    print(name, i)</textarea>
+<button onclick="runPython()" style="margin:10px 0">▶ Run Python</button>
+<div id="pyOut">Output go show here...</div></div>
+<div id="tool-game" class="toolPanel" hidden><h3>🎮 Coding Game</h3>
+<p id="gameQ"></p><input id="gameAns" placeholder="Your answer">
+<button onclick="gameCheck()" style="margin:10px 0">Check Answer</button>
+<div id="gameOut"></div></div>
+<div id="tool-time" class="toolPanel" hidden><h3>📅 Next Class</h3>
+<p><b>Python Class</b><br>Wednesday, 7:00 PM</p><h3 id="countdown"></h3></div>
+<div id="tool-chat" class="toolPanel" hidden><h3>💬 Student Chat</h3>
+<div id="chatLog"></div><input id="chatText" placeholder="Type message..." style="margin:10px 0">
+<button onclick="sendChat()">Send</button></div>`;
+home.prepend(box);
+
+window.toolShow=id=>{
+document.querySelectorAll('.toolPanel').forEach(p=>p.hidden=true);
+document.getElementById('tool-'+id).hidden=false;
+if(id==='board')showBoard();if(id==='game')gameNext();
+};
+function userName(){return (document.getElementById('hello')?.textContent||'Student').replace('Welcome,','').trim()||'Student'}
+window.saveScore=()=>{
+let score=localStorage.getItem('spyro_last_score')||document.getElementById('quizScore')?.textContent||'No quiz score yet';
+let data=JSON.parse(localStorage.getItem('spyro_board')||'[]');
+data.push({name:userName(),score,date:new Date().toLocaleDateString()});
+localStorage.setItem('spyro_board',JSON.stringify(data));showBoard();
+};
+function showBoard(){
+let data=JSON.parse(localStorage.getItem('spyro_board')||'[]');
+boardList.innerHTML=data.length?data.slice(-10).reverse().map((x,i)=>`<p>${i+1}. <b>${x.name}</b> — ${x.score} <small>${x.date}</small></p>`).join(''):'<p>No score yet. Do quiz first.</p>';
+}
+window.makeCert=()=>{
+let c=certCanvas,x=c.getContext('2d'),name=certName.value||userName();
+x.fillStyle='#fff';x.fillRect(0,0,1200,800);
+x.strokeStyle='#f59e0b';x.lineWidth=18;x.strokeRect(35,35,1130,730);
+x.fillStyle='#0f172a';x.textAlign='center';
+x.font='bold 54px Georgia';x.fillText('SPYRO TECH',600,150);
+x.font='36px Georgia';x.fillText('Certificate of Completion',600,230);
+x.font='28px Arial';x.fillText('This is to certify that',600,330);
+x.font='bold 58px Georgia';x.fillStyle='#0891b2';x.fillText(name,600,430);
+x.fillStyle='#0f172a';x.font='28px Arial';
+x.fillText('has successfully completed coding lessons at Spyro Tech',600,520);
+x.fillText(new Date().toLocaleDateString(),600,640);
+let a=document.createElement('a');a.download=name+'-Spyro-Tech-Certificate.png';
+a.href=c.toDataURL('image/png');a.click();
+};
+let pyodide=null;
+window.runPython=async()=>{
+pyOut.textContent='⏳ Loading Python...';
+try{
+if(!window.loadPyodide)await new Promise((res,rej)=>{
+let s=document.createElement('script');
+s.src='https://cdn.jsdelivr.net/pyodide/v0.26.4/full/pyodide.js';
+s.onload=res;s.onerror=rej;document.head.appendChild(s);
+});
+if(!pyodide)pyodide=await loadPyodide();
+let logs=[];pyodide.setStdout({batched:t=>logs.push(t)});
+await pyodide.runPythonAsync(pyCode.value);
+pyOut.textContent=logs.join('\n')||'✅ Done, no output';
+}catch(e){pyOut.textContent='❌ '+e.message}
+};
+const gameQs=[['What does print("Hi") show?','hi'],['7 * 2 = ?','14'],['HTML tag for heading 1?','h1'],['2 ** 3 = ?','8']];
+let gi=0,points=+localStorage.getItem('spyro_points')||0;
+function gameNext(){
+gameQ.textContent=gameQs[gi%gameQs.length][0];
+gameOut.textContent='⭐ Points: '+points+' | Badge: '+(points>=50?'🏆 Coding Star':points>=30?'🥈 Code Builder':points>=10?'🥉 Beginner':'🌱 Starter');
+}
+window.gameCheck=()=>{
+if(gameAns.value.trim().toLowerCase()===gameQs[gi%gameQs.length][1]){points+=10;gi++;alert('✅ Correct! +10 points')}
+else alert('❌ Try again');
+localStorage.setItem('spyro_points',points);gameNext();
+};
+let nextClass=new Date();
+nextClass.setDate(nextClass.getDate()+((3-nextClass.getDay()+7)%7||7));
+nextClass.setHours(19,0,0,0);
+setInterval(()=>{
+let d=nextClass-new Date(),el=document.getElementById('countdown');if(!el)return;
+el.textContent=`⏳ ${Math.floor(d/86400000)}d ${Math.floor(d/3600000)%24}h ${Math.floor(d/60000)%60}m ${Math.floor(d/1000)%60}s remaining`;
+},1000);
+function showChat(){
+let data=JSON.parse(localStorage.getItem('spyro_chat')||'[]');
+chatLog.textContent=data.map(x=>x.name+': '+x.text).join('\n')||'No message yet.';
+}
+window.sendChat=()=>{
+let text=chatText.value.trim();if(!text)return;
+let data=JSON.parse(localStorage.getItem('spyro_chat')||'[]');
+data.push({name:userName(),text});
+localStorage.setItem('spyro_chat',JSON.stringify(data.slice(-50)));
+chatText.value='';showChat();
+};showChat();
+if(!sessionStorage.getItem('spyro_announce')){
+let a=document.createElement('div');a.id='announce';
+a.innerHTML=`<div><div style="font-size:54px">📢</div><h2>Spyro Tech Announcement</h2>
+<p>Welcome! New questions, builder and Python tools don land.</p>
+<button onclick="document.getElementById('announce').remove()">Okay, Let Us Go 🚀</button></div>`;
+document.body.appendChild(a);sessionStorage.setItem('spyro_announce','1');
+}
+})();
+</script>
 </body></html>
 
