@@ -2288,5 +2288,124 @@ if(hello)new MutationObserver(applyName).observe(hello,{childList:true,character
 applyName();
 })();
 </script>
+ <style>
+#settingsBtn{display:none!important}
+#dotBtn{position:absolute;top:14px;right:14px;z-index:60;width:46px;height:46px;
+border-radius:14px;background:#f59e0b;color:#111827;font-size:28px;line-height:1;padding:0}
+#dotMenu{position:absolute;top:68px;right:14px;z-index:61;width:250px;background:#111827;
+border:1px solid #334155;border-radius:18px;padding:10px;box-shadow:0 24px 50px rgba(0,0,0,.45)}
+#dotMenu button{width:100%;text-align:left;background:transparent;color:#f8fafc!important;
+padding:13px;border-radius:12px;font-size:16px}
+#dotMenu button:hover{background:#1e293b}
+#dotMenu .menuTitle{color:#94a3b8;font-size:13px;font-weight:bold;padding:8px 13px 4px}
+#dotMenu hr{border:0;border-top:1px solid #334155;margin:8px 4px}
+</style>
+
+<script>
+(function(){
+let app=document.getElementById('app');if(!app)return;
+
+let btn=document.createElement('button');
+btn.id='dotBtn';btn.textContent='⋮';
+let menu=document.createElement('div');
+menu.id='dotMenu';menu.hidden=true;
+menu.innerHTML=`
+<div class="menuTitle">🚀 TOOLS</div>
+<button data-tool="board">🏆 Leaderboard</button>
+<button data-tool="cert">📜 Certificate</button>
+<button data-tool="python">🐍 Python Builder</button>
+<button data-tool="game">🎮 Coding Game</button>
+<button data-tool="time">📅 Timetable</button>
+<button data-tool="chat">💬 Student Chat</button>
+<hr>
+<button id="menuSettings">⚙️ Settings</button>`;
+app.append(btn,menu);
+
+btn.onclick=e=>{e.stopPropagation();menu.hidden=!menu.hidden};
+document.addEventListener('click',e=>{
+if(!menu.contains(e.target))menu.hidden=true;
+});
+
+menu.querySelectorAll('[data-tool]').forEach(b=>{
+b.onclick=()=>{
+menu.hidden=true;
+let tools=document.getElementById('spyroTools');
+if(tools){
+tools.hidden=false;
+tools.scrollIntoView({behavior:'smooth',block:'start'});
+}
+if(window.toolShow)toolShow(b.dataset.tool);
+};
+});
+document.getElementById('menuSettings').onclick=()=>{
+menu.hidden=true;
+if(window.openSettings)openSettings();
+};
+
+// Show ⋮ only for main page after login
+function placeMenu(){
+let mainPage=!location.hash||location.hash==='#home';
+btn.hidden=app.hidden||!mainPage;
+if(btn.hidden)menu.hidden=true;
+}
+new MutationObserver(placeMenu).observe(app,{attributes:true,attributeFilter:['hidden']});
+addEventListener('hashchange',placeMenu);placeMenu();
+})();
+</script>
+ <style>
+#toolPage{margin:20px 0;padding:22px;background:#1e293b;border:1px solid #334155;border-radius:22px;min-height:70vh}
+#toolPage .toolPanel{display:block!important;margin-top:18px}
+#toolBack{margin-bottom:8px}
+</style>
+
+<script>
+(function(){
+let app=document.getElementById('app'),home=document.getElementById('home');
+if(!app||!home)return;
+
+let page=document.createElement('section');
+page.id='toolPage';page.hidden=true;
+page.innerHTML='<button id="toolBack">← Back to Main Page</button><div id="toolPageBody"></div>';
+app.appendChild(page);
+document.getElementById('toolBack').onclick=()=>location.hash='home';
+
+// Menu tool click = open im own page
+document.querySelectorAll('#dotMenu [data-tool]').forEach(b=>{
+b.onclick=()=>{
+document.getElementById('dotMenu').hidden=true;
+location.hash='tool-'+b.dataset.tool;
+};
+});
+// Tools buttons too
+document.querySelectorAll('#spyroTools .toolBtns button').forEach(b=>{
+let match=b.getAttribute('onclick')?.match(/toolShow\('(.+?)'\)/);
+if(match)b.onclick=()=>location.hash='tool-'+match[1];
+});
+
+function routeTool(){
+let id=location.hash.replace('#tool-','');
+let panel=document.getElementById('tool-'+id);
+let isTool=location.hash.startsWith('#tool-')&&panel;
+
+page.hidden=!isTool;
+home.hidden=isTool;
+
+if(isTool){
+panel.hidden=false;
+document.getElementById('toolPageBody').appendChild(panel);
+if(window.toolShow)toolShow(id);
+panel.hidden=false;
+scrollTo({top:0,behavior:'smooth'});
+}else{
+let tools=document.getElementById('spyroTools');
+document.querySelectorAll('.toolPanel').forEach(p=>{
+p.hidden=true;
+if(tools)tools.appendChild(p);
+});
+}
+}
+addEventListener('hashchange',routeTool);routeTool();
+})();
+</script>
 </body></html>
 
