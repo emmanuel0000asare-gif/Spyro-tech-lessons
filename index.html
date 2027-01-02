@@ -2237,5 +2237,56 @@ location.reload();
 apply();
 })();
 </script>
+ <style>
+#app{position:relative}
+#settingsBtn{position:absolute!important;top:14px;right:14px;left:auto!important;
+border-radius:14px!important;padding:11px 13px!important;font-size:21px!important;z-index:50}
+</style>
+
+<script>
+(function(){
+let app=document.getElementById('app'),btn=document.getElementById('settingsBtn');
+let panel=document.getElementById('settingsPanel');
+if(app&&btn)app.appendChild(btn);
+
+// Show settings only for main page after login
+function placeBtn(){
+let mainPage=!location.hash||location.hash==='#home';
+btn.hidden=!app||app.hidden||!mainPage;
+}
+if(app)new MutationObserver(placeBtn).observe(app,{attributes:true,attributeFilter:['hidden']});
+addEventListener('hashchange',placeBtn);placeBtn();
+
+// Change name inside Settings
+let group=document.createElement('div');
+group.className='setGroup';
+group.innerHTML=`
+<h3>👤 Profile</h3>
+<p style="color:#94a3b8;margin-top:0">Change your display name</p>
+<input id="setName" placeholder="Enter your name" style="width:100%;box-sizing:border-box;margin-bottom:10px">
+<button id="saveName" style="width:100%">💾 Save Name</button>`;
+panel.insertBefore(group,panel.children[2]);
+
+let nameInput=document.getElementById('setName');
+function applyName(){
+let name=localStorage.getItem('spyro_name');
+let hello=document.getElementById('hello');
+if(name&&hello&&hello.textContent!=='Welcome, '+name){
+hello.textContent='Welcome, '+name;
+}
+if(name)nameInput.value=name;
+}
+document.getElementById('saveName').onclick=()=>{
+let name=nameInput.value.trim();
+if(!name)return alert('Enter your name first');
+localStorage.setItem('spyro_name',name);
+applyName();
+alert('✅ Name changed to '+name);
+};
+let hello=document.getElementById('hello');
+if(hello)new MutationObserver(applyName).observe(hello,{childList:true,characterData:true,subtree:true});
+applyName();
+})();
+</script>
 </body></html>
 
