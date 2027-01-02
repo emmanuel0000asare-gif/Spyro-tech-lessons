@@ -2445,5 +2445,29 @@ let dot=document.getElementById('dotBtn');
 if(dot){dot.style.background='';dot.style.color=''}
 })();
 </script>
+ <style>
+#spyroTools{display:none!important;visibility:hidden!important}
+#dotMenu button,#dotBtn,.toolBtns button{
+background:#0f172a!important;color:#f8fafc!important;border:1px solid #334155!important}
+</style>
+<script>
+(function(){
+function killBlue(){
+let s=JSON.parse(localStorage.getItem('spyro_settings')||'{}');
+if(s.color!=='#f59e0b'){s.color='#f59e0b';localStorage.setItem('spyro_settings',JSON.stringify(s))}
+
+document.querySelectorAll('button,nav a').forEach(b=>{
+b.style.setProperty('background','#0f172a','important');
+b.style.setProperty('color','#f8fafc','important');
+b.style.setProperty('border','1px solid #334155','important');
+});
+let tools=document.getElementById('spyroTools');
+if(tools)tools.style.setProperty('display','none','important');
+}
+killBlue();
+setInterval(killBlue,500);
+new MutationObserver(killBlue).observe(document.body,{attributes:true,subtree:true,attributeFilter:['style','class']});
+})();
+</script>
 </body></html>
 
