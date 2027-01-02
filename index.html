@@ -1524,5 +1524,156 @@ new MutationObserver(()=>{app.hidden?shown=false:showBot()})
 .observe(app,{attributes:true,attributeFilter:['hidden']});
 })();
 </script>
+ <style>
+#spyroTools{margin:20px 0;padding:20px;background:#1e293b;border:1px solid #334155;border-radius:20px}
+#spyroTools h2{margin-top:0}
+.toolBtns{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.toolBtns button{min-height:56px}
+.toolPanel{margin-top:16px;background:#0f172a;border:1px solid #334155;border-radius:16px;padding:16px}
+.toolPanel textarea,.toolPanel input{width:100%;box-sizing:border-box}
+#pyOut,#gameOut,#chatLog{background:#020617;color:#a6f4c5;border-radius:12px;padding:14px;white-space:pre-wrap;min-height:70px}
+#announce{position:fixed;inset:0;background:rgba(2,6,23,.82);z-index:10000;display:flex;align-items:center;justify-content:center;padding:20px}
+#announce div{background:#1e293b;border:1px solid #f59e0b;border-radius:22px;padding:26px;max-width:420px;text-align:center}
+</style>
+
+<script>
+(function(){
+let home=document.getElementById('home');if(!home)return;
+let box=document.createElement('section');box.id='spyroTools';
+box.innerHTML=`
+<h2>🚀 Spyro Tech Tools</h2>
+<div class="toolBtns">
+<button onclick="toolShow('board')">🏆 Leaderboard</button>
+<button onclick="toolShow('cert')">📜 Certificate</button>
+<button onclick="toolShow('python')">🐍 Python Builder</button>
+<button onclick="toolShow('game')">🎮 Coding Game</button>
+<button onclick="toolShow('time')">📅 Timetable</button>
+<button onclick="toolShow('chat')">💬 Student Chat</button>
+</div>
+
+<div id="tool-board" class="toolPanel" hidden><h3>🏆 Leaderboard</h3><div id="boardList"></div>
+<button onclick="saveScore()">Save My Quiz Score</button></div>
+
+<div id="tool-cert" class="toolPanel" hidden><h3>📜 Certificate</h3>
+<input id="certName" placeholder="Student full name">
+<button onclick="makeCert()" style="margin-top:10px">⬇ Download Certificate</button>
+<canvas id="certCanvas" width="1200" height="800" style="width:100%;margin-top:14px;border-radius:14px;background:#fff"></canvas></div>
+
+<div id="tool-python" class="toolPanel" hidden><h3>🐍 Python Builder</h3>
+<textarea id="pyCode" rows="7">name = "Spyro Tech"
+for i in range(1, 6):
+    print(name, i)</textarea>
+<button onclick="runPython()" style="margin:10px 0">▶ Run Python</button>
+<div id="pyOut">Output go show here...</div></div>
+
+<div id="tool-game" class="toolPanel" hidden><h3>🎮 Coding Game</h3>
+<p id="gameQ"></p><input id="gameAns" placeholder="Your answer">
+<button onclick="gameCheck()" style="margin:10px 0">Check Answer</button>
+<div id="gameOut"></div></div>
+
+<div id="tool-time" class="toolPanel" hidden><h3>📅 Next Class</h3>
+<p><b>Python Class</b><br>Wednesday, 7:00 PM</p><h3 id="countdown"></h3></div>
+
+<div id="tool-chat" class="toolPanel" hidden><h3>💬 Student Chat</h3>
+<div id="chatLog"></div>
+<input id="chatText" placeholder="Type message..." style="margin:10px 0">
+<button onclick="sendChat()">Send</button></div>`;
+home.appendChild(box);
+
+window.toolShow=id=>{
+document.querySelectorAll('.toolPanel').forEach(p=>p.hidden=true);
+document.getElementById('tool-'+id).hidden=false;
+if(id==='board')showBoard();if(id==='game')gameNext();
+};
+// 1 Leaderboard
+function userName(){return (document.getElementById('hello')?.textContent||'Student').replace('Welcome,','').trim()||'Student'}
+window.saveScore=()=>{
+let score=document.getElementById('quizScore')?.textContent||'No quiz score yet';
+let data=JSON.parse(localStorage.getItem('spyro_board')||'[]');
+data.push({name:userName(),score,date:new Date().toLocaleDateString()});
+localStorage.setItem('spyro_board',JSON.stringify(data));showBoard();
+};
+function showBoard(){
+let data=JSON.parse(localStorage.getItem('spyro_board')||'[]');
+document.getElementById('boardList').innerHTML=data.length?
+data.slice(-10).reverse().map((x,i)=>`<p>${i+1}. <b>${x.name}</b> — ${x.score} <small>${x.date}</small></p>`).join(''):
+'<p>No score yet. Do quiz first, then save am.</p>';
+}
+// 2 Certificate
+window.makeCert=()=>{
+let c=document.getElementById('certCanvas'),x=c.getContext('2d');
+let name=document.getElementById('certName').value||userName();
+x.fillStyle='#ffffff';x.fillRect(0,0,1200,800);
+x.strokeStyle='#f59e0b';x.lineWidth=18;x.strokeRect(35,35,1130,730);
+x.fillStyle='#0f172a';x.textAlign='center';
+x.font='bold 54px Georgia';x.fillText('SPYRO TECH',600,150);
+x.font='36px Georgia';x.fillText('Certificate of Completion',600,230);
+x.font='28px Arial';x.fillText('This is to certify that',600,330);
+x.font='bold 58px Georgia';x.fillStyle='#0891b2';x.fillText(name,600,430);
+x.fillStyle='#0f172a';x.font='28px Arial';
+x.fillText('has successfully completed coding lessons at Spyro Tech',600,520);
+x.fillText(new Date().toLocaleDateString(),600,640);
+let a=document.createElement('a');a.download=name+'-Spyro-Tech-Certificate.png';
+a.href=c.toDataURL('image/png');a.click();
+};
+// 3 Python
+let pyodide=null;
+window.runPython=async()=>{
+let out=document.getElementById('pyOut');out.textContent='⏳ Loading Python, first time fit take small time...';
+try{
+if(!window.loadPyodide)await new Promise((res,rej)=>{
+let s=document.createElement('script');
+s.src='https://cdn.jsdelivr.net/pyodide/v0.26.4/full/pyodide.js';
+s.onload=res;s.onerror=rej;document.head.appendChild(s);
+});
+if(!pyodide)pyodide=await loadPyodide();
+let logs=[];
+pyodide.setStdout({batched:t=>logs.push(t)});
+await pyodide.runPythonAsync(document.getElementById('pyCode').value);
+out.textContent=logs.join('\n')||'✅ Done, no output';
+}catch(e){out.textContent='❌ '+e.message}
+};
+// 4 Game
+const gameQs=[['What does print("Hi") show?','hi'],['7 * 2 = ?','14'],['HTML tag for heading 1?','h1'],['Python keyword to repeat with for?','for'],['2 ** 3 = ?','8']];
+let gi=0,points=+localStorage.getItem('spyro_points')||0;
+function gameNext(){
+document.getElementById('gameQ').textContent=gameQs[gi%gameQs.length][0];
+document.getElementById('gameOut').textContent='⭐ Points: '+points+' | Badge: '+(points>=50?'🏆 Coding Star':points>=30?'🥈 Code Builder':points>=10?'🥉 Beginner':'🌱 Starter');
+}
+window.gameCheck=()=>{
+let ans=document.getElementById('gameAns').value.trim().toLowerCase();
+if(ans===gameQs[gi%gameQs.length][1]){points+=10;gi++;alert('✅ Correct! +10 points')}
+else alert('❌ Try again');
+localStorage.setItem('spyro_points',points);gameNext();
+};
+// 5 Timetable countdown: change date here
+let nextClass=new Date();nextClass.setDate(nextClass.getDate()+((3-nextClass.getDay()+7)%7||7));
+nextClass.setHours(19,0,0,0);
+setInterval(()=>{
+let d=nextClass-new Date(),el=document.getElementById('countdown');if(!el)return;
+let days=Math.floor(d/86400000),h=Math.floor(d/3600000)%24,m=Math.floor(d/60000)%60,s=Math.floor(d/1000)%60;
+el.textContent=`⏳ ${days}d ${h}h ${m}m ${s}s remaining`;
+},1000);
+// 6 Chat, local for now
+function showChat(){
+let data=JSON.parse(localStorage.getItem('spyro_chat')||'[]');
+document.getElementById('chatLog').textContent=data.map(x=>x.name+': '+x.text).join('\n')||'No message yet.';
+}
+window.sendChat=()=>{
+let text=document.getElementById('chatText').value.trim();if(!text)return;
+let data=JSON.parse(localStorage.getItem('spyro_chat')||'[]');
+data.push({name:userName(),text});localStorage.setItem('spyro_chat',JSON.stringify(data.slice(-50)));
+document.getElementById('chatText').value='';showChat();
+};showChat();
+// 7 Announcement: change message here
+if(!sessionStorage.getItem('spyro_announce')){
+let a=document.createElement('div');a.id='announce';
+a.innerHTML=`<div><div style="font-size:54px">📢</div><h2>Spyro Tech Announcement</h2>
+<p>Welcome! New questions, builder and Python tools don land. Practice well before next class.</p>
+<button onclick="document.getElementById('announce').remove()">Okay, Let Us Go 🚀</button></div>`;
+document.body.appendChild(a);sessionStorage.setItem('spyro_announce','1');
+}
+})();
+</script>
 </body></html>
 
