@@ -4681,5 +4681,388 @@ box.style.display='none';
 },true);
 })();
 </script>
+ <script>
+(function(){
+document.addEventListener('submit',function(e){
+if(e.target.id!=='inquireBox')return;
+
+let data=Object.fromEntries(new FormData(e.target));
+localStorage.setItem('spyroInquiry',JSON.stringify(data));
+
+/* Open separate page immediately so browser does not block it */
+let win=window.open('','_blank');
+if(!win){
+alert('Please allow pop-ups, then submit the inquiry again.');
+return;
+}
+
+win.document.write(`
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Spyro Tech Application Form</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#eef2f7;font-family:Arial,sans-serif;color:#17233b}
+header{background:#0a1931;color:#fff;text-align:center;padding:28px 18px;border-bottom:6px solid #d71920}
+header h1{margin:6px 0}
+header p{color:#cbd5e1;margin:0}
+main{max-width:900px;margin:24px auto;padding:0 14px 40px}
+form{background:#fff;border-radius:16px;padding:24px;display:grid;gap:16px}
+h2{border-bottom:2px solid #e2e8f0;padding-bottom:8px;margin:16px 0 0}
+.grid{display:grid;gap:14px}
+@media(min-width:700px){.grid{grid-template-columns:1fr 1fr}}
+label{font-weight:bold;font-size:14px}
+input,select,textarea{width:100%;margin-top:7px;padding:13px;border:1px solid #cbd5e1;border-radius:10px;font-size:16px;background:#fff;color:#000}
+button{background:#d71920;color:#fff;border:0;padding:16px;border-radius:10px;font-size:16px;font-weight:bold}
+.req{color:#d71920}
+#preview{width:120px;height:140px;object-fit:cover;border:2px solid #d71920;border-radius:10px;display:none}
+</style>
+</head>
+<body>
+<header>
+<div style="font-size:44px">🐉</div>
+<h1>Spyro Tech</h1>
+<p>Online Application Form</p>
+</header>
+
+<main>
+<form id="applicationForm">
+<h2>1. Personal Details</h2>
+<div class="grid">
+<label>Surname <span class="req">*</span><input name="surname" required></label>
+<label>First Name <span class="req">*</span><input name="firstname" required></label>
+<label>Other Names<input name="othernames"></label>
+<label>Date of Birth <span class="req">*</span><input name="dob" type="date" required></label>
+<label>Gender <span class="req">*</span>
+<select name="gender" required><option value="">Select</option><option>Male</option><option>Female</option></select></label>
+<label>Nationality <span class="req">*</span><input name="nationality" value="Ghanaian" required></label>
+<label>Phone / WhatsApp <span class="req">*</span><input name="phone" required placeholder="0241234567"></label>
+<label>Email <span class="req">*</span><input name="email" type="email" required></label>
+</div>
+<label>Home Address <span class="req">*</span><textarea name="address" required></textarea></label>
+<label>Passport Picture <span class="req">* (Compulsory)</span>
+<input id="passport" type="file" accept="image/*" required></label>
+<img id="preview">
+<small>Attach this passport picture in the email before sending.</small>
+
+<h2>2. Programme Choice</h2>
+<div class="grid">
+<label>First Choice <span class="req">*</span>
+<select name="choice1" required>
+<option value="">Select programme</option>
+<option>Cybersecurity & Ethical Hacking</option>
+<option>Python Programming</option>
+<option>Web Development</option>
+<option>Digital Literacy & Exams</option>
+</select></label>
+<label>Second Choice <span class="req">*</span>
+<select name="choice2" required>
+<option value="">Select programme</option>
+<option>Cybersecurity & Ethical Hacking</option>
+<option>Python Programming</option>
+<option>Web Development</option>
+<option>Digital Literacy & Exams</option>
+</select></label>
+<label>Mode <span class="req">*</span>
+<select name="mode" required><option>Online</option><option>Private Lessons</option></select></label>
+<label>Level <span class="req">*</span>
+<select name="level" required><option>Beginner</option><option>Intermediate</option><option>Advanced</option></select></label>
+</div>
+
+<h2>3. Educational Background</h2>
+<div class="grid">
+<label>School Attended <span class="req">*</span><input name="school" required></label>
+<label>Year Completed <span class="req">*</span><input name="year" required placeholder="2026"></label>
+<label>Examination <span class="req">*</span>
+<select name="exam" required><option>WASSCE</option><option>BECE</option><option>CTVET</option><option>Other</option></select></label>
+<label>Index Number <span class="req">*</span><input name="index" required></label>
+</div>
+<label>Results / Grades <span class="req">* (Compulsory)</span>
+<textarea name="results" required placeholder="English B3, Maths C4, Science B2..."></textarea></label>
+<label>Upload Result Slip <span class="req">* (Compulsory)</span>
+<input id="resultSlip" type="file" accept="image/*,.pdf" required></label>
+<small>Attach the result slip in the email before sending.</small>
+
+<h2>4. Guardian & Tuition</h2>
+<div class="grid">
+<label>Guardian Name <span class="req">*</span><input name="guardian" required></label>
+<label>Guardian Phone <span class="req">*</span><input name="guardianPhone" required placeholder="0241234567"></label>
+<label>Relationship <span class="req">*</span>
+<select name="guardianRelationship" required>
+<option value="">Select</option><option>Father</option><option>Mother</option>
+<option>Brother</option><option>Sister</option><option>Uncle</option><option>Aunt</option><option>Other</option>
+</select></label>
+<label>Guardian Address <span class="req">*</span><input name="guardianAddress" required></label>
+<label>Who Will Pay the Tuition? <span class="req">*</span>
+<select name="tuitionPayer" required>
+<option value="">Select</option><option>Myself</option><option>Parent</option>
+<option>Guardian</option><option>Sponsor</option><option>Employer</option><option>Other</option>
+</select></label>
+<label>Name of Person Paying<input name="sponsorName"></label>
+<label>Phone of Person Paying<input name="sponsorPhone" placeholder="0241234567"></label>
+</div>
+
+<label><input type="checkbox" required style="width:auto">
+I confirm that all my credentials are correct and complete.</label>
+
+<button type="submit">Submit Application</button>
+<p id="msg"></p>
+</form>
+</main>
+
+<script>
+let inquiry=JSON.parse(localStorage.getItem('spyroInquiry')||'{}');
+let form=document.getElementById('applicationForm');
+let names=(inquiry.name||'').trim().split(/\\s+/);
+if(names.length){
+form.surname.value=names[names.length-1];
+form.firstname.value=names[0];
+if(names.length>2)form.othernames.value=names.slice(1,-1).join(' ');
+}
+form.email.value=inquiry.email||'';
+form.phone.value=inquiry.phone||'';
+if(inquiry.program)form.choice1.value=inquiry.program;
+
+document.getElementById('passport').onchange=function(e){
+let file=e.target.files[0],img=document.getElementById('preview');
+if(file){img.src=URL.createObjectURL(file);img.style.display='block';}
+};
+
+form.addEventListener('submit',function(e){
+e.preventDefault();
+let d=Object.fromEntries(new FormData(form));
+let phone=/^(0[235]\\d{8}|\\+233[235]\\d{8})$/;
+let email=/^[^\\s@]+@[^\\s@]+\\.[^\\s@]{2,}$/;
+
+if(!phone.test(d.phone.replace(/\\s/g,'')))return alert('Enter a correct Ghana phone number.');
+if(!email.test(d.email))return alert('Enter a correct email address.');
+if(d.choice1===d.choice2)return alert('First and second choice cannot be the same.');
+if(!phone.test(d.guardianPhone.replace(/\\s/g,'')))return alert('Enter a correct guardian phone number.');
+if(d.tuitionPayer!=='Myself'&&(!d.sponsorName||!phone.test(d.sponsorPhone.replace(/\\s/g,''))))
+return alert('Enter the correct name and phone number of the person paying the tuition.');
+
+let subject=encodeURIComponent('Spyro Tech Application - '+d.surname+' '+d.firstname);
+let body=encodeURIComponent(
+'SPYRO TECH APPLICATION\\n\\n'+
+'Name: '+d.surname+' '+d.firstname+' '+(d.othernames||'')+'\\n'+
+'Date of Birth: '+d.dob+'\\nGender: '+d.gender+'\\nNationality: '+d.nationality+'\\n'+
+'Phone: '+d.phone+'\\nEmail: '+d.email+'\\nAddress: '+d.address+'\\n\\n'+
+'First Choice: '+d.choice1+'\\nSecond Choice: '+d.choice2+'\\n'+
+'Mode: '+d.mode+'\\nLevel: '+d.level+'\\n\\n'+
+'School: '+d.school+'\\nYear Completed: '+d.year+'\\nExamination: '+d.exam+'\\n'+
+'Index Number: '+d.index+'\\nResults: '+d.results+'\\n\\n'+
+'Guardian: '+d.guardian+'\\nGuardian Phone: '+d.guardianPhone+'\\n'+
+'Relationship: '+d.guardianRelationship+'\\nGuardian Address: '+d.guardianAddress+'\\n\\n'+
+'Who Will Pay Tuition: '+d.tuitionPayer+'\\n'+
+'Payer Name: '+(d.sponsorName||'')+'\\nPayer Phone: '+(d.sponsorPhone||'')
+);
+document.getElementById('msg').textContent='Opening your email app. Attach your passport and result slip before sending.';
+location.href='mailto:spyrotechlessons@gmail.com?subject='+subject+'&body='+body;
+});
+<\/script>
+</body>
+</html>`);
+win.document.close();
+},true);
+})();
+</script>
+ <style>
+script,style{display:none!important}
+#howToApply{
+margin:24px 0;background:#fff;border:1px solid #e2e8f0;
+border-radius:16px;padding:24px}
+#howToApply h2{color:#0a1931!important;text-align:center;margin:0 0 6px}
+#howToApply>p{text-align:center;color:#64748b;margin:0 0 20px}
+.applySteps{display:grid;gap:14px}
+@media(min-width:700px){.applySteps{grid-template-columns:1fr 1fr}}
+.applyStep{
+display:flex;gap:14px;background:#f8fafc;border:1px solid #e2e8f0;
+border-radius:12px;padding:16px}
+.stepNumber{
+flex:0 0 42px;width:42px;height:42px;border-radius:50%;
+background:#d71920;color:#fff;display:flex;align-items:center;
+justify-content:center;font-weight:bold;font-size:18px}
+.applyStep h3{margin:0 0 5px;color:#000!important;font-size:16px}
+.applyStep p{margin:0;color:#475569;line-height:1.55;font-size:14px}
+.applyNote{
+margin-top:18px;background:#fff1f2;border:1px solid #fecdd3;
+color:#7f1d1d;padding:14px;border-radius:10px;line-height:1.6}
+</style>
+
+<script>
+(function(){
+let stepsHTML=`
+<h2>📝 How to Apply</h2>
+<p>Follow these steps carefully to complete your Spyro Tech application.</p>
+<div class="applySteps">
+<div class="applyStep"><div class="stepNumber">1</div><div>
+<h3>Choose a Programme</h3>
+<p>Select the programme you want to study and click <b>Inquire Now</b>.</p></div></div>
+
+<div class="applyStep"><div class="stepNumber">2</div><div>
+<h3>Submit the Inquiry Form</h3>
+<p>Enter your correct name, email, phone number and programme, then submit.</p></div></div>
+
+<div class="applyStep"><div class="stepNumber">3</div><div>
+<h3>Application Form Opens</h3>
+<p>A completely different Application Form page will open automatically. Do not close it.</p></div></div>
+
+<div class="applyStep"><div class="stepNumber">4</div><div>
+<h3>Complete All Credentials</h3>
+<p>Fill in your personal details, programme choices, education, results, guardian details and who will pay the tuition.</p></div></div>
+
+<div class="applyStep"><div class="stepNumber">5</div><div>
+<h3>Upload Passport & Results</h3>
+<p>Your passport picture and result slip are compulsory. Make sure they are clear.</p></div></div>
+
+<div class="applyStep"><div class="stepNumber">6</div><div>
+<h3>Submit & Send Email</h3>
+<p>Tick the declaration and submit. Attach your passport picture and result slip in the email before sending.</p></div></div>
+
+<div class="applyStep"><div class="stepNumber">7</div><div>
+<h3>Download Admission Letter</h3>
+<p>After submission, your Offer of Admission letter will open for you to download and sign.</p></div></div>
+
+<div class="applyStep"><div class="stepNumber">8</div><div>
+<h3>Pay Tuition & Start</h3>
+<p>Follow the payment instructions from Spyro Tech to secure your admission and begin your programme.</p></div></div>
+</div>
+<div class="applyNote">
+<b>Important:</b> All credentials must be correct and complete.
+Applications with wrong phone numbers, wrong email addresses, missing passport pictures or missing results will not be processed.
+</div>`;
+
+/* Add steps to main page */
+function addToMain(){
+let app=document.getElementById('app');
+if(!app||document.getElementById('howToApply'))return;
+
+let section=document.createElement('section');
+section.id='howToApply';
+section.innerHTML=stepsHTML;
+
+let admission=document.getElementById('admissionPage');
+if(admission)app.insertBefore(section,admission);
+else app.appendChild(section);
+}
+addToMain();
+setInterval(addToMain,600);
+
+/* Also add steps to the separate Application Form page */
+let originalOpen=window.open;
+window.open=function(){
+let win=originalOpen.apply(window,arguments);
+if(win){
+let tries=0;
+let timer=setInterval(function(){
+tries++;
+try{
+let form=win.document.getElementById('applicationForm');
+if(form&&!win.document.getElementById('howToApply')){
+let style=win.document.createElement('style');
+style.textContent=document.querySelector('style:last-of-type')?.textContent||'';
+win.document.head.appendChild(style);
+
+let section=win.document.createElement('section');
+section.id='howToApply';
+section.innerHTML=stepsHTML;
+form.parentNode.insertBefore(section,form);
+clearInterval(timer);
+}
+}catch(e){}
+if(tries>30)clearInterval(timer);
+},300);
+}
+return win;
+};
+})();
+</script>
+ <style>
+script,style{display:none!important}
+#aboutUs{
+margin:24px 0;background:#0a1931;color:#fff;border-radius:16px;
+padding:30px 24px;border-bottom:6px solid #d71920;text-align:center}
+#aboutUs h2{color:#fff!important;margin:8px 0}
+#aboutUs>p{color:#cbd5e1;line-height:1.75;max-width:760px;margin:12px auto}
+.aboutStats{display:grid;gap:14px;margin-top:24px}
+@media(min-width:700px){.aboutStats{grid-template-columns:repeat(3,1fr)}}
+.aboutStat{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);
+border-radius:14px;padding:20px}
+.aboutStat b{display:block;font-size:34px;color:#fff}
+.aboutStat span{color:#fda4af;font-weight:bold}
+.aboutPrograms{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:22px}
+.aboutPrograms span{background:#fff;color:#0a1931;padding:9px 13px;border-radius:999px;
+font-weight:bold;font-size:14px}
+</style>
+
+<script>
+(function(){
+function addAboutUs(){
+let app=document.getElementById('app');
+if(!app||document.getElementById('aboutUs'))return;
+
+let section=document.createElement('section');
+section.id='aboutUs';
+section.innerHTML=`
+<div style="font-size:46px">🐉</div>
+<h2>About Spyro Tech</h2>
+<p>
+Spyro Tech is an online technology school helping students build practical digital skills
+for school, work and business. We teach through live online lessons, practical projects,
+assignments and assessments, so students do not only learn theory, they learn how to
+actually use the skills.
+</p>
+<p>
+Whether you are a beginner or you want to advance your knowledge, Spyro Tech gives you
+guidance, structure and support to grow in technology with confidence.
+</p>
+
+<div class="aboutStats">
+<div class="aboutStat">
+<b id="studentCount">0+</b>
+<span>Students Enrolled This Year</span>
+</div>
+<div class="aboutStat">
+<b>4</b>
+<span>Technology Programmes</span>
+</div>
+<div class="aboutStat">
+<b>100%</b>
+<span>Online & Practical</span>
+</div>
+</div>
+
+<div class="aboutPrograms">
+<span>🛡️ Cybersecurity</span>
+<span>🐍 Python Programming</span>
+<span>🌐 Web Development</span>
+<span>💻 Digital Literacy</span>
+</div>`;
+
+let how=document.getElementById('howToApply');
+if(how)app.insertBefore(section,how);
+else app.appendChild(section);
+
+/* Count up to 2,670+ */
+let count=0;
+let target=2670;
+let counter=setInterval(function(){
+count+=45;
+if(count>=target){
+count=target;
+clearInterval(counter);
+}
+let el=document.getElementById('studentCount');
+if(el)el.textContent=count.toLocaleString()+'+';
+},30);
+}
+
+addAboutUs();
+setInterval(addAboutUs,600);
+})();
+</script>
 </body></html>
 
