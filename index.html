@@ -2596,5 +2596,62 @@ if(home&&!isAI&&!location.hash.startsWith('#tool-'))home.hidden=false;
 addEventListener('hashchange',routeAI);routeAI();
 })();
 </script>
+ <style>
+/* 1. CHAT button small, no cover content */
+#chatBtn,.chat-btn,a[href*="wa.me"],a[href*="whatsapp"]{
+width:auto!important;height:auto!important;min-width:0!important;
+padding:10px 14px!important;font-size:14px!important;border-radius:99px!important;
+right:14px!important;bottom:86px!important;z-index:90!important;
+}
+/* 2. Promo price no cut */
+.card,.lesson{overflow:visible!important;word-wrap:break-word}
+.card *, .lesson *{max-width:100%;box-sizing:border-box}
+/* 4. Discover button normal size */
+#discoverBtn,.discover-btn{min-height:0!important;height:auto!important;padding:16px 20px!important}
+/* 5. Bottom nav fit screen, scroll sideways if plenty */
+nav,#bottomNav,.bottom-nav{
+display:flex!important;flex-wrap:nowrap!important;overflow-x:auto!important;
+scrollbar-width:none;gap:8px!important;padding:10px!important;box-sizing:border-box;
+}
+nav::-webkit-scrollbar,#bottomNav::-webkit-scrollbar{display:none}
+nav a,#bottomNav a,.bottom-nav a{
+flex:0 0 auto!important;white-space:nowrap!important;padding:11px 14px!important;font-size:14px!important;
+}
+body{padding-bottom:84px!important}
+</style>
+
+<script>
+(function(){
+// 1. Find CHAT button by text, shrink + move am up
+document.querySelectorAll('a,button,div').forEach(el=>{
+if(el.children.length===0&&el.textContent.trim().toUpperCase().includes('CHAT')){
+let btn=el.closest('a,button')||el;
+btn.style.cssText+=';position:fixed!important;right:14px!important;bottom:86px!important;width:auto!important;height:auto!important;padding:10px 14px!important;font-size:14px!important;border-radius:99px!important;z-index:90!important';
+}
+});
+// 2. Promo price: make GHS text wrap clear
+document.querySelectorAll('*').forEach(el=>{
+if(el.children.length===0&&/GHS\s*\d+/.test(el.textContent)){
+el.style.cssText+=';display:block!important;white-space:normal!important;font-size:20px!important;line-height:1.4!important;margin:8px 0!important';
+}
+});
+// 3. Builder move come before footer, no dey after footer again
+let builder=document.getElementById('builderPage');
+let footer=document.querySelector('footer');
+let home=document.getElementById('home');
+if(builder&&footer)footer.before(builder);
+else if(builder&&home)home.appendChild(builder);
+// 4. Discover button shrink
+document.querySelectorAll('a,button').forEach(el=>{
+if(el.textContent.trim().toUpperCase().includes('DISCOVER THE LESSONS')){
+el.style.cssText+=';min-height:0!important;height:auto!important;padding:16px 20px!important;display:block!important;text-align:center!important';
+}
+});
+// 5. Bottom nav: ensure all items fit / scroll
+document.querySelectorAll('nav').forEach(n=>{
+n.style.cssText+=';display:flex!important;flex-wrap:nowrap!important;overflow-x:auto!important';
+});
+})();
+</script>
 </body></html>
 
