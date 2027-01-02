@@ -3113,5 +3113,61 @@ b.style.setProperty('border','0','important');
 eccuColors();setInterval(eccuColors,700);
 })();
 </script>
+ <style>
+script,style{display:none!important}
+.lessonGridECCU{display:grid!important;grid-template-columns:1fr!important;gap:12px!important}
+@media(min-width:750px){.lessonGridECCU{grid-template-columns:1fr 1fr!important}}
+.lessonRow{
+display:flex!important;align-items:center!important;gap:16px!important;
+width:100%!important;min-height:0!important;padding:18px!important;
+background:#fff!important;color:#0a1931!important;
+border:1px solid #e2e8f0!important;border-left:5px solid #0a1931!important;
+border-radius:10px!important;box-shadow:0 8px 22px rgba(10,25,49,.08)!important;
+text-align:left!important;text-transform:none!important;letter-spacing:0!important;
+}
+.lessonRow:active{border-left-color:#d71920!important;transform:scale(.99)}
+.lessonIcon{
+width:58px;height:58px;flex:0 0 58px;display:grid;place-items:center;
+background:#f4f6f9;border-radius:50%;font-size:32px;
+}
+.lessonInfo{flex:1;min-width:0}
+.lessonInfo b{display:block;font-size:19px;color:#0a1931}
+.lessonInfo small{color:#64748b;font-size:13px}
+.lessonBar{height:7px;background:#e2e8f0;border-radius:99px;margin-top:9px;overflow:hidden}
+.lessonBar i{display:block;height:100%;background:#d71920;border-radius:99px}
+.lessonArrow{font-size:26px;color:#d71920;font-weight:bold}
+</style>
+
+<script>
+(function(){
+const names={
+PYTHON:'Python',JAVA:'Java',JAVASCRIPT:'JavaScript',HTML:'HTML',
+CSS:'CSS','C++':'C++',C:'C','C#':'C#',PHP:'PHP',SQL:'SQL'
+};
+function fixLessons(){
+document.querySelectorAll('button,div').forEach(el=>{
+if(el.dataset.lessonFixed)return;
+let text=(el.innerText||'').trim();
+let match=text.match(/^(\S+)\s+([A-Z+#]+)\s+(\d+)\s+OF\s+(\d+)\s+DONE$/i);
+if(!match)return;
+let icon=match[1],title=names[match[2].toUpperCase()]||match[2];
+let done=+match[3],total=+match[4];
+let percent=total?Math.round(done/total*100):0;
+el.dataset.lessonFixed='1';
+el.classList.add('lessonRow');
+if(el.parentElement)el.parentElement.classList.add('lessonGridECCU');
+el.innerHTML=`
+<span class="lessonIcon">${icon}</span>
+<span class="lessonInfo">
+<b>${title}</b>
+<small>${done} of ${total} lessons done • ${percent}%</small>
+<span class="lessonBar"><i style="width:${percent}%"></i></span>
+</span>
+<span class="lessonArrow">›</span>`;
+});
+}
+fixLessons();setInterval(fixLessons,800);
+})();
+</script>
 </body></html>
 
