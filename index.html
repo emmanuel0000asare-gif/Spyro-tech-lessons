@@ -1267,5 +1267,42 @@ document.getElementById('quizScore').textContent='✅ Model answers don show bel
 }else oldSubmit2();
 };
 </script>
+ <script>
+// 🐉 Code 5: Hide Builder + Questions until student login
+(function(){
+let home=document.getElementById('home');
+let app=document.getElementById('app');
+let start=document.getElementById('start');
+
+// Move buttons inside main page, after login
+['a[href="#builder"]','a[href="#quiz"]'].forEach(sel=>{
+let btn=document.querySelector(sel);
+if(btn&&home)home.appendChild(btn);
+});
+
+// Remove stray code text wey dey show for screen
+let walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);
+let stray=[];
+while(walker.nextNode()){
+let n=walker.currentNode;
+if(!n.parentElement.closest('script,style,textarea')&&n.nodeValue.includes("addEventListener('hashchange'"))stray.push(n);
+}
+stray.forEach(n=>n.remove());
+
+// If not logged in, builder/questions no fit open
+function guard(){
+let loggedIn=app&&!app.hidden;
+if(!loggedIn){
+let b=document.getElementById('builderPage'),q=document.getElementById('quizPage');
+if(b)b.hidden=true;
+if(q)q.hidden=true;
+if(location.hash==='#builder'||location.hash==='#quiz')history.replaceState(null,'',' ');
+}
+}
+new MutationObserver(guard).observe(app,{attributes:true,attributeFilter:['hidden']});
+addEventListener('hashchange',guard);
+guard();
+})();
+</script>
 </body></html>
 
