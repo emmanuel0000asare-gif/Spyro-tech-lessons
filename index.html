@@ -3190,5 +3190,38 @@ el.style.setProperty('opacity','1','important');
 blackTopics();setInterval(blackTopics,600);
 })();
 </script>
+ <style>
+script,style{display:none!important}
+.lessonRow{
+display:flex!important;flex-direction:row!important;align-items:center!important;
+height:auto!important;min-height:92px!important;max-height:110px!important;
+padding:16px!important;background:#fff!important;color:#000!important;
+}
+.lessonIcon{margin:0!important}
+.lessonInfo{text-align:left!important}
+.lessonInfo b{color:#000!important;font-size:20px!important}
+.lessonArrow{margin:0!important}
+</style>
+<script>
+(function(){
+function forceRows(){
+document.querySelectorAll('.lessonRow').forEach(el=>{
+const s=(p,v)=>el.style.setProperty(p,v,'important');
+s('display','flex');s('flex-direction','row');s('align-items','center');
+s('justify-content','flex-start');s('gap','16px');
+s('height','auto');s('min-height','92px');s('max-height','110px');
+s('padding','16px');s('background','#fff');s('color','#000');
+s('border','1px solid #e2e8f0');s('border-left','5px solid #0a1931');
+s('border-radius','10px');s('text-align','left');
+let title=el.querySelector('.lessonInfo b');
+if(title){
+title.style.setProperty('color','#000','important');
+title.style.setProperty('opacity','1','important');
+}
+});
+}
+forceRows();setInterval(forceRows,500);
+})();
+</script>
 </body></html>
 
