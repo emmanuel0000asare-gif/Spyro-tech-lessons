@@ -2712,5 +2712,22 @@ let settings=document.getElementById('menuSettings');
 menu.insertBefore(btn,settings);
 })();
 </script>
+ <style>
+script,style{display:none!important}
+</style>
+<script>
+(function(){
+function hidePrivate(){
+document.querySelectorAll('a,button').forEach(el=>{
+let t=el.textContent.replace(/\s+/g,' ').trim();
+if(t==='💬 Private Lessons'||t==='Private Lessons'||t==='💬Private Lessons'){
+el.style.setProperty('display','none','important');
+}
+});
+}
+hidePrivate();
+setInterval(hidePrivate,500);
+})();
+</script>
 </body></html>
 
