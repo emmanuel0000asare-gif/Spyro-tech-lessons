@@ -2780,5 +2780,289 @@ menu.insertBefore(b,hr);
 }
 })();
 </script>
+ <style>
+script,style{display:none!important}
+#proHero{margin:18px 0;border-radius:26px;overflow:hidden;background:linear-gradient(135deg,#020617,#0f2748 55%,#123a5f);
+border:1px solid #1e3a5f;color:#fff}
+.proHeroTop{padding:34px 24px 26px}
+.proBadge{display:inline-block;background:rgba(245,158,11,.16);color:#fbbf24;border:1px solid rgba(245,158,11,.45);
+padding:8px 13px;border-radius:99px;font-size:13px;font-weight:bold;letter-spacing:.5px}
+#proHero h2{font-size:34px;line-height:1.12;margin:18px 0 12px}
+#proHero h2 span{color:#f59e0b}
+#proHero p{color:#cbd5e1;line-height:1.7;margin:0}
+.proBtns{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
+.proBtns button{flex:1;min-width:150px;padding:15px;border-radius:14px;font-weight:bold}
+.proPrimary{background:#f59e0b!important;color:#111827!important;border:0!important}
+.proGhost{background:transparent!important;color:#fff!important;border:1px solid #475569!important}
+.proStats{display:grid;grid-template-columns:repeat(3,1fr);background:rgba(255,255,255,.06);border-top:1px solid rgba(255,255,255,.12)}
+.proStats div{padding:18px 10px;text-align:center}
+.proStats b{display:block;font-size:21px;color:#fbbf24}
+.proStats small{color:#94a3b8}
+#proPrograms{margin:20px 0}
+#proPrograms h2{margin:0 0 6px}
+#proPrograms>p{color:#94a3b8;margin-top:0;line-height:1.6}
+.proGrid{display:grid;grid-template-columns:1fr;gap:14px}
+@media(min-width:700px){.proGrid{grid-template-columns:1fr 1fr}#proHero h2{font-size:44px}}
+.proCard{background:#0f172a;border:1px solid #1e293b;border-radius:20px;padding:22px}
+.proCard .icon{font-size:34px}
+.proCard h3{margin:12px 0 8px}
+.proCard p{color:#94a3b8;line-height:1.65}
+.proCard ul{color:#cbd5e1;line-height:1.9;padding-left:20px}
+.proCard button{width:100%;padding:13px;border-radius:12px;background:#1e293b!important;color:#fff!important;border:1px solid #334155!important;font-weight:bold}
+.proFeatures{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:20px 0}
+.proFeatures div{background:#0f172a;border:1px solid #1e293b;border-radius:18px;padding:18px;line-height:1.5}
+.proFeatures b{display:block;margin:8px 0 4px}
+.proFeatures small{color:#94a3b8}
+</style>
+
+<script>
+(function(){
+let home=document.getElementById('home');
+if(!home||document.getElementById('proHero'))return;
+
+let wrap=document.createElement('div');
+wrap.innerHTML=`
+<section id="proHero">
+<div class="proHeroTop">
+<span class="proBadge">🐉 SPYRO TECH • ONLINE CODING & CYBERSECURITY</span>
+<h2>Become the <span>Cybersecurity & Coding</span> Leader of Tomorrow</h2>
+<p>Learn coding, ethical hacking and digital skills 100% online with practical lessons, builders, quizzes, AI solver and hands-on projects.</p>
+<div class="proBtns">
+<button class="proPrimary" onclick="document.getElementById('proPrograms').scrollIntoView({behavior:'smooth'})">Explore Programs</button>
+<button class="proGhost" onclick="location.hash='ai'">🤖 Try AI Solver</button>
+</div>
+</div>
+<div class="proStats">
+<div><b>100%</b><small>Online & Flexible</small></div>
+<div><b>Hands-On</b><small>Builders & Labs</small></div>
+<div><b>Certificate</b><small>After Completion</small></div>
+</div>
+</section>
+
+<section id="proPrograms">
+<h2>Our Programs</h2>
+<p>Choose your path. Every program includes lessons, practice questions and practical projects.</p>
+<div class="proGrid">
+<div class="proCard"><div class="icon">🛡️</div><h3>Cybersecurity & Ethical Hacking</h3>
+<p>Learn how hackers think and how to defend systems legally.</p>
+<ul><li>Network security</li><li>Ethical hacking basics</li><li>Digital forensics intro</li></ul>
+<button onclick="location.hash='quiz'">Start Learning →</button></div>
+
+<div class="proCard"><div class="icon">🐍</div><h3>Python Programming</h3>
+<p>Build real programs from beginner to confident coder.</p>
+<ul><li>Variables & loops</li><li>Functions & projects</li><li>Python builder inside</li></ul>
+<button onclick="location.hash='tool-python'">Open Python Builder →</button></div>
+
+<div class="proCard"><div class="icon">💻</div><h3>Web Development</h3>
+<p>Create websites with HTML, CSS and JavaScript.</p>
+<ul><li>HTML structure</li><li>CSS styling</li><li>JavaScript interaction</li></ul>
+<button onclick="location.hash='builder'">Open Code Builder →</button></div>
+
+<div class="proCard"><div class="icon">🎓</div><h3>Digital Literacy & Exams</h3>
+<p>Prepare for school exams with questions and model answers.</p>
+<ul><li>MCQ practice</li><li>Theory answers</li><li>PDF question loader</li></ul>
+<button onclick="location.hash='quiz'">Practice Questions →</button></div>
+</div>
+</section>
+
+<div class="proFeatures">
+<div>🌐<b>100% Online</b><small>Learn anytime, anywhere</small></div>
+<div>🧪<b>Hands-On Labs</b><small>Builders, tools & projects</small></div>
+<div>🤖<b>AI Solver</b><small>Upload questions, get answers</small></div>
+<div>📜<b>Certificate</b><small>Download after completion</small></div>
+</div>`;
+home.prepend(wrap);
+})();
+</script>
+<style>
+script,style{display:none!important}
+#privatePage{margin:20px 0;padding:24px;background:#0f172a;border:1px solid #1e293b;border-radius:24px}
+#privatePage h2{margin:10px 0 6px;font-size:28px}
+#privatePage>p{color:#94a3b8;line-height:1.65}
+.privateForm{display:grid;gap:14px;margin-top:20px}
+.privateForm label{font-weight:bold;font-size:14px}
+.privateForm input,.privateForm select,.privateForm textarea{
+width:100%;box-sizing:border-box;margin-top:7px;padding:14px;border-radius:13px;
+background:#020617;color:#fff;border:1px solid #334155;font-size:16px}
+.privateForm textarea{min-height:110px;resize:vertical}
+#privateSubmit{background:#f59e0b!important;color:#111827!important;border:0!important;
+padding:16px;border-radius:14px;font-weight:bold;font-size:16px}
+#privateMsg{line-height:1.6}
+@media(min-width:700px){.privateGrid{display:grid;grid-template-columns:1fr 1fr;gap:14px}}
+</style>
+
+<script>
+(function(){
+const SPYRO_EMAIL='your-email@example.com'; // <-- PUT YOUR EMAIL HERE
+
+let app=document.getElementById('app'),menu=document.getElementById('dotMenu');
+if(!app||document.getElementById('privatePage'))return;
+
+let page=document.createElement('section');
+page.id='privatePage';page.hidden=true;
+page.innerHTML=`
+<button onclick="location.hash='home'">← Back to Main Page</button>
+<h2>💬 Private Lessons</h2>
+<p>Fill this form and Spyro Tech will contact you to arrange your private lesson.</p>
+<form class="privateForm" id="privateForm">
+<div class="privateGrid">
+<label>Full Name *<input name="name" required placeholder="Your full name"></label>
+<label>Email Address *<input name="email" type="email" required placeholder="you@example.com"></label>
+</div>
+<div class="privateGrid">
+<label>Phone / WhatsApp *<input name="phone" required placeholder="024 XXX XXXX"></label>
+<label>Program *
+<select name="program" required>
+<option value="">Choose program</option>
+<option>Cybersecurity & Ethical Hacking</option>
+<option>Python Programming</option>
+<option>Web Development</option>
+<option>Digital Literacy & Exams</option>
+<option>Other</option>
+</select></label>
+</div>
+<div class="privateGrid">
+<label>Your Level *
+<select name="level" required>
+<option value="">Choose level</option>
+<option>Beginner</option><option>Intermediate</option><option>Advanced</option>
+</select></label>
+<label>Preferred Date<input name="date" type="date"></label>
+</div>
+<label>Message<textarea name="message" placeholder="What do you want to learn? Any goal or exam date?"></textarea></label>
+<button id="privateSubmit" type="submit">📩 Send Request</button>
+<p id="privateMsg"></p>
+</form>`;
+app.appendChild(page);
+
+// Menu Private Lessons now opens form
+let priv=document.getElementById('menuPrivate');
+if(priv)priv.onclick=()=>{menu.hidden=true;location.hash='private'};
+
+document.getElementById('privateForm').onsubmit=async e=>{
+e.preventDefault();
+let msg=document.getElementById('privateMsg'),btn=document.getElementById('privateSubmit');
+if(SPYRO_EMAIL.includes('your-email')){
+msg.textContent='⚠️ Spyro, put your real email inside the code first.';
+return;
+}
+btn.disabled=true;btn.textContent='⏳ Sending...';
+let data=Object.fromEntries(new FormData(e.target));
+data._subject='New Private Lesson Request - '+data.name;
+data._template='table';
+try{
+let res=await fetch('https://formsubmit.co/ajax/'+SPYRO_EMAIL,{
+method:'POST',
+headers:{'Content-Type':'application/json','Accept':'application/json'},
+body:JSON.stringify(data)
+});
+if(!res.ok)throw new Error('Send failed');
+msg.textContent='✅ Request sent successfully. Spyro Tech will contact you soon.';
+e.target.reset();
+}catch(err){
+msg.innerHTML='❌ E no send. Check internet and try again.';
+}
+btn.disabled=false;btn.textContent='📩 Send Request';
+};
+
+function route(){
+let isPrivate=location.hash==='#private';
+page.hidden=!isPrivate;
+let home=document.getElementById('home');
+if(home&&isPrivate)home.hidden=true;
+if(home&&!isPrivate&&!location.hash.startsWith('#tool-')&&location.hash!=='#ai')home.hidden=false;
+}
+addEventListener('hashchange',route);route();
+})();
+</script>
+ <style>
+script,style{display:none!important}
+#topBar{background:#f59e0b;color:#111827;text-align:center;font-weight:bold;
+padding:11px 14px;border-radius:0 0 16px 16px;font-size:14px}
+#proHero{background:linear-gradient(120deg,#04122b 0%,#082653 58%,#0b3b6e 100%)!important;
+border:0!important;border-radius:0 0 28px 28px!important;margin-top:0!important}
+.proHeroTop{padding:42px 26px 34px!important}
+#proHero h2{font-size:40px!important;text-transform:uppercase;letter-spacing:.3px}
+.proBadge{background:#fff!important;color:#082653!important;border:0!important}
+.proPrimary{background:#f59e0b!important}
+.proStats{background:#fff!important}
+.proStats b{color:#082653!important}
+.proStats small{color:#64748b!important}
+#inquireBox{background:#fff;color:#0f172a;border-radius:20px;padding:22px;margin:18px}
+#inquireBox h3{margin:0 0 6px;font-size:24px}
+#inquireBox p{color:#64748b;margin-top:0;line-height:1.55}
+#inquireBox input,#inquireBox select{width:100%;box-sizing:border-box;padding:14px;margin:7px 0;
+border:1px solid #cbd5e1;border-radius:11px;background:#fff;color:#0f172a;font-size:16px}
+#inquireBox button{width:100%;padding:15px;background:#f59e0b!important;color:#111827!important;
+border:0!important;border-radius:11px;font-weight:bold;font-size:16px;margin-top:8px}
+@media(min-width:850px){
+.proHeroTop{display:grid;grid-template-columns:1.25fr .75fr;gap:28px;align-items:center}
+#inquireBox{margin:0}
+}
+</style>
+
+<script>
+(function(){
+const SPYRO_EMAIL='newtonjnr848@gmail.com';
+let app=document.getElementById('app'),home=document.getElementById('home');
+if(!app)return;
+
+// Top announcement bar like university site
+if(!document.getElementById('topBar')){
+let bar=document.createElement('div');
+bar.id='topBar';
+bar.textContent='🎓 Admissions Open • 100% Online • New Lessons Available';
+app.prepend(bar);
+}
+// Inquire form inside hero
+let hero=document.querySelector('.proHeroTop');
+if(hero&&!document.getElementById('inquireBox')){
+let box=document.createElement('form');
+box.id='inquireBox';
+box.innerHTML=`
+<h3>Inquire Now</h3>
+<p>Private lessons and program information.</p>
+<input name="name" required placeholder="Full Name">
+<input name="email" type="email" required placeholder="Email Address">
+<input name="phone" required placeholder="Phone / WhatsApp">
+<select name="program" required>
+<option value="">Choose Program</option>
+<option>Cybersecurity & Ethical Hacking</option>
+<option>Python Programming</option>
+<option>Web Development</option>
+<option>Digital Literacy & Exams</option>
+</select>
+<button type="submit">Request Information</button>
+<p id="inquireMsg"></p>`;
+hero.appendChild(box);
+box.onsubmit=e=>sendToEmail(e,box,document.getElementById('inquireMsg'));
+}
+// Fix Private Lessons form to your email
+let form=document.getElementById('privateForm');
+if(form){
+let clone=form.cloneNode(true);
+form.replaceWith(clone);
+clone.onsubmit=e=>sendToEmail(e,clone,document.getElementById('privateMsg'));
+}
+async function sendToEmail(e,formEl,msg){
+e.preventDefault();
+let btn=formEl.querySelector('button[type=submit],#privateSubmit');
+let old=btn.textContent;btn.disabled=true;btn.textContent='⏳ Sending...';
+let data=Object.fromEntries(new FormData(formEl));
+data._subject='Spyro Tech Inquiry - '+data.name;
+data._template='table';
+try{
+let res=await fetch('https://formsubmit.co/ajax/'+SPYRO_EMAIL,{
+method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},
+body:JSON.stringify(data)
+});
+if(!res.ok)throw new Error();
+msg.textContent='✅ Sent successfully. Spyro Tech will contact you soon.';
+formEl.reset();
+}catch(err){msg.textContent='❌ E no send. Try again.'}
+btn.disabled=false;btn.textContent=old;
+}
+})();
+</script>
 </body></html>
 
