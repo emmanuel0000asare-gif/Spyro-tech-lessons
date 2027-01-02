@@ -3288,5 +3288,74 @@ priv.onsubmit=e=>sendForm(e,priv,document.getElementById('privateMsg'));
 attach();setInterval(attach,800);
 })();
 </script>
+ <script>
+(function(){
+const SPYRO_EMAIL='newtonjnr848@gmail.com';
+
+function fixInquire(){
+let old=document.getElementById('inquireBox');
+if(!old||old.dataset.newHandler)return;
+
+let form=old.cloneNode(true);
+form.dataset.newHandler='1';
+old.replaceWith(form);
+
+form.querySelectorAll('input,select').forEach(el=>{
+el.style.setProperty('background','#fff','important');
+el.style.setProperty('color','#000','important');
+el.style.setProperty('border','1px solid #cbd5e1','important');
+});
+
+let btn=form.querySelector('button');
+btn.style.setProperty('background','#d71920','important');
+btn.style.setProperty('color','#fff','important');
+btn.style.setProperty('text-transform','none','important');
+btn.style.setProperty('letter-spacing','0','important');
+btn.textContent='Request Information';
+
+let msg=form.querySelector('#inquireMsg');
+msg.textContent='';
+
+form.onsubmit=async e=>{
+e.preventDefault();
+let data=Object.fromEntries(new FormData(form));
+
+if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(data.email||'')){
+msg.textContent='❌ Please enter a complete email address, for example name@gmail.com.';
+return;
+}
+
+btn.disabled=true;
+btn.textContent='Sending...';
+msg.textContent='';
+
+data._subject='Spyro Tech Inquiry - '+data.name;
+data._template='table';
+
+try{
+let res=await fetch('https://formsubmit.co/ajax/'+SPYRO_EMAIL,{
+method:'POST',
+headers:{'Content-Type':'application/json','Accept':'application/json'},
+body:JSON.stringify(data)
+});
+let result=await res.json().catch(()=>({}));
+if(!res.ok||result.success===false||result.success==='false'){
+throw new Error(result.message||'The form could not be sent.');
+}
+msg.textContent='✅ Sent successfully. Spyro Tech will contact you soon.';
+form.reset();
+}catch(err){
+msg.textContent='❌ '+err.message;
+}
+
+btn.disabled=false;
+btn.textContent='Request Information';
+};
+}
+
+fixInquire();
+setInterval(fixInquire,800);
+})();
+</script>
 </body></html>
 
