@@ -3357,19 +3357,79 @@ fixInquire();
 setInterval(fixInquire,800);
 })();
 </script>
- <div id="formTest" style="position:fixed;left:12px;right:12px;bottom:90px;z-index:99999;background:#d71920;color:#fff;padding:16px;border-radius:12px;text-align:center;font-weight:bold">
-FORM FIX V2 IS LOADED
-</div>
-<script>
-setTimeout(()=>{
-let box=document.getElementById('inquireBox');
-if(box){
-let title=box.querySelector('h3');
-if(title)title.textContent='Inquire Now V2';
-let msg=box.querySelector('#inquireMsg');
+ <script>
+(function(){
+const SPYRO_EMAIL='newtonjnr848@gmail.com';
+
+function replaceForm(){
+let old=document.getElementById('inquireBox');
+if(!old||old.dataset.v3)return;
+
+let form=old.cloneNode(true);
+form.dataset.v3='1';
+old.replaceWith(form);
+
+let title=form.querySelector('h3');
+if(title)title.textContent='Inquire Now';
+
+form.querySelectorAll('input,select').forEach(el=>{
+el.style.setProperty('background','#ffffff','important');
+el.style.setProperty('color','#000000','important');
+el.style.setProperty('border','1px solid #cbd5e1','important');
+});
+
+let btn=form.querySelector('button');
+btn.textContent='Request Information';
+btn.style.setProperty('background','#d71920','important');
+btn.style.setProperty('color','#ffffff','important');
+btn.style.setProperty('text-transform','none','important');
+btn.style.setProperty('letter-spacing','0','important');
+
+let msg=form.querySelector('#inquireMsg');
 if(msg)msg.textContent='';
+
+form.addEventListener('submit',async e=>{
+e.preventDefault();
+e.stopImmediatePropagation();
+
+let data=Object.fromEntries(new FormData(form));
+
+if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(data.email||'')){
+msg.textContent='❌ Please enter a complete email address, for example name@gmail.com.';
+return;
 }
-},1000);
+
+btn.disabled=true;
+btn.textContent='Sending...';
+msg.textContent='Sending your request...';
+
+data._subject='Spyro Tech Inquiry - '+data.name;
+data._template='table';
+
+try{
+let res=await fetch('https://formsubmit.co/ajax/'+SPYRO_EMAIL,{
+method:'POST',
+headers:{'Content-Type':'application/json','Accept':'application/json'},
+body:JSON.stringify(data)
+});
+let result=await res.json().catch(()=>({}));
+if(!res.ok||result.success===false||result.success==='false'){
+throw new Error(result.message||'The form could not be sent.');
+}
+msg.textContent='✅ Sent successfully. Spyro Tech will contact you soon.';
+form.reset();
+}catch(err){
+msg.textContent='❌ '+err.message;
+}
+
+btn.disabled=false;
+btn.textContent='Request Information';
+},true);
+}
+
+replaceForm();
+setInterval(replaceForm,500);
+})();
 </script>
 </body></html>
 
