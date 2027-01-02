@@ -1221,5 +1221,51 @@ document.getElementById('quizTitle').textContent='❌ No fit load '+qFile+' — 
 document.getElementById('quizSets').appendChild(b);
 });
 </script>
+ <script>
+// 🐉 Code 4: African Studies + Economics + BTCT 107
+const THEORY_SETS={
+"🌍 African Studies":[
+["1. Most students believe African Studies is not relevant. Discuss FOUR justifications for studying it. [20]","Identity and self-knowledge; understanding African history/culture before colonialism; correcting stereotypes and Eurocentric views; solving African problems with African context; promoting unity, values and development."],
+["2a. Why is African lineage said to operate like a corporate body? [6] 2b. Two reasons people join latent groups, and why conflict there spreads easily. [14]","Lineage: common ancestor, shared property, rights, duties and leadership continue beyond individual members. Latent groups: belonging, protection, support, status, shared interest. Conflict spreads because members are linked by kinship, marriage, residence and obligations, so one dispute pulls in many relatives."],
+["3a. Define Gender Roles. [4] 3b. FOUR crucial roles of women in traditional African societies. [16]","Gender roles: socially expected duties/behaviour for men and women. Women: farming/food production, trade, childbearing and upbringing, preserving culture/language, healing, priestess/queen-mother leadership, household management."],
+["4. Analyse FOUR adverse impacts of colonialism on Africa. [20]","Loss of political independence; exploitation of land/resources and forced labour; destruction of local industries; artificial boundaries causing conflict; cultural/religious suppression; underdevelopment and dependency."],
+["5a. Concepts of Wealth and Education in indigenous African societies. [10] 5b. Individual not forced to live with extended family. Discuss. [10]","Wealth: people, land, livestock, children and social relationships, not only money. Education: informal, lifelong, through family, apprenticeship, proverbs, initiation, for character and skills. Extended family encourages harmony, but adults could migrate, marry out, or form own household; cooperation was moral, not total compulsion."]],
+"📈 Economics":[
+["Q1a. Distinguish Micro/Macro, Positive/Normative, Scarcity/Choice. b. Robbins: Ends, Means, Alternative uses. c. PPF cocoa/yam: opportunity cost of 1 ton yam at level 3, why it increases.","Micro: individual units; Macro: whole economy. Positive: what is, factual; Normative: what ought to be, opinion. Scarcity: limited resources vs unlimited wants; Choice: selecting among alternatives. Ends: wants/goals; Means: scarce resources; Alternative uses: resources can serve different purposes. Level 2 to 3: cocoa falls 80→50, yam rises 10→20, so 10 yam cost 30 cocoa = 3 tons cocoa per ton yam. It increases because resources are not equally suitable for both goods."],
+["Q2. Student gets GH¢2,000, needs total GH¢2,300. Central problem, scale of preference, opportunity cost of textbooks over clothing/entertainment, PPF explanation.","Scarcity: wants exceed income, so choice is necessary. Example order: Accommodation 800, Food 500, Textbooks 300, Transport 250, Clothing 250 = 2,100 still high, so adjust/choose essentials first, entertainment last. Opportunity cost: clothing and entertainment forgone. PPF shows limited resources, choices along frontier, and cost of more of one good is less of another."],
+["Q3. Define economic system, three types. Compare market vs command: ownership, prices, consumer sovereignty. Four advantages/disadvantages of market.","Economic system: way society organises production/distribution. Types: market/capitalist, command/socialist, mixed. Market: private ownership, prices by demand/supply, high consumer sovereignty. Command: state ownership, prices fixed by government, low sovereignty. Market advantages: efficiency, choice, innovation, incentives. Disadvantages: inequality, unemployment, monopoly, under-provision of public goods, externalities."],
+["Q4. Ghana: private sector vs government control. Meaning/types of economic system, market vs command, two market advantages, one disadvantage.","Same core points as Q3, with Ghana examples: private shops/telecoms vs state control of utilities. Market advantages: competition lowers prices, innovation. Disadvantage: profit motive may neglect poor/rural areas."]],
+"💻 BTCT 107 Exam":[
+["Q1a. Bank door: owner and manager, or manager and head of security. Boolean equation, gates, circuit. [13]","Let O=owner, M=manager, H=head. Y = O·M + M·H = M(O+H). Gates: OR for O+H, AND with M. Circuit: O and H into OR gate, output plus M into AND gate, output opens door."],
+["Q1b. Resistors: Green-Yellow-Green-Gold; White-Orange-White-Silver; Black-Black-Black-Gold.","54 x 10⁵ = 5.4 MΩ ±5%. 93 x 10⁹ = 93,000 MΩ ±10%. 00 x 10⁰ = 0 Ω ±5%."],
+["Q1c. Colour codes: 32x10³ ±10%; 94x10⁷ ±5%; 68x10⁵ ±5%.","Orange-Red-Orange-Silver. White-Yellow-Violet-Gold. Blue-Grey-Green-Gold."],
+["Q2. Combinational vs sequential logic; types of PLC; logic gate; NAND/NOR truth tables; USB + 3 applications.","Combinational: output depends only on present inputs. Sequential: depends on present inputs and previous state/memory. PLC types: compact/fixed, modular, rack-mounted. Logic gate: circuit performing Boolean operation. NAND: 00→1,01→1,10→1,11→0. NOR: 00→1, others→0. USB: Universal Serial Bus; flash drives, charging, keyboard/mouse, phone data transfer."],
+["Q3. Five test/measurement tools; five semiconductors and uses; Boolean equations for five logic functions.","Multimeter: voltage/current/resistance. Oscilloscope: waveform. Logic probe: logic levels. Signal generator: test signals. LCR meter: inductance/capacitance/resistance. Semiconductors/devices: diode rectification, transistor switching/amplification, LED light, Zener regulation, thyristor/SCR control, IC processing. AND Y=A·B, OR Y=A+B, NOT Y=Ā, NAND Y=overline(A·B), NOR Y=overline(A+B)."],
+["Q4. Three systems each: Infra Red, Bluetooth, Microwave, Satellite. Ten electronic devices. Three soldering precautions.","IR: remote control, sensors, night vision. Bluetooth: earbuds, phone-car, keyboard. Microwave: telecom links, radar, satellite uplink. Satellite: DSTV, GPS, weather, internet. Devices: phone, TV, radio, computer, calculator, microwave oven, fridge controller, camera, printer, router. Soldering: use stand, avoid touching hot tip, ventilate fumes, switch off/unplug, wear eye protection."]]
+};
+Object.keys(THEORY_SETS).forEach(name=>{
+let b=document.createElement('button');b.textContent=name;
+b.style.cssText='padding:11px 16px;border:none;border-radius:20px;font-weight:900;background:#00b0ff;color:white;margin:4px';
+b.onclick=()=>{
+quizSet=name;
+document.getElementById('quizTitle').textContent=name+' — Theory';
+document.getElementById('quizScore').textContent='';
+document.getElementById('quizBox').innerHTML=THEORY_SETS[name].map((q,i)=>`
+<div style="background:#1e1e1e;padding:14px;border-radius:15px;margin:12px 0">
+<p><b>${q[0]}</b></p>
+<textarea placeholder="Write your answer here..." style="width:100%;height:110px;background:#2a2a2a;color:white;border:none;border-radius:10px;padding:10px"></textarea>
+<p id="theoryAns${i}" hidden style="color:#00e676"><b>✅ Model Answer:</b> ${q[1]}</p></div>`).join('');
+};
+document.getElementById('quizSets').appendChild(b);
+});
+// Make submit reveal theory-only sets too
+const oldSubmit2=quizSubmit;
+quizSubmit=function(){
+if(THEORY_SETS[quizSet]){
+THEORY_SETS[quizSet].forEach((q,i)=>document.getElementById('theoryAns'+i).hidden=false);
+document.getElementById('quizScore').textContent='✅ Model answers don show below. Compare with your own.';
+}else oldSubmit2();
+};
+</script>
 </body></html>
 
