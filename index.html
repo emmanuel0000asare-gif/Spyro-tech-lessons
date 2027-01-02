@@ -3646,5 +3646,54 @@ forceMailForm();
 setInterval(forceMailForm,300);
 })();
 </script>
+ <script>
+(function(){
+const SPYRO_EMAIL='newtonjnr848@gmail.com';
+
+function fixPrivateForm(){
+let form=document.getElementById('privateForm');
+if(!form||form.dataset.mailV1)return;
+form.dataset.mailV1='1';
+form.onsubmit=null;
+form.removeAttribute('action');
+
+let btn=document.getElementById('privateSubmit');
+if(btn){
+btn.type='submit';
+btn.textContent='Send Request';
+btn.style.setProperty('background','#d71920','important');
+btn.style.setProperty('color','#ffffff','important');
+btn.style.setProperty('text-transform','none','important');
+btn.style.setProperty('letter-spacing','0','important');
+}
+
+let msg=document.getElementById('privateMsg');
+if(msg)msg.textContent='';
+
+form.addEventListener('submit',e=>{
+e.preventDefault();
+e.stopImmediatePropagation();
+
+let data=Object.fromEntries(new FormData(form));
+let subject=encodeURIComponent('Private Lesson Request - '+data.name);
+let body=encodeURIComponent(
+'Full Name: '+data.name+'\n'+
+'Email: '+data.email+'\n'+
+'Phone / WhatsApp: '+data.phone+'\n'+
+'Program: '+data.program+'\n'+
+'Level: '+data.level+'\n'+
+'Preferred Date: '+(data.date||'Not selected')+'\n\n'+
+'Message:\n'+(data.message||'No message')
+);
+
+if(msg)msg.textContent='Opening your email app...';
+location.href='mailto:'+SPYRO_EMAIL+'?subject='+subject+'&body='+body;
+},true);
+}
+
+fixPrivateForm();
+setInterval(fixPrivateForm,300);
+})();
+</script>
 </body></html>
 
