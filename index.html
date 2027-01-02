@@ -5473,5 +5473,24 @@ window.open=function(){
 };
 })();
 </script>
+ <script>
+(function(){
+function fixLogo(){
+  document.querySelectorAll('#spyroLogo,#footerLogo,#letterLogo')
+  .forEach(function(img){
+    if(!img.src.includes('logo.png.jpg')) img.src='logo.png.jpg';
+  });
+
+  let footer=document.getElementById('spyroFooter');
+  if(footer){
+    footer.querySelectorAll('div').forEach(function(d){
+      if(d.textContent.trim()==='🐉') d.remove();
+    });
+  }
+}
+fixLogo();
+setInterval(fixLogo,600);
+})();
+</script>
 </body></html>
 
