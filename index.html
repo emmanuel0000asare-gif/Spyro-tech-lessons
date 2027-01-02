@@ -3901,5 +3901,89 @@ window.addEventListener('hashchange',route);
 route();
 })();
 </script>
+ <style>
+script,style{display:none!important}
+.programFee{
+display:inline-block;margin:8px 0;padding:8px 12px;border-radius:8px;
+background:#fff1f2;color:#d71920;font-weight:bold;border:1px solid #fecdd3}
+#admFee{
+margin:0 22px;padding:16px;border-radius:12px;background:#fff1f2;
+border:1px solid #fecdd3;color:#7f1d1d;line-height:1.6}
+#admFee b{font-size:22px;color:#d71920}
+</style>
+
+<script>
+(function(){
+/* Show GH₵1,200 on programme cards */
+function addFees(){
+document.querySelectorAll('.proCard').forEach(card=>{
+if(card.querySelector('.programFee'))return;
+let fee=document.createElement('div');
+fee.className='programFee';
+fee.textContent='Programme Fee: GH₵1,200';
+let button=card.querySelector('button');
+if(button)card.insertBefore(fee,button);
+else card.appendChild(fee);
+});
+
+/* Show fee on Admission Form */
+let form=document.getElementById('admissionForm');
+if(form&&!document.getElementById('admFee')){
+let fee=document.createElement('div');
+fee.id='admFee';
+fee.innerHTML='Programme Fee<br><b>GH₵1,200</b><br>Please complete the admission form below.';
+form.prepend(fee);
+}
+}
+addFees();
+setInterval(addFees,600);
+
+/* After Inquire Now, open Admission Form */
+window.addEventListener('submit',function(e){
+if(e.target.id!=='inquireBox')return;
+
+let data=Object.fromEntries(new FormData(e.target));
+
+/* Save inquiry details for Admission Form */
+sessionStorage.setItem('spyroInquiry',JSON.stringify(data));
+
+/* Open admission page behind the email app */
+setTimeout(function(){
+location.hash='admission';
+fillAdmission(data);
+},700);
+},true);
+
+function fillAdmission(data){
+let form=document.getElementById('admissionForm');
+if(!form)return;
+
+let names=(data.name||'').trim().split(/\s+/);
+let surname=form.querySelector('[name="surname"]');
+let firstname=form.querySelector('[name="firstname"]');
+let other=form.querySelector('[name="othernames"]');
+let email=form.querySelector('[name="email"]');
+let phone=form.querySelector('[name="phone"]');
+let choice=form.querySelector('[name="choice1"]');
+
+if(surname&&names.length)surname.value=names[names.length-1];
+if(firstname&&names.length)firstname.value=names[0];
+if(other&&names.length>2)other.value=names.slice(1,-1).join(' ');
+if(email)email.value=data.email||'';
+if(phone)phone.value=data.phone||'';
+if(choice&&data.program)choice.value=data.program;
+}
+
+/* If user returns to admission page, fill saved details */
+if(location.hash==='#admission'){
+let saved=sessionStorage.getItem('spyroInquiry');
+if(saved){
+setTimeout(function(){
+fillAdmission(JSON.parse(saved));
+},800);
+}
+}
+})();
+</script>
 </body></html>
 
